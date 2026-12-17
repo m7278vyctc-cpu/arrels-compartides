@@ -1,0 +1,113 @@
+{
+ "nodes": [
+  {
+   "id": "centro",
+   "type": "text",
+   "x": 590,
+   "y": 380,
+   "width": 320,
+   "height": 120,
+   "text": "# Arrels Compartides\nRatafía de nueces verdes · Mataró",
+   "color": "5"
+  },
+  {
+   "id": "quien",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 420,
+   "height": 280,
+   "text": "## Quién lo hace\n- **Fundació Maresme**, Mataró\n- Personas con discapacidad intelectual\n- Personas de pisos tutelados\n- Personas mayores\n- Vecinos y visitantes"
+  },
+  {
+   "id": "producto",
+   "type": "text",
+   "x": 540,
+   "y": 0,
+   "width": 420,
+   "height": 280,
+   "text": "## El producto\n- Ratafía de nueces verdes\n- Nogales en Mataró\n- Temporada Sant Joan: 16–30 junio\n- +18 y consumo responsable"
+  },
+  {
+   "id": "ofrece",
+   "type": "text",
+   "x": 1080,
+   "y": 0,
+   "width": 420,
+   "height": 280,
+   "text": "## Qué ofrece\n- Experiencia: 1 h, 10–15 personas, kit\n- Apadrina un nogal (o regálalo con tarjeta PDF)\n- Ambaixador/a de les Arrels\n- Colabora: voluntariado, empresas, donaciones\n- Receta tradicional gratis"
+  },
+  {
+   "id": "marca",
+   "type": "text",
+   "x": 0,
+   "y": 620,
+   "width": 420,
+   "height": 300,
+   "text": "## La marca\n- Logo: manos + árbol con raíces\n- Turquesa, violeta, azul, verde, marrón, lila\n- DM Sans · Open Sans · Caveat\n- Círculos con «tercer color»\n- Tuteo, sin emojis ni degradados"
+  },
+  {
+   "id": "web",
+   "type": "text",
+   "x": 540,
+   "y": 620,
+   "width": 420,
+   "height": 300,
+   "text": "## La web\n- [arrels-compartides.netlify.app](https://arrels-compartides.netlify.app)\n- Catalán y castellano\n- Calendario de sesiones\n- Web3Forms, Brevo, Plausible, Cal.com\n- GitHub → Netlify\n- Lighthouse 96–100 · WCAG 2.2 AA"
+  },
+  {
+   "id": "pendiente",
+   "type": "text",
+   "x": 1080,
+   "y": 620,
+   "width": 420,
+   "height": 300,
+   "text": "## Pendiente antes de abrir\n- [ ] Datos legales + abogado\n- [ ] 4 claves de servicio\n- [ ] Sesiones reales\n- [ ] Precios\n- [ ] Dominio\n- [ ] Fotos\n- [ ] Cifras de impacto\n- [ ] Quitar «Powered by Netlify»",
+   "color": "2"
+  }
+ ],
+ "edges": [
+  {
+   "id": "a0",
+   "fromNode": "centro",
+   "fromSide": "left",
+   "toNode": "quien",
+   "toSide": "right"
+  },
+  {
+   "id": "a1",
+   "fromNode": "centro",
+   "fromSide": "top",
+   "toNode": "producto",
+   "toSide": "bottom"
+  },
+  {
+   "id": "a2",
+   "fromNode": "centro",
+   "fromSide": "right",
+   "toNode": "ofrece",
+   "toSide": "left"
+  },
+  {
+   "id": "a3",
+   "fromNode": "centro",
+   "fromSide": "left",
+   "toNode": "marca",
+   "toSide": "right"
+  },
+  {
+   "id": "a4",
+   "fromNode": "centro",
+   "fromSide": "bottom",
+   "toNode": "web",
+   "toSide": "top"
+  },
+  {
+   "id": "a5",
+   "fromNode": "centro",
+   "fromSide": "right",
+   "toNode": "pendiente",
+   "toSide": "left"
+  }
+ ]
+}
