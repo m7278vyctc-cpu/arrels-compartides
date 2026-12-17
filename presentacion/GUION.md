@@ -1,8 +1,8 @@
 # Guion · Propuesta de marketing para la Fundació Maresme
 
-Duración: unos 10–12 minutos. **A** y **B** son las dos personas que presentan; repartíos los papeles como queráis.
+Duración: unos 12 minutos. **A** y **B** son las dos personas que presentan; repartíos los papeles como queráis.
 
-Presentación: https://claude.ai/artifact/VJQcV2q4cpQZqiGrSAggtf · Web: https://arrels-compartides.netlify.app
+Presentación: https://claude.ai/artifact/VJQcV2q4cpQZqiGrSAggtf · Propuesta completa: https://claude.ai/artifact/PvpD4zw33ABLUw8Ur3BViA · Web: https://arrels-compartides.netlify.app
 
 ## 1. Arrels Compartides
 
@@ -18,12 +18,15 @@ Arrels Compartides junta a personas con discapacidad intelectual, personas de pi
 El reto de marketing no es inventar una historia, porque ya la tenemos. El reto es que la conozca más gente y que dé el paso de venir o apadrinar.
 (Duración: 40 segundos.)
 
-## 3. Tres objetivos medibles
+## 3. Cuatro objetivos medibles, hasta el 30 de junio
 
-[B] Proponemos tres objetivos, y todos se pueden medir.
-Uno: plazas reservadas en las sesiones de junio. Dos: padrinos y madrinas nuevos de nogales. Tres: contactos nuevos, es decir, correos de gente interesada a la que podremos escribir durante todo el año.
-Los números los dejamos en blanco a propósito: queremos fijarlos con vosotros, según cuántas sesiones y nogales haya. Lo importante es que al final de la temporada sabremos exactamente si los hemos cumplido.
-(Duración: 45 segundos.)
+[B] Proponemos cuatro objetivos, todos medibles y con fecha: el 30 de junio.
+Uno: 120 plazas reservadas. Calculamos 10 sesiones de 15 personas, 150 plazas, y nos marcamos el 80 %, que deja margen para cancelaciones o lluvia.
+Dos: 40 padrinos y madrinas nuevos. Es uno de cada tres asistentes, más los regalos de Sant Jordi y el Día de la Madre.
+Tres: 300 contactos nuevos, correos de gente interesada a la que escribir todo el año.
+Y cuatro: 3 empresas que vengan en grupo.
+Son cifras propuestas: si las sesiones reales son otras, las recalculamos con la misma lógica.
+(Duración: 50 segundos.)
 
 ## 4. A quién nos dirigimos
 
@@ -55,12 +58,12 @@ Cuatro, quedarse: quien apadrina se convierte en Ambaixador o Ambaixadora, recib
 ## 7. Dónde y cómo lo contamos
 
 [A] Estos son los canales, ordenados por prioridad.
-Primero, la red de la fundación: newsletter, familias, voluntarios y socios. Es gratis y es quien más confía.
-Instagram: fotos y vídeos cortos de los nogales y de cómo se hace la ratafía, siempre con el permiso de las personas que salen.
+Primero, la red de la fundación: una semana de preventa solo para ellos y tres envíos, en la apertura, en Sant Jordi y para las últimas plazas. Es gratis y es quien más confía.
+Instagram: tres publicaciones por semana desde abril, con fotos y vídeos cortos, siempre con el permiso de las personas que salen.
 Prensa y radio de Mataró: una nota de prensa cuando abramos reservas. Es una historia local y con impacto, que suele interesar.
-Empresas del Maresme: una propuesta para venir en grupo o colaborar.
-Correo: la receta gratis nos da contactos, y a ellos les avisamos de fechas y de últimas plazas.
-Y Google: crear la ficha de Google y aprovechar que la web ya está preparada para búsquedas como «ratafía Mataró» o «plan Sant Joan Maresme».
+Empresas del Maresme: un correo personal a 20 empresas con la propuesta de venir en grupo.
+Correo: la receta gratis nos da contactos, y les llegan tres correos automáticos: la receta, la historia del proyecto y la invitación a reservar.
+Y Google y la calle: la ficha de Google, carteles en comercios, biblioteca y centros cívicos de Mataró, y aprovechar que la web ya está preparada para búsquedas como «ratafía Mataró» o «plan Sant Joan Maresme».
 (Duración: 1 minuto.)
 
 ## 8. La web ya está lista
@@ -72,24 +75,26 @@ Apadrinar de regalo genera una tarjeta en PDF lista para dar. La receta gratis n
 Además es accesible: 100 sobre 100 en accesibilidad y con un modo de lectura fácil, coherente con lo que hace la fundación.
 (Duración: 1 minuto.)
 
-## 9. Cuatro fases hasta Sant Joan y después
+## 9. De marzo a Sant Joan, en cinco pasos
 
-[A] El plan va en cuatro fases.
-Preparar: hacer las fotos, fijar fechas y precios y abrir las reservas.
-Lanzar: primero a la red de la fundación, después nota de prensa, redes sociales y empresas. Proponemos lanzar con margen, [__] semanas antes de Sant Joan, para que la gente se organice.
-Temporada: del 16 al 30 de junio. Durante esos días, avisos de últimas plazas para llenar las sesiones que queden.
-Y después: dar las gracias, contar los resultados con fotos y mantener el contacto con los Ambaixadors para el año siguiente.
-(Las fechas exactas las decidimos hoy con vosotros.)
-(Duración: 45 segundos.)
+[A] Este es el calendario que proponemos para 2027.
+Marzo: preparamos todo. Fotos, fechas y precios, y creamos la cuenta de Instagram y la ficha de Google.
+Del 1 al 7 de abril: preventa. Las reservas se abren primero solo para la red de la fundación, como agradecimiento. Una semana después, para todo el mundo.
+Abril y mayo: lanzamiento. Nota de prensa, carteles en Mataró, propuesta a empresas y la campaña de regalo: Sant Jordi el 23 de abril y el Día de la Madre el 2 de mayo, los dos mejores momentos para vender padrinajes.
+Junio: del 1 al 15, avisos de últimas plazas. Del 16 al 30, la temporada.
+Y el 1 de julio, informe de resultados y noticias para los Ambaixadors.
+(Fechas a confirmar con vosotros.)
+(Duración: 1 minuto.)
 
 ## 10. Cómo sabremos si funciona
 
-[B] Todo lo que hacemos se puede medir, y eso nos permite decidir con datos.
-Plazas reservadas, padrinos nuevos y contactos nuevos: los tres objetivos del principio.
-Además miramos qué parte de las visitas acaba reservando, y de qué canal viene la gente. Así sabremos, por ejemplo, si funciona mejor Instagram o la newsletter, y el año que viene ponemos el esfuerzo donde rinde.
-Y contamos las apariciones en prensa.
-Los objetivos los fijamos juntos. Os enviaremos un resumen al terminar la temporada.
-(Duración: 45 segundos.)
+[B] Todo se puede medir, y lo revisamos cada lunes desde que abren las reservas.
+Las tres primeras metas son los objetivos: 120 plazas, 40 padrinos y 300 contactos.
+Además, queremos que el 3 % de las visitas acabe en reserva. Es una hipótesis de partida: a las dos semanas la ajustamos con datos reales.
+Y queremos que la mitad de las reservas venga de fuera de la red de la fundación. Para saberlo, proponemos añadir al formulario la pregunta «¿Cómo nos has conocido?». Si casi todo viene de la red, la campaña no está llegando a gente nueva.
+Por último, dos apariciones en prensa.
+El 1 de julio os mandamos el informe final.
+(Duración: 50 segundos.)
 
 ## 11. Lo que cuidamos en cada mensaje
 
@@ -112,30 +117,29 @@ Aviso: las sesiones son de ejemplo y los formularios aún no envían nada hasta 
 
 ## 13. Lo que necesitamos de la fundación
 
-[B] Para empezar necesitamos esto de vosotros.
-Lo primero, vuestro visto bueno y fijar juntos los objetivos.
-Las fechas, horas, plazas y precios de las sesiones, para abrir reservas.
+[B] Para empezar necesitamos seis cosas.
+Vuestro visto bueno a los objetivos y al calendario, para empezar a preparar en marzo.
+Las sesiones, plazas y precios reales, para abrir reservas el 1 de abril.
 Permiso para hacer fotos y vídeos, con las normas que hemos visto.
-Acceso a la newsletter y a la red de la fundación, porque es nuestro primer canal.
-Los datos legales y de contacto para la web.
-Y si hay presupuesto, por pequeño que sea, lo podríamos usar en publicidad en redes dirigida a gente del Maresme o en algún material impreso. Si no lo hay, el plan funciona igual con los canales gratuitos.
+Acceso a la newsletter y a la red de la fundación, para la preventa.
+Decidir quién lleva Instagram y el correo: son unas dos horas a la semana si preparamos las publicaciones por adelantado.
+Y el presupuesto. Proponemos dos opciones: cero euros, solo con canales propios, o unos 300 euros para toda la temporada: 150 en anuncios de Instagram, 100 en carteles y el resto en estadísticas de la web y un dominio propio. Recomendamos la segunda, porque los anuncios llegan a gente que todavía no conoce la fundación.
+(Precios de estadísticas y dominio aproximados: confirmarlos antes de la reunión.)
 (Duración: 1 minuto.)
 
 ## 14. Gracias
 
-[A] Resumiendo: tenemos una historia que vale la pena, un público claro, un mensaje, unos canales, una web preparada y una forma de medirlo todo. Solo falta vuestro visto bueno para empezar.
+[A] Resumiendo: 120 plazas, 40 padrinos y 300 contactos, con un calendario que arranca en marzo, una web preparada y una forma de medirlo todo cada semana. Solo falta vuestro visto bueno para empezar.
 Muchas gracias. ¿Tenéis alguna pregunta?
 Posibles preguntas:
-- ¿Cuánto cuesta? Los canales principales son gratuitos. Las estadísticas de la web (Plausible) tienen un coste pequeño al mes y un dominio propio, unos euros al año. La publicidad en redes, solo si hay presupuesto. [Confirmar precios actuales antes de la reunión.]
+- ¿Cuánto cuesta? Entre 0 € y unos 300 € toda la temporada. Recomendamos los 300 €: 150 en anuncios, 100 en carteles y el resto en estadísticas y dominio. [Confirmar precios actuales antes de la reunión.]
 - ¿Quién lleva las redes? [Decidir antes: vosotros, la fundación o a medias.]
 - ¿Podemos cambiar las sesiones nosotros? Sí, está explicado paso a paso.
 - ¿Se puede pagar online? Ahora no: la web recoge la solicitud y la fundación confirma. Se puede añadir más adelante.
 
 ## Antes de la reunión
 - [ ] Nombres y fecha en la portada
-- [ ] Proponer cifras para los objetivos (plazas, padrinos, contactos) o decidirlas en la reunión
-- [ ] Meses de las fases «Preparar» y «Lanzar»
-- [ ] Decidir quién llevará las redes
 - [ ] Confirmar precios actuales de Plausible y del dominio
+- [ ] Pensar quién podría llevar Instagram y el correo
 - [ ] Probar la demo en el móvil, con buena conexión
 - [ ] Quitar la etiqueta «Powered by Netlify» si es posible
