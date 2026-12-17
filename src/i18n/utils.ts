@@ -1,11 +1,11 @@
 import ca from './ca.json';
+import es from './es.json';
 
 export type Lang = 'ca' | 'es';
 export const languages: Record<Lang, string> = { ca: 'Català', es: 'Castellano' };
 export const defaultLang: Lang = 'ca';
 
-// es.json se añade en la fase 5; mientras tanto, cae a catalán.
-const dictionaries: Record<Lang, typeof ca> = { ca, es: ca };
+const dictionaries: Record<Lang, typeof ca> = { ca, es };
 
 export function getLangFromUrl(url: URL): Lang {
   const [, seg] = url.pathname.split('/');
@@ -32,6 +32,8 @@ const reverseMap = Object.fromEntries(Object.entries(routeMap).map(([a, b]) => [
 
 export function alternatePath(pathname: string, target: Lang): string {
   const p = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const current: Lang = p.startsWith('/es/') ? 'es' : 'ca';
+  if (current === target) return p;
   if (target === 'es') return routeMap[p] ?? '/es/';
   return reverseMap[p] ?? '/ca/';
 }

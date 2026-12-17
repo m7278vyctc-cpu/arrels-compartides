@@ -537,7 +537,10 @@
     "legendLast": "Últimes places",
     "legendFull": "Completa",
     "notifyTitle": "No trobes una data que et vagi bé?",
-    "notifyText": "Deixa'ns el correu i t'avisarem si obrim noves sessions."
+    "notifyText": "Deixa'ns el correu i t'avisarem si obrim noves sessions.",
+    "legend": "Llegenda",
+    "session": "sessió",
+    "sessions": "sessions"
   },
   "booking": {
     "session": "Sessió",
@@ -732,5 +735,52 @@
     "text": "La pàgina que busques no existeix o ha canviat de lloc.",
     "cta": "Torna a l'inici",
     "links": "O potser buscaves…"
+  },
+  "misc": {
+    "progEyebrow": "1 hora",
+    "kitEyebrow": "Kit",
+    "bookEyebrow": "Reserva",
+    "kitHand": "A sol i serena, 40 dies",
+    "volunteerHand": "No cal experiència, només ganes.",
+    "treeLabel": "Noguer nº [00]",
+    "treeAlt": "Il·lustració d'un noguer amb arrels",
+    "nutAlt": "Nou verda tendra",
+    "giftName": "[Nom]",
+    "recipeTitle": "Ratafia",
+    "recipeSub": "la recepta de casa",
+    "eventName": "Experiència als noguers · Arrels Compartides",
+    "placeName": "Noguers d'Arrels Compartides",
+    "productName": "Apadrina un noguer · Arrels Compartides",
+    "newTab": "(s'obre en una pestanya nova)",
+    "breadcrumb": "Ruta",
+    "optional": "opcional",
+    "photoPending": "Foto pendent",
+    "photoAria": "Espai per a fotografia"
+  },
+  "photos": {
+    "F04": "Grup al taller, fent ratafia",
+    "F06": "Persones del projecte treballant juntes al terreny",
+    "F08": "Voluntaris i participants collint nous"
+  },
+  "legalPages": {
+    "notice": "Text base pendent de revisió legal per la Fundació abans de publicar.",
+    "updated": "Contingut legal",
+    "legal": {
+      "title": "Avís legal",
+      "description": "Avís legal del web d'Arrels Compartides, projecte de la Fundació Maresme."
+    },
+    "privacy": {
+      "title": "Política de privacitat",
+      "description": "Com tractem les teves dades personals a Arrels Compartides (RGPD)."
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "description": "Arrels Compartides no fa servir cookies pròpies ni de publicitat."
+    },
+    "analyticsTitle": "Estadístiques anònimes",
+    "analyticsOn": "Les estadístiques anònimes estan activades.",
+    "analyticsOff": "Has desactivat les estadístiques en aquest navegador.",
+    "analyticsDisable": "Desactiva-les",
+    "analyticsEnable": "Torna-les a activar"
   }
 }

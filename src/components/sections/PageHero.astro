@@ -7,7 +7,17 @@ const { eyebrow, title, intro, tone = 'fons' } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 const bg = { fons: 'bg-fons', turquesa: 'bg-turquesa-50', violeta: 'bg-violeta-50', verd: 'bg-verd-50' }[tone];
 const hasArt = Astro.slots.has('art');
+const site = Astro.site ?? new URL('https://example.org');
+const crumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.common.breadcrumbHome, item: new URL(t.routes.home, site).href },
+    { '@type': 'ListItem', position: 2, name: eyebrow, item: new URL(Astro.url.pathname, site).href },
+  ],
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
 <section class:list={['relative isolate overflow-hidden', bg]} aria-labelledby="page-title">
   <svg aria-hidden="true" class="absolute -right-16 -top-20 -z-10 size-48 sm:size-72" viewBox="0 0 200 200">
     <defs><clipPath id="ph-c"><circle cx="120" cy="80" r="70" /></clipPath></defs>
@@ -17,7 +27,7 @@ const hasArt = Astro.slots.has('art');
   </svg>
   <div class:list={['container-site grid items-center gap-10 py-12 sm:py-16 lg:py-20', hasArt && 'lg:grid-cols-[1.2fr_1fr]']}>
     <div>
-      <nav aria-label="Ruta" class="mb-6 text-sm">
+      <nav aria-label={t.misc.breadcrumb} class="mb-6 text-sm">
         <ol class="flex flex-wrap items-center gap-1.5 text-lila-soft">
           <li><a href={t.routes.home} class="font-semibold">{t.common.breadcrumbHome}</a></li>
           <li aria-hidden="true"><Icon name="arrow-right" class="size-3.5" /></li>

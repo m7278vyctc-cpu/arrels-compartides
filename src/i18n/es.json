@@ -1,0 +1,786 @@
+{
+  "meta": {
+    "siteName": "Arrels Compartides",
+    "tagline": "Crecemos juntos desde la raíz",
+    "home": {
+      "title": "Arrels Compartides · Experiencia de ratafía en los nogales de Mataró",
+      "description": "Ven a los nogales de Mataró y aprende a hacer ratafía con personas de la Fundació Maresme. 1 hora, grupos de 10 a 15 personas y kit para hacerla en casa. Temporada de Sant Joan."
+    }
+  },
+  "a11y": {
+    "skip": "Saltar al contenido",
+    "menuOpen": "Abrir el menú",
+    "menuClose": "Cerrar el menú",
+    "mainNav": "Navegación principal",
+    "langNav": "Idioma",
+    "newTab": "(se abre en una pestaña nueva)",
+    "home": "Arrels Compartides, inicio"
+  },
+  "nav": {
+    "project": "El proyecto",
+    "experience": "La experiencia",
+    "sponsor": "Apadrina un nogal",
+    "collaborate": "Colabora",
+    "contact": "Contacto",
+    "book": "Reserva",
+    "easyRead": "Lectura fácil",
+    "easyReadOn": "Lectura fácil activada",
+    "mobileCta": "Reserva tu experiencia"
+  },
+  "routes": {
+    "home": "/es/",
+    "project": "/es/el-proyecto/",
+    "experience": "/es/la-experiencia/",
+    "booking": "/es/la-experiencia/#reserva",
+    "sponsor": "/es/apadrina-un-nogal/",
+    "sponsorGift": "/es/apadrina-un-nogal/#regal",
+    "collaborate": "/es/colabora/",
+    "contact": "/es/contacto/",
+    "legal": "/es/aviso-legal/",
+    "privacy": "/es/privacidad/",
+    "cookies": "/es/cookies/"
+  },
+  "home": {
+    "hero": {
+      "title1": "Hacemos ratafía.",
+      "title2": "Hacemos raíces.",
+      "title3": "Hacemos comunidad.",
+      "subtitle": "Una experiencia en los nogales de Mataró donde personas con discapacidad intelectual, personas mayores y vecinos hacemos ratafía juntos.",
+      "ctaPrimary": "Reserva tu experiencia",
+      "ctaSecondary": "Apadrina un nogal",
+      "hand": "Solo 15 plazas por sesión",
+      "facts": [
+        "1 hora",
+        "10-15 personas",
+        "Kit incluido"
+      ],
+      "illustrationAlt": "Ilustración: dos manos sostienen un nogal con raíces"
+    },
+    "trust": {
+      "text": "Un proyecto de la Fundació Maresme",
+      "years": "60 años acompañando a personas",
+      "link": "Conoce la Fundació"
+    },
+    "steps": {
+      "eyebrow": "Cómo funciona",
+      "title": "Una hora que echa raíces",
+      "items": [
+        {
+          "title": "Ven a los nogales",
+          "text": "Te recibimos en nuestro terreno de Mataró, entre árboles y buena gente."
+        },
+        {
+          "title": "Aprende a hacer ratafía",
+          "text": "Las personas del proyecto te enseñan la receta tradicional, paso a paso."
+        },
+        {
+          "title": "Llévate el kit",
+          "text": "Te vas con todo lo necesario para hacer tu ratafía en casa."
+        }
+      ],
+      "foot": "1 hora · Grupos de 10 a 15 personas · Kit incluido",
+      "cta": "Descubre la experiencia"
+    },
+    "urgency": {
+      "eyebrow": "Temporada de Sant Joan",
+      "title": "La ratafía tiene su momento",
+      "text": "Las nueces se recogen tiernas, por Sant Joan. Por eso las experiencias solo se hacen la segunda quincena de junio.",
+      "countdownLabel": "Faltan",
+      "days": "días",
+      "hours": "horas",
+      "minutes": "minutos",
+      "untilSantJoan": "para Sant Joan",
+      "inSeason": "¡La temporada ya ha empezado!",
+      "places": "Solo 15 plazas por sesión",
+      "ctaOpen": "Reserva tu plaza",
+      "closedTitle": "Las reservas aún no están abiertas",
+      "closedText": "Déjanos tu correo y te avisaremos el primer día.",
+      "notifyLabel": "Correo electrónico",
+      "notifyCta": "Avísame",
+      "notifySuccess": "¡Hecho! Te avisaremos cuando abramos las reservas."
+    },
+    "story": {
+      "eyebrow": "La historia de un nogal",
+      "title": "Cada botella tiene una raíz",
+      "items": [
+        {
+          "title": "Un niño lo cuida",
+          "text": "[PLACEHOLDER: nombre ficticio] riega y observa su nogal cada semana, con la escuela de la Fundació."
+        },
+        {
+          "title": "El nogal crece",
+          "text": "Año tras año se hace grande y, por Sant Joan, nos da nueces verdes."
+        },
+        {
+          "title": "Una madrina lo acompaña",
+          "text": "[PLACEHOLDER: nombre ficticio] lo ha apadrinado. Recibe noticias del árbol y tiene precio especial."
+        },
+        {
+          "title": "Se convierte en ratafía",
+          "text": "Las nueces se convierten en ratafía, y la ratafía, en un encuentro entre vecinos."
+        }
+      ],
+      "hand": "Y cada raíz, un nombre.",
+      "privacy": "Para proteger a los niños, los nombres son inventados y no publicamos fotos.",
+      "cta": "Apadrina un nogal"
+    },
+    "impact": {
+      "eyebrow": "Nuestro impacto",
+      "title": "Raíces que ya crecen",
+      "sample": "Datos de ejemplo: los sustituiremos por los reales",
+      "items": {
+        "participants": "personas participantes",
+        "trees": "nogales cuidados",
+        "sponsors": "padrinos y madrinas",
+        "kits": "kits elaborados"
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Lo dicen ellos",
+      "title": "Experiencias que dejan raíz",
+      "sample": "Testimonio de ejemplo",
+      "items": [
+        {
+          "quote": "[PLACEHOLDER] Testimonio real de una persona participante.",
+          "name": "M.",
+          "role": "Participante de la experiencia"
+        },
+        {
+          "quote": "[PLACEHOLDER] Testimonio real de una madrina o un padrino.",
+          "name": "J. R.",
+          "role": "Madrina"
+        },
+        {
+          "quote": "[PLACEHOLDER] Testimonio real de una persona voluntaria.",
+          "name": "A.",
+          "role": "Voluntario"
+        }
+      ]
+    },
+    "gift": {
+      "eyebrow": "Regalo solidario",
+      "title": "Un regalo que crece",
+      "text": "Apadrina un nogal a nombre de alguien a quien quieres. Recibirá una tarjeta regalo y se convertirá en Ambaixador/a de les Arrels.",
+      "hand": "Por Navidad, por un cumpleaños o porque sí.",
+      "points": [
+        "Tarjeta regalo en PDF",
+        "Noticias del nogal todo el año",
+        "Precio especial en las experiencias"
+      ],
+      "cta": "Regala un nogal",
+      "cardTo": "Para",
+      "cardFrom": "Un nogal que crece para ti"
+    },
+    "lead": {
+      "eyebrow": "Un regalo para ti",
+      "title": "Descarga la receta tradicional de ratafía",
+      "text": "Ilustrada, paso a paso y con los trucos de casa. Te llega al correo.",
+      "email": "Correo electrónico",
+      "privacy": "He leído y acepto la <a href=\"/es/privacidad/\">política de privacidad</a>.",
+      "news": "Quiero recibir novedades del proyecto.",
+      "cta": "Envíame la receta",
+      "age": "Contenido para mayores de 18 años.",
+      "success": "¡Ya va de camino! Mira tu bandeja de entrada."
+    },
+    "faq": {
+      "eyebrow": "Preguntas frecuentes",
+      "title": "¿Tienes dudas?",
+      "items": [
+        {
+          "q": "¿Cuánto dura la experiencia?",
+          "a": "Una hora."
+        },
+        {
+          "q": "¿Cuánta gente hay en cada grupo?",
+          "a": "Entre 10 y 15 personas."
+        },
+        {
+          "q": "¿Hace falta saber hacer algo?",
+          "a": "No. Te lo enseñamos todo."
+        },
+        {
+          "q": "¿Se prueba la ratafía?",
+          "a": "No. Elaboramos la ratafía y te la llevas en forma de kit. Los productos con alcohol son solo para mayores de 18 años. Las personas usuarias de la Fundació participan en la elaboración, pero no la consumen."
+        },
+        {
+          "q": "¿Puedo venir con niños?",
+          "a": "[PLACEHOLDER] Falta definir la política de edad de la experiencia."
+        },
+        {
+          "q": "¿El terreno es accesible?",
+          "a": "[PLACEHOLDER] Falta confirmar el acceso en silla de ruedas."
+        }
+      ],
+      "more": "Más preguntas sobre la experiencia"
+    },
+    "final": {
+      "title": "Este junio, ven a echar raíces",
+      "cta": "Reserva tu experiencia",
+      "or": "o",
+      "secondary": "apadrina un nogal"
+    },
+    "easyRead": {
+      "title": "Lectura fácil",
+      "lines": [
+        "Somos Arrels Compartides.",
+        "Somos un proyecto de la Fundació Maresme.",
+        "Tenemos un campo con árboles en Mataró.",
+        "Los árboles se llaman nogales.",
+        "Los nogales dan nueces.",
+        "Con las nueces hacemos una bebida.",
+        "La bebida se llama ratafía.",
+        "La ratafía lleva alcohol. Es solo para personas adultas.",
+        "Puedes venir a hacer ratafía con nosotros.",
+        "Dura 1 hora.",
+        "Lo hacemos en junio.",
+        "También puedes cuidar un nogal. Esto se llama apadrinar."
+      ],
+      "validated": "Texto pendiente de validar con personas usuarias de la Fundació."
+    }
+  },
+  "footer": {
+    "navTitle": "Navega",
+    "experienceTitle": "La experiencia",
+    "experienceLinks": [
+      "Fechas y reservas",
+      "El kit",
+      "Cómo llegar"
+    ],
+    "contactTitle": "Contacto",
+    "socialTitle": "Redes",
+    "foundation": "Un proyecto de la Fundació Maresme",
+    "responsible": "Producto para mayores de 18 años. Bebe con moderación.",
+    "legal": "Aviso legal",
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "cookieSettings": "Configurar cookies",
+    "rights": "Fundació Maresme"
+  },
+  "forms": {
+    "required": "Este campo es obligatorio.",
+    "email": "Escribe un correo válido, por ejemplo nombre@ejemplo.es",
+    "consent": "Tienes que aceptar la política de privacidad.",
+    "sending": "Enviando…",
+    "error": "No se ha podido enviar. Vuelve a intentarlo dentro de un rato.",
+    "demo": "Modo de prueba: el formulario aún no está conectado (falta la clave del servicio)."
+  },
+  "common": {
+    "privacy": "He leído y acepto la <a href=\"/es/privacidad/\">política de privacidad</a>.",
+    "name": "Nombre y apellidos",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "message": "Mensaje",
+    "send": "Enviar",
+    "honeypot": "No rellenes este campo",
+    "placeholderNote": "Dato pendiente",
+    "easyRead": "Lectura fácil",
+    "easyReadNote": "Texto pendiente de validar con personas usuarias de la Fundació.",
+    "breadcrumbHome": "Inicio",
+    "age18": "Producto para mayores de 18 años. Bebe con moderación."
+  },
+  "project": {
+    "meta": {
+      "title": "El proyecto · Arrels Compartides, Fundació Maresme",
+      "description": "Arrels Compartides es un proyecto social de la Fundació Maresme: hacemos ratafía artesana en Mataró con personas con discapacidad intelectual, de pisos tutelados y mayores."
+    },
+    "eyebrow": "El proyecto",
+    "title": "Crecemos juntos desde la raíz",
+    "intro": "Arrels Compartides es un proyecto sin ánimo de lucro de la Fundació Maresme. Hacemos ratafía artesana con las nueces verdes de nuestros nogales de Mataró. Y la hacemos con personas que a menudo se quedan fuera: personas con discapacidad intelectual, personas que viven en pisos tutelados y personas mayores.",
+    "missionTitle": "Nuestra misión",
+    "mission": "Queremos que cada persona tenga un lugar donde aportar, aprender y ser reconocida. Un campo de nogales es nuestro punto de encuentro. La ratafía, la excusa.",
+    "missionHand": "La ratafía, la excusa.",
+    "valuesTitle": "Lo que nos mueve",
+    "values": [
+      {
+        "title": "Inclusión",
+        "text": "Cada persona tiene su papel. Nadie sobra."
+      },
+      {
+        "title": "Acompañamiento",
+        "text": "No hacemos por las personas. Hacemos con ellas."
+      },
+      {
+        "title": "Comunidad",
+        "text": "Un nogal une a quien lo cuida, a quien lo apadrina y a quien viene a recoger."
+      },
+      {
+        "title": "Tradición",
+        "text": "Recuperamos una receta catalana y la pasamos a nuevas manos."
+      }
+    ],
+    "whoTitle": "Quién participa",
+    "who": [
+      {
+        "title": "Personas con discapacidad intelectual",
+        "text": "Son las protagonistas del taller: preparan, explican y acompañan."
+      },
+      {
+        "title": "Personas de pisos tutelados",
+        "text": "Participan en el cuidado del terreno y en la elaboración."
+      },
+      {
+        "title": "Personas mayores",
+        "text": "Aportan la memoria de la receta y de los oficios de siempre."
+      },
+      {
+        "title": "Niños y niñas de la escuela de educación especial",
+        "text": "Cada niño o niña cuida su nogal a lo largo del año."
+      }
+    ],
+    "whyTitle": "Por qué la ratafía",
+    "why": "La ratafía es un licor tradicional catalán. Se hace con nueces verdes, hierbas y especias. Las nueces se recogen por Sant Joan, cuando aún están tiernas y no tienen la cáscara dura. Después, el licor reposa unos 40 días \"a sol i serena\" (al sol y al sereno).",
+    "whyHand": "Una receta de la abuela, en manos nuevas.",
+    "timeline": [
+      {
+        "when": "23-24 de junio",
+        "what": "Sant Joan"
+      },
+      {
+        "when": "24-29 de junio",
+        "what": "Temporada de recogida"
+      },
+      {
+        "when": "+40 días",
+        "what": "Al sol y al sereno"
+      },
+      {
+        "when": "Otoño",
+        "what": "La ratafía está lista"
+      }
+    ],
+    "foundationTitle": "Un proyecto de la Fundació Maresme",
+    "foundation": "Arrels Compartides nace de la Fundació Maresme, que desde hace 60 años acompaña a personas con discapacidad intelectual y a sus familias en el Maresme.",
+    "foundationCta": "Conoce la Fundació",
+    "ctaTitle": "Ven a conocernos",
+    "cta": "Reserva tu experiencia",
+    "easyRead": [
+      "Arrels Compartides es un proyecto de la Fundació Maresme.",
+      "Hacemos ratafía con nueces de nuestros árboles.",
+      "Participan personas con discapacidad intelectual.",
+      "También participan personas mayores.",
+      "Y personas que viven en pisos tutelados.",
+      "Los niños y niñas de la escuela cuidan los árboles.",
+      "Queremos que todo el mundo tenga un lugar."
+    ]
+  },
+  "experience": {
+    "meta": {
+      "title": "Experiencia en los nogales del Maresme · Haz ratafía en Mataró",
+      "description": "1 hora en los nogales de Mataró: conoce el proyecto, aprende a hacer ratafía y llévate el kit para hacerla en casa. Grupos de 10 a 15 personas. Reserva tu sesión de junio."
+    },
+    "eyebrow": "La experiencia",
+    "title": "Una hora entre nogales",
+    "intro": "Ven a nuestro terreno de Mataró, conoce a las personas del proyecto y aprende a hacer ratafía como se ha hecho siempre.",
+    "facts": [
+      {
+        "label": "Duración",
+        "value": "1 hora"
+      },
+      {
+        "label": "Grupo",
+        "value": "10-15 personas"
+      },
+      {
+        "label": "Lugar",
+        "value": "Mataró"
+      },
+      {
+        "label": "Precio",
+        "value": "[PREU]"
+      },
+      {
+        "label": "Incluye",
+        "value": "Kit para hacer ratafía"
+      }
+    ],
+    "cta": "Elige tu sesión",
+    "programTitle": "El programa",
+    "programNote": "Programa provisional, pendiente de confirmar.",
+    "program": [
+      {
+        "time": "0'–10'",
+        "title": "Bienvenida",
+        "text": "Nos presentamos y te explicamos el proyecto."
+      },
+      {
+        "time": "10'–25'",
+        "title": "Paseo por los nogales",
+        "text": "Conoces los árboles y a quien los cuida."
+      },
+      {
+        "time": "25'–50'",
+        "title": "Taller de ratafía",
+        "text": "Preparamos la ratafía paso a paso, con las personas del proyecto."
+      },
+      {
+        "time": "50'–60'",
+        "title": "Kit y despedida",
+        "text": "Te llevas el kit para hacerla en casa."
+      }
+    ],
+    "kitTitle": "Todo lo que necesitas para hacerla en casa",
+    "kitIntro": "Al final de la experiencia, cada participante se lleva este kit.",
+    "kit": [
+      {
+        "key": "nous",
+        "title": "Nueces verdes tiernas",
+        "text": "Unas 3 por litro."
+      },
+      {
+        "key": "alcohol",
+        "title": "Aguardiente o anís",
+        "text": "La base del licor."
+      },
+      {
+        "key": "herbes",
+        "title": "Hierbas aromáticas",
+        "text": "Hierba de San Juan, tomillo, romero, hierbaluisa, hinojo, manzanilla."
+      },
+      {
+        "key": "especies",
+        "title": "Especias",
+        "text": "Canela, clavo y nuez moscada."
+      },
+      {
+        "key": "citric",
+        "title": "Piel de cítrico",
+        "text": "Para el toque fresco."
+      },
+      {
+        "key": "sucre",
+        "title": "Azúcar o almíbar",
+        "text": "Para endulzarla a tu gusto."
+      },
+      {
+        "key": "recepta",
+        "title": "Receta ilustrada",
+        "text": "Paso a paso, para no perderte."
+      }
+    ],
+    "ageTitle": "Producto para mayores de 18 años",
+    "age": "El kit contiene alcohol y es solo para mayores de 18 años. Las personas usuarias de la Fundació participan en la elaboración, pero no lo consumen. Bebe con moderación.",
+    "bookTitle": "Elige tu sesión",
+    "bookIntro": "Las sesiones se hacen la segunda quincena de junio. Máximo 15 personas por sesión.",
+    "examplesNotice": "Fechas de ejemplo: las sesiones reales aún están por confirmar.",
+    "formTitle": "Tus datos",
+    "groupHint": "Grupos de 5 personas o más: escríbenos por el formulario y te confirmaremos las plazas a mano.",
+    "accessTitle": "Cómo llegar",
+    "address": "[PLACEHOLDER] Dirección del terreno, Mataró",
+    "accessibilityTitle": "Accesibilidad del terreno",
+    "accessibility": "[PLACEHOLDER] Tipo de suelo, rampas, aseo adaptado y aparcamiento.",
+    "mapLoad": "Mostrar el mapa",
+    "mapNote": "El mapa se carga desde OpenStreetMap solo si lo pides.",
+    "mapTitle": "Mapa de la ubicación",
+    "faqTitle": "Preguntas sobre la experiencia",
+    "faqExtra": [
+      {
+        "q": "¿Qué tengo que llevar?",
+        "a": "Ropa cómoda y calzado para caminar por el campo. Nosotros ponemos el resto."
+      },
+      {
+        "q": "¿Y si llueve?",
+        "a": "[PLACEHOLDER] Falta definir qué se hace si llueve."
+      },
+      {
+        "q": "¿Puedo cambiar o cancelar la reserva?",
+        "a": "[PLACEHOLDER] Falta definir la política de cambios y cancelaciones."
+      }
+    ],
+    "easyRead": [
+      "Puedes venir a nuestro campo de Mataró.",
+      "Dura 1 hora.",
+      "Vienen entre 10 y 15 personas.",
+      "Aprendes a hacer ratafía.",
+      "Al final te llevas una caja para hacer ratafía en casa.",
+      "La caja lleva alcohol. Es solo para personas adultas.",
+      "Lo hacemos en junio.",
+      "Para venir, tienes que reservar."
+    ]
+  },
+  "calendar": {
+    "label": "Calendario de sesiones",
+    "prev": "Mes anterior",
+    "next": "Mes siguiente",
+    "weekdays": [
+      "L",
+      "M",
+      "X",
+      "J",
+      "V",
+      "S",
+      "D"
+    ],
+    "weekdaysLong": [
+      "lunes",
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes",
+      "sábado",
+      "domingo"
+    ],
+    "pickDay": "Elige un día marcado en el calendario.",
+    "sessionsOn": "Sesiones del",
+    "left": "Quedan {n} plazas",
+    "lastOne": "Última plaza",
+    "last": "Últimas {n} plazas",
+    "full": "Completa",
+    "cancelled": "Cancelada",
+    "select": "Elige esta sesión",
+    "selected": "Sesión elegida",
+    "waitlist": "Apúntate a la lista de espera",
+    "calcom": "Reserva con confirmación inmediata",
+    "calcomClose": "Cerrar",
+    "noSessions": "Ahora mismo no hay sesiones abiertas.",
+    "noSessionsText": "Déjanos tu correo y te avisaremos cuando abramos las reservas.",
+    "legendOpen": "Plazas libres",
+    "legendLast": "Últimas plazas",
+    "legendFull": "Completa",
+    "notifyTitle": "¿No encuentras una fecha que te vaya bien?",
+    "notifyText": "Déjanos tu correo y te avisaremos si abrimos nuevas sesiones.",
+    "legend": "Leyenda",
+    "session": "sesión",
+    "sessions": "sesiones"
+  },
+  "booking": {
+    "session": "Sesión",
+    "sessionPlaceholder": "Elige una sesión…",
+    "people": "Número de personas",
+    "ambassador": "¿Eres Ambaixador/a de les Arrels?",
+    "ambassadorYes": "Sí, lo soy",
+    "ambassadorYesText": "Te aplicaremos el precio especial.",
+    "ambassadorNo": "Todavía no",
+    "ambassadorNoText": "Puedes apadrinar un nogal cuando quieras.",
+    "needs": "Necesidades de accesibilidad",
+    "needsHint": "Silla de ruedas, ayuda para caminar, lectura fácil… Nos preparamos para recibirte bien.",
+    "adults": "Confirmo que las personas que recibirán el kit son mayores de 18 años.",
+    "submit": "Confirma la reserva",
+    "success": "¡Ya estás dentro! Hemos recibido tu reserva. Te enviaremos un correo con todos los detalles. Nos vemos en los nogales.",
+    "waitlistNote": "Esta sesión está completa: te apuntamos a la lista de espera."
+  },
+  "sponsor": {
+    "meta": {
+      "title": "Apadrina un nogal · Regalo solidario en el Maresme",
+      "description": "Apadrina un nogal en Mataró y hazte Ambaixador/a de les Arrels. Para ti o como regalo solidario, con tarjeta regalo en PDF y precio especial en las experiencias."
+    },
+    "eyebrow": "Apadrina un nogal",
+    "title": "Apadrina un nogal. Haz crecer una raíz.",
+    "intro": "Cada nogal tiene un niño o una niña que lo cuida. Tú puedes acompañarlo.",
+    "whatTitle": "Qué significa apadrinar",
+    "what": [
+      {
+        "title": "Un nogal, un año",
+        "text": "Apoyas a un nogal concreto y al proyecto durante un año."
+      },
+      {
+        "title": "Noticias del árbol",
+        "text": "Recibes noticias de tu árbol: cómo crece, cuándo florece, cuándo da nueces."
+      },
+      {
+        "title": "Ambaixador/a",
+        "text": "Te conviertes en Ambaixador/a de les Arrels."
+      }
+    ],
+    "bondTitle": "El vínculo",
+    "bond": "Los nogales los cuidan los niños y niñas de la escuela de educación especial de la Fundació. Los riegan, los observan y los ven crecer. Cuando apadrinas un nogal, formas parte de esta historia.",
+    "bondPrivacy": "Para proteger a los niños, no publicamos nombres ni fotos reales.",
+    "bondHand": "[PLACEHOLDER] cuida tu nogal",
+    "plansTitle": "Elige cómo quieres apadrinar",
+    "particular": {
+      "badge": "Para ti",
+      "title": "Particular",
+      "price": "[PREU]",
+      "per": "/ año",
+      "text": "Apadrina un nogal y síguelo todo el año.",
+      "cta": "Apadrina"
+    },
+    "gift": {
+      "badge": "Para regalar",
+      "title": "Regalo",
+      "price": "[PREU]",
+      "text": "Para alguien especial. Recibirás una tarjeta regalo en PDF para imprimir o enviar.",
+      "cta": "Regala un nogal"
+    },
+    "benefitsTitle": "Ventajas de Ambaixador/a de les Arrels",
+    "benefits": [
+      "Precio especial en las experiencias y los kits ([PLACEHOLDER] de descuento)",
+      "Noticias de tu nogal",
+      "Certificado de Ambaixador/a",
+      "[PLACEHOLDER] Otras ventajas (p. ej. invitación a la recogida)"
+    ],
+    "formTitle": "Hazte padrino o madrina",
+    "modality": "Modalidad",
+    "modalityParticularText": "[PREU] / año · Para ti",
+    "modalityGiftText": "[PREU] · Con tarjeta regalo",
+    "recipient": "Nombre de la persona que lo recibe",
+    "giftMessage": "Mensaje para la tarjeta",
+    "giftMessageHint": "Máximo 200 caracteres.",
+    "delivery": "¿Cómo quieres la tarjeta?",
+    "deliveryEmail": "La enviáis vosotros por correo",
+    "deliveryDownload": "La descargo yo",
+    "submitParticular": "Quiero apadrinar",
+    "submitGift": "Quiero regalar un nogal",
+    "success": "¡Gracias! Ya formas parte de las Arrels. Te contactaremos para completar el apadrinamiento.",
+    "paymentNote": "Aún no cobramos en línea: recibirás un correo con los pasos para completar el apadrinamiento.",
+    "cardTitle": "Vista previa de la tarjeta regalo",
+    "cardTo": "Para",
+    "cardDefaultName": "[Nombre]",
+    "cardDefaultMessage": "Un nogal que crece para ti.",
+    "cardFooter": "Eres Ambaixador/a de les Arrels",
+    "cardDownload": "Descarga la tarjeta (PDF)",
+    "cardGenerating": "Preparando el PDF…",
+    "easyRead": [
+      "Puedes apadrinar un nogal.",
+      "Apadrinar quiere decir ayudar a cuidar un árbol.",
+      "Un niño o una niña de la escuela cuida el árbol.",
+      "Tú recibes noticias del árbol.",
+      "También puedes regalar un nogal a otra persona."
+    ]
+  },
+  "collaborate": {
+    "meta": {
+      "title": "Voluntariado y colaboración · Arrels Compartides",
+      "description": "Haz voluntariado en Mataró, trae a tu empresa a los nogales o haz una donación. Ayúdanos a hacer crecer Arrels Compartides, de la Fundació Maresme."
+    },
+    "eyebrow": "Colabora",
+    "title": "Haz crecer las raíces con nosotros",
+    "intro": "Hay muchas maneras de sumar. Elige la tuya.",
+    "ways": [
+      {
+        "key": "voluntariat",
+        "title": "Voluntariado",
+        "text": "Ayúdanos en la recogida, en los talleres o a cuidar el terreno.",
+        "cta": "Quiero ser voluntario/a"
+      },
+      {
+        "key": "empreses",
+        "title": "Empresas",
+        "text": "Trae a tu equipo a los nogales o regala kits solidarios.",
+        "cta": "Información para empresas"
+      },
+      {
+        "key": "donacions",
+        "title": "Donaciones",
+        "text": "Cada aportación ayuda a cuidar los nogales.",
+        "cta": "Haz una donación"
+      }
+    ],
+    "volunteerTitle": "Voluntariado",
+    "volunteer": "Ayúdanos en la recogida, en los talleres o a cuidar el terreno. No hace falta experiencia, solo ganas. Sobre todo te necesitamos la segunda quincena de junio.",
+    "volunteerPoints": [
+      "Recogida de nueces por Sant Joan",
+      "Apoyo en los talleres de la experiencia",
+      "Cuidado del terreno durante el año"
+    ],
+    "companyTitle": "Empresas",
+    "company": "Trae a tu equipo a los nogales o regala kits solidarios a tus clientes.",
+    "companySoon": "Estamos preparando un pack de responsabilidad social. Escríbenos y te contamos cómo será.",
+    "companyBadge": "Próximamente",
+    "donateTitle": "Donaciones",
+    "donate": "Cada aportación ayuda a cuidar los nogales y a hacer crecer el proyecto.",
+    "donatePlaceholder": "[PLACEHOLDER] Vías de donación (IBAN, Bizum o enlace) e información sobre la desgravación fiscal.",
+    "formTitle": "Hablemos",
+    "type": "Tipo de colaboración",
+    "typeOptions": {
+      "voluntariat": "Voluntariado",
+      "empresa": "Empresa",
+      "donacio": "Donación",
+      "altres": "Otros"
+    },
+    "availability": "Disponibilidad",
+    "availabilityHint": "Por ejemplo: fines de semana de junio, mañanas…",
+    "company_name": "Empresa",
+    "teamSize": "Número de personas",
+    "success": "¡Gracias por querer sumar! Te responderemos pronto.",
+    "easyRead": [
+      "Puedes ayudar al proyecto.",
+      "Puedes venir a ayudar. Esto se llama voluntariado.",
+      "Las empresas también pueden ayudar.",
+      "También puedes dar dinero.",
+      "Escríbenos y hablamos."
+    ]
+  },
+  "contact": {
+    "meta": {
+      "title": "Contacto · Arrels Compartides (Mataró)",
+      "description": "Escríbenos para cualquier duda sobre la experiencia en los nogales, el apadrinamiento o la colaboración con Arrels Compartides, en Mataró."
+    },
+    "eyebrow": "Contacto",
+    "title": "¿Hablamos?",
+    "intro": "Escríbenos y te responderemos lo antes posible.",
+    "subject": "Asunto",
+    "subjectOptions": {
+      "experiencia": "La experiencia",
+      "padrinatge": "Apadrinar un nogal",
+      "collaboracio": "Colaborar",
+      "premsa": "Prensa",
+      "altres": "Otros"
+    },
+    "whatsapp": "Escríbenos por WhatsApp",
+    "address": "Dirección",
+    "social": "Redes sociales",
+    "success": "¡Mensaje recibido! Te responderemos pronto.",
+    "easyRead": [
+      "Nos puedes escribir.",
+      "Rellena el formulario.",
+      "También nos puedes llamar o escribir por WhatsApp."
+    ]
+  },
+  "notFound": {
+    "meta": {
+      "title": "Página no encontrada · Arrels Compartides",
+      "description": "Esta página no existe."
+    },
+    "title": "Esta nuez ha rodado demasiado lejos",
+    "text": "La página que buscas no existe o ha cambiado de lugar.",
+    "cta": "Vuelve al inicio",
+    "links": "O quizá buscabas…"
+  },
+  "misc": {
+    "progEyebrow": "1 hora",
+    "kitEyebrow": "Kit",
+    "bookEyebrow": "Reserva",
+    "kitHand": "Al sol y al sereno, 40 días",
+    "volunteerHand": "No hace falta experiencia, solo ganas.",
+    "treeLabel": "Nogal nº [00]",
+    "treeAlt": "Ilustración de un nogal con raíces",
+    "nutAlt": "Nuez verde tierna",
+    "giftName": "[Nombre]",
+    "recipeTitle": "Ratafía",
+    "recipeSub": "la receta de casa",
+    "eventName": "Experiencia en los nogales · Arrels Compartides",
+    "placeName": "Nogales de Arrels Compartides",
+    "productName": "Apadrina un nogal · Arrels Compartides",
+    "newTab": "(se abre en una pestaña nueva)",
+    "breadcrumb": "Ruta",
+    "optional": "opcional",
+    "photoPending": "Foto pendiente",
+    "photoAria": "Espacio para fotografía"
+  },
+  "photos": {
+    "F04": "Grupo en el taller, haciendo ratafía",
+    "F06": "Personas del proyecto trabajando juntas en el terreno",
+    "F08": "Voluntarios y participantes recogiendo nueces"
+  },
+  "legalPages": {
+    "notice": "Texto base pendiente de revisión legal por la Fundació antes de publicar.",
+    "updated": "Contenido legal",
+    "legal": {
+      "title": "Aviso legal",
+      "description": "Aviso legal de la web de Arrels Compartides, proyecto de la Fundació Maresme."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "description": "Cómo tratamos tus datos personales en Arrels Compartides (RGPD)."
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "description": "Arrels Compartides no usa cookies propias ni de publicidad."
+    },
+    "analyticsTitle": "Estadísticas anónimas",
+    "analyticsOn": "Las estadísticas anónimas están activadas.",
+    "analyticsOff": "Has desactivado las estadísticas en este navegador.",
+    "analyticsDisable": "Desactivarlas",
+    "analyticsEnable": "Volver a activarlas"
+  }
+}

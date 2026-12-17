@@ -13,7 +13,8 @@ Datos que faltan. En la web aparecen como `[PLACEHOLDER]`. Marca `[x]` cuando es
 - [ ] Dirección exacta del terreno en Mataró
 - [ ] Email, teléfono, WhatsApp
 - [ ] Datos legales del responsable: razón social, NIF, domicilio, contacto DPO
-- [ ] Revisión legal de aviso legal, privacidad y cookies
+- [ ] Revisión legal de aviso legal, privacidad y cookies (textos base en `src/content/legal/`, marcados con la etiqueta «pendiente de revisión legal»)
+- [ ] Confirmar la ubicación y el contrato de encargado de tratamiento de Web3Forms y Cal.com (posible transferencia fuera de la UE; mencionado en privacidad)
 
 ## Antes de publicar (reservas)
 - [ ] Sustituir las **sesiones de ejemplo** de `src/data/sessions.json` por las reales y poner `"example": false`.
@@ -39,6 +40,7 @@ Datos que faltan. En la web aparecen como `[PLACEHOLDER]`. Marca `[x]` cuando es
 - [ ] Fotos reales (ver `FOTOS.md`, fase 4)
 
 ## Técnico
+- [ ] Ilustración del hero: las manos siguen siendo una versión simplificada; se puede redibujar en el estilo del logo oficial
 - [ ] Claves de servicios (variables de entorno): `PUBLIC_WEB3FORMS_KEY`, `PUBLIC_LEAD_ENDPOINT` (Brevo), `PUBLIC_PLAUSIBLE_DOMAIN`. Sin ellas los formularios funcionan en **modo de prueba**.
 - [ ] PDF de la receta tradicional ilustrada (imán de leads)
 
@@ -51,4 +53,4 @@ Datos que faltan. En la web aparecen como `[PLACEHOLDER]`. Marca `[x]` cuando es
 - [x] D6 Islas: Preact (aprobado)
 - [ ] Gestión de grupos de 5+ personas en la reserva
 - [ ] ¿Cobro online (Stripe) para experiencia y padrinaje? Ahora: solo solicitud.
-- [ ] Dominio de la web
+- [ ] Dominio de la web: cambiar `site` en `astro.config.mjs` (ahora `arrelscompartides.example`) y regenerar las imágenes para redes con `node scripts/generate-og.mjs`

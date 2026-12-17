@@ -88,9 +88,9 @@ export function initGiftCard() {
       const { jsPDF } = await import('jspdf');
       const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a6' });
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 148, 105);
-      pdf.setProperties({ title: 'Arrels Compartides · Targeta regal' });
+      pdf.setProperties({ title: `Arrels Compartides · ${t.to} ${nameEl.value.trim()}` });
       const safe = (nameEl.value.trim() || 'regal').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      pdf.save(`targeta-noguer-${safe}.pdf`);
+      pdf.save(`${document.documentElement.lang === 'es' ? 'tarjeta-nogal' : 'targeta-noguer'}-${safe}.pdf`);
       (window as any).plausible?.('giftcard_download');
     } finally {
       btn.disabled = false; btn.innerHTML = label;

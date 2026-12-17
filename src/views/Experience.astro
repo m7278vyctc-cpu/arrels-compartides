@@ -1,0 +1,251 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import EasyRead from '../components/sections/EasyRead.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Card from '../components/ui/Card.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import Icon, { type IconName } from '../components/ui/Icon.astro';
+import Handwritten from '../components/ui/Handwritten.astro';
+import PhotoPlaceholder from '../components/ui/PhotoPlaceholder.astro';
+import MapEmbed from '../components/ui/MapEmbed.astro';
+import KitArt from '../components/illustrations/KitArt.astro';
+import TextField from '../components/forms/TextField.astro';
+import SelectField from '../components/forms/SelectField.astro';
+import CheckboxField from '../components/forms/CheckboxField.astro';
+import RadioCards from '../components/forms/RadioCards.astro';
+import FormStatus from '../components/forms/FormStatus.astro';
+import SessionCalendar from '../components/islands/SessionCalendar';
+import sessionsData from '../data/sessions.json';
+import site from '../data/site.json';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { markPlaceholders, isPlaceholder } from '../utils/mark';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const e = t.experience;
+const b = t.booking;
+const factIcons: IconName[] = ['clock', 'people', 'pin', 'euro', 'gift'];
+const kitTones = ['verd', 'marro', 'turquesa', 'violeta', 'fons', 'marro', 'violeta'] as const;
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = sessionsData.sessions.filter((s) => s.date >= today && s.status === 'oberta');
+const longDate = (d: string) => new Date(`${d}T12:00`).toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+const sessionOptions = upcoming.map((s) => {
+  const left = Math.max(0, s.capacity - s.booked);
+  return { value: s.id, label: `${longDate(s.date)}, ${s.start} · ${left ? t.calendar.left.replace('{n}', String(left)) : `${t.calendar.full} (${t.calendar.waitlist.toLowerCase()})`}` };
+});
+const faq = [...t.home.faq.items, ...e.faqExtra];
+
+// Schema.org Event por sesión
+const events = upcoming.map((s) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: t.misc.eventName,
+  description: e.intro,
+  startDate: `${s.date}T${s.start}:00+02:00`,
+  endDate: `${s.date}T${s.end}:00+02:00`,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: t.misc.placeName, address: { '@type': 'PostalAddress', addressLocality: 'Mataró', addressRegion: 'Barcelona', addressCountry: 'ES' } },
+  organizer: { '@type': 'NGO', name: 'Fundació Maresme', url: site.foundationUrl },
+  maximumAttendeeCapacity: s.capacity,
+  remainingAttendeeCapacity: Math.max(0, s.capacity - s.booked),
+  typicalAgeRange: '18-',
+}));
+---
+<SiteLayout title={e.meta.title} description={e.meta.description}>
+  {!sessionsData.example && events.map((ev) => <script type="application/ld+json" set:html={JSON.stringify(ev)} />)}
+  <EasyRead title={t.common.easyRead} lines={e.easyRead} note={t.common.easyReadNote} />
+
+  <PageHero eyebrow={e.eyebrow} title={e.title} intro={e.intro} tone="turquesa">
+    <ul class="mt-8 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-3">
+      {e.facts.map((f, i) => (
+        <li class="flex items-center gap-3 rounded-md bg-white p-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-full bg-turquesa-50 text-turquesa-text"><Icon name={factIcons[i]} /></span>
+          <span class="leading-tight"><span class="block text-sm text-lila-soft">{f.label}</span>
+            <span class="font-display font-bold">{isPlaceholder(f.value) ? <Badge tone="placeholder">{f.value}</Badge> : f.value}</span></span>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-8" data-hide-mobile-cta>
+      <Button href="#reserva" size="lg" iconEnd="arrow-right" data-track="cta_reserva_click" data-track-props='{"pos":"exp-hero"}'>{e.cta}</Button>
+    </div>
+    <PhotoPlaceholder slot="art" id="F04" label={t.photos.F04} ratio="4/5" tone="turquesa" />
+  </PageHero>
+
+  <!-- Programa -->
+  <section class="py-20 lg:py-24" aria-labelledby="prog-title">
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <p class="eyebrow">{t.misc.progEyebrow}</p>
+        <h2 id="prog-title" class="mt-3 text-h2">{e.programTitle}</h2>
+        <Badge tone="placeholder" icon="info" class="mt-5">{e.programNote}</Badge>
+      </div>
+      <ol class="relative flex flex-col gap-6 border-l-2 border-dashed border-turquesa pl-8">
+        {e.program.map((p, i) => (
+          <li class="relative" data-reveal style={`transition-delay:${i * 90}ms`}>
+            <span aria-hidden="true" class="absolute -left-[2.6rem] top-1 grid size-5 place-items-center rounded-full bg-turquesa ring-4 ring-white"></span>
+            <p class="font-display font-bold text-turquesa-text tabular-nums">{p.time}</p>
+            <h3 class="mt-1 text-h3">{p.title}</h3>
+            <p class="mt-1 text-lila-soft">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Kit -->
+  <section id="kit" class="bg-fons py-20 lg:py-24" aria-labelledby="kit-title">
+    <div class="container-site">
+      <p class="eyebrow">{t.misc.kitEyebrow}</p>
+      <h2 id="kit-title" class="mt-3 max-w-2xl text-h2">{e.kitTitle}</h2>
+      <p class="mt-4 max-w-2xl text-lead text-lila-soft">{e.kitIntro}</p>
+      <ul class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+        {e.kit.map((k, i) => (
+          <Card as="li" tone={kitTones[i]} class="flex flex-col items-center text-center" data-reveal style={`transition-delay:${(i % 4) * 70}ms`}>
+            <KitArt name={k.key} class="h-24 w-auto" />
+            <h3 class="mt-4 font-display text-lg font-bold">{k.title}</h3>
+            <p class="mt-1 text-sm text-lila-soft">{k.text}</p>
+          </Card>
+        ))}
+        <li class="flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-turquesa p-6 text-center">
+          <Handwritten underline={false} class="text-[1.6rem]!">{t.misc.kitHand}</Handwritten>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- +18 -->
+  <section aria-labelledby="age-title" class="container-site py-10">
+    <div class="on-dark flex flex-col gap-4 rounded-lg bg-marro p-6 text-white sm:flex-row sm:items-center sm:p-8">
+      <span class="grid size-14 shrink-0 place-items-center rounded-full bg-white font-display text-xl font-bold text-marro" aria-hidden="true">+18</span>
+      <div>
+        <h2 id="age-title" class="font-display text-xl font-bold">{e.ageTitle}</h2>
+        <p class="mt-1">{e.age}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserva -->
+  <section id="reserva" class="py-20 lg:py-24" aria-labelledby="book-title" data-hide-mobile-cta>
+    <div class="container-site">
+      <p class="eyebrow">{t.misc.bookEyebrow}</p>
+      <h2 id="book-title" class="mt-3 text-h2">{e.bookTitle}</h2>
+      <p class="mt-4 max-w-2xl text-lead text-lila-soft">{e.bookIntro}</p>
+
+      <div class="mt-10">
+        <SessionCalendar
+          client:load
+          sessions={sessionsData.sessions}
+          t={t.calendar}
+          lang={lang}
+          calcomUser={import.meta.env.PUBLIC_CALCOM_USER}
+          example={sessionsData.example}
+          exampleText={e.examplesNotice}
+        />
+      </div>
+
+      <form id="form-reserva" data-form data-track="booking_submitted" data-subject="Arrels Compartides · Reserva experiència" data-success={b.success}
+        class="mt-12 rounded-lg border border-linia bg-white p-6 sm:p-8 lg:p-10" aria-labelledby="form-reserva-title">
+        <h3 id="form-reserva-title" tabindex="-1" class="text-h3">{e.formTitle}</h3>
+        <p class="mt-2 flex items-start gap-2 text-sm text-lila-soft"><Icon name="info" class="mt-0.5 size-4 shrink-0" />{e.groupHint}</p>
+        <input type="hidden" name="tipus" value="reserva" />
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          <SelectField class="sm:col-span-2" name="sessio" label={b.session} required placeholder={b.sessionPlaceholder} options={sessionOptions} />
+          <p data-waitlist-note hidden class="-mt-3 rounded-md bg-violeta-50 p-3 text-sm font-semibold text-blau sm:col-span-2">{b.waitlistNote}</p>
+          <TextField name="nom" label={t.common.name} required autocomplete="name" />
+          <TextField name="email" type="email" label={t.common.email} required autocomplete="email" />
+          <TextField name="telefon" type="tel" label={t.common.phone} required autocomplete="tel" />
+          <SelectField name="persones" label={b.people} required placeholder="…"
+            options={Array.from({ length: 15 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))} />
+          <RadioCards class="sm:col-span-2" name="ambaixador" legend={b.ambassador} value="no"
+            options={[
+              { value: 'si', label: b.ambassadorYes, description: b.ambassadorYesText },
+              { value: 'no', label: b.ambassadorNo, description: b.ambassadorNoText },
+            ]} />
+          <TextField class="sm:col-span-2" name="accessibilitat" label={b.needs} hint={b.needsHint} multiline rows={3} />
+          <div class="space-y-3 sm:col-span-2">
+            <CheckboxField id="f-privacitat-reserva" name="privacitat" required><Fragment set:html={t.common.privacy} /></CheckboxField>
+            <CheckboxField id="f-majors" name="majors18" required>{b.adults}</CheckboxField>
+          </div>
+          <div class="hidden" aria-hidden="true"><label>{t.common.honeypot}<input name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="flex flex-col gap-4 sm:col-span-2">
+            <div><Button type="submit" size="lg" iconEnd="arrow-right">{b.submit}</Button></div>
+            <FormStatus />
+          </div>
+        </div>
+      </form>
+
+      <!-- Lista de espera / fuera de temporada -->
+      <form id="avisam" data-form data-track="waitlist_submitted" data-subject="Arrels Compartides · Avisa'm (reserves)" data-success={t.home.urgency.notifySuccess}
+        class="mt-8 flex flex-col gap-4 rounded-lg bg-turquesa-50 p-6 sm:p-8">
+        <div>
+          <h3 class="text-h3">{t.calendar.notifyTitle}</h3>
+          <p class="mt-1 text-lila-soft">{t.calendar.notifyText}</p>
+        </div>
+        <input type="hidden" name="tipus" value="avisam-reserves" />
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+          <TextField id="f-email-avisam-exp" class="flex-1" name="email" type="email" label={t.common.email} required autocomplete="email" />
+          <Button type="submit" class="sm:mt-[2.15rem]">{t.home.urgency.notifyCta}</Button>
+        </div>
+        <CheckboxField id="f-privacitat-avisam-exp" name="privacitat" required><Fragment set:html={t.common.privacy} /></CheckboxField>
+        <div class="hidden" aria-hidden="true"><input name="botcheck" tabindex="-1" autocomplete="off" /></div>
+        <FormStatus />
+      </form>
+    </div>
+  </section>
+
+  <!-- Com arribar -->
+  <section id="com-arribar" class="bg-fons py-20 lg:py-24" aria-labelledby="map-title">
+    <div class="container-site grid items-start gap-10 lg:grid-cols-2">
+      <div>
+        <h2 id="map-title" class="text-h2">{e.accessTitle}</h2>
+        <p class="mt-5 flex items-start gap-3 text-lead"><Icon name="pin" class="mt-1 size-6 shrink-0 text-turquesa-text" /><span set:html={markPlaceholders(e.address)} /></p>
+        <h3 class="mt-10 text-h3">{e.accessibilityTitle}</h3>
+        <p class="mt-3 text-lila-soft" set:html={markPlaceholders(e.accessibility)} />
+      </div>
+      <MapEmbed title={e.mapTitle} button={e.mapLoad} note={e.mapNote} />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="preguntes" class="py-20 lg:py-24" aria-labelledby="xfaq-title">
+    <div class="container-site max-w-4xl">
+      <h2 id="xfaq-title" class="text-h2">{e.faqTitle}</h2>
+      <div class="mt-8 divide-y divide-linia border-y border-linia">
+        {faq.map((it) => (
+          <details class="group">
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+              {it.q}
+              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-fons transition-transform duration-300 group-open:rotate-180 group-open:bg-turquesa"><Icon name="chevron-down" class="size-5" /></span>
+            </summary>
+            <p class="max-w-prose pb-6 pr-12 text-lila-soft" set:html={markPlaceholders(it.a)} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  // Conecta el calendario con el formulario
+  const form = document.getElementById('form-reserva') as HTMLFormElement | null;
+  if (form) {
+    const select = form.querySelector<HTMLSelectElement>('select[name=sessio]')!;
+    const people = form.querySelector<HTMLSelectElement>('select[name=persones]')!;
+    const note = form.querySelector<HTMLElement>('[data-waitlist-note]')!;
+    const apply = (remaining: number | null) => {
+      [...people.options].forEach((o) => { if (o.value) o.disabled = remaining !== null && remaining > 0 && Number(o.value) > remaining; });
+      note.hidden = remaining !== 0;
+    };
+    window.addEventListener('arrels:session', (ev) => {
+      const { id, remaining } = (ev as CustomEvent).detail;
+      select.value = id;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      apply(remaining);
+      form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      form.querySelector<HTMLElement>('#form-reserva-title')?.focus({ preventScroll: true });
+    });
+    select.addEventListener('change', () => { if (!select.value) apply(null); });
+  }
+</script>

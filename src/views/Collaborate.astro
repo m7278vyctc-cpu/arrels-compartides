@@ -1,0 +1,118 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import EasyRead from '../components/sections/EasyRead.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Card from '../components/ui/Card.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import Icon, { type IconName } from '../components/ui/Icon.astro';
+import Handwritten from '../components/ui/Handwritten.astro';
+import PhotoPlaceholder from '../components/ui/PhotoPlaceholder.astro';
+import TextField from '../components/forms/TextField.astro';
+import SelectField from '../components/forms/SelectField.astro';
+import CheckboxField from '../components/forms/CheckboxField.astro';
+import FormStatus from '../components/forms/FormStatus.astro';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { markPlaceholders } from '../utils/mark';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+const c = t.collaborate;
+const look: Record<string, [IconName, string, string]> = {
+  voluntariat: ['hand', 'turquesa', 'voluntariat'],
+  empreses: ['people', 'violeta', 'empresa'],
+  donacions: ['heart', 'verd', 'donacio'],
+};
+const typeOptions = Object.entries(c.typeOptions).map(([value, label]) => ({ value, label }));
+---
+<SiteLayout title={c.meta.title} description={c.meta.description}>
+  <EasyRead title={t.common.easyRead} lines={c.easyRead} note={t.common.easyReadNote} />
+  <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} tone="violeta" />
+
+  <!-- Tres vies -->
+  <section class="py-20 lg:py-24" aria-label={c.intro}>
+    <div class="container-site">
+      <ul class="grid gap-5 md:grid-cols-3">
+        {c.ways.map((w, i) => (
+          <Card as="li" tone={look[w.key][1] as 'turquesa'} interactive class="flex flex-col gap-4" data-reveal style={`transition-delay:${i * 80}ms`}>
+            <span class="grid size-14 place-items-center rounded-full bg-white text-lila"><Icon name={look[w.key][0]} class="size-7" /></span>
+            <h2 class="text-h3">{w.title}</h2>
+            <p class="text-lila-soft">{w.text}</p>
+            <Button href={`#${w.key}`} variant="ghost" iconEnd="arrow-right" class="mt-auto self-start" data-type={look[w.key][2]} data-track="collab_way_click" data-track-props={JSON.stringify({ tipus: look[w.key][2] })}>{w.cta}</Button>
+          </Card>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Voluntariat -->
+  <section id="voluntariat" class="bg-fons py-20 lg:py-24" aria-labelledby="vol-title">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <h2 id="vol-title" class="text-h2">{c.volunteerTitle}</h2>
+        <p class="mt-5 text-lead text-lila-soft">{c.volunteer}</p>
+        <ul class="mt-6 space-y-3">
+          {c.volunteerPoints.map((p) => <li class="flex items-center gap-3 font-semibold"><span class="grid size-7 place-items-center rounded-full bg-turquesa text-lila"><Icon name="check" class="size-4" /></span>{p}</li>)}
+        </ul>
+        <Handwritten class="mt-8">{t.misc.volunteerHand}</Handwritten>
+      </div>
+      <PhotoPlaceholder id="F08" label={t.photos.F08} ratio="4/3" tone="turquesa" />
+    </div>
+  </section>
+
+  <!-- Empreses + Donacions -->
+  <section class="py-20 lg:py-24">
+    <div class="container-site grid gap-5 lg:grid-cols-2">
+      <Card as="section" id="empreses" tone="violeta" shape class="flex flex-col gap-4" aria-labelledby="emp-title">
+        <Badge tone="violeta" class="self-start bg-white!">{c.companyBadge}</Badge>
+        <h2 id="emp-title" class="text-h2">{c.companyTitle}</h2>
+        <p class="text-lead text-lila-soft">{c.company}</p>
+        <p class="rounded-md bg-white p-4 font-semibold">{c.companySoon}</p>
+      </Card>
+      <Card as="section" id="donacions" tone="verd" shape class="flex flex-col gap-4" aria-labelledby="don-title">
+        <h2 id="don-title" class="text-h2">{c.donateTitle}</h2>
+        <p class="text-lead text-lila-soft">{c.donate}</p>
+        <p class="rounded-md bg-white p-4" set:html={markPlaceholders(c.donatePlaceholder)} />
+      </Card>
+    </div>
+  </section>
+
+  <!-- Formulari segmentat -->
+  <section id="formulari" class="bg-fons py-20 lg:py-24" aria-labelledby="cform-title">
+    <div class="container-site max-w-3xl">
+      <form id="form-collabora" data-form data-track="collab_submitted" data-subject="Arrels Compartides · Col·laboració" data-success={c.success}
+        class="rounded-lg border border-linia bg-white p-6 sm:p-8 lg:p-10" aria-labelledby="cform-title">
+        <h2 id="cform-title" class="text-h2">{c.formTitle}</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          <SelectField class="sm:col-span-2" name="tipus" label={c.type} required placeholder="…" options={typeOptions} />
+          <div class="sm:col-span-2" data-show-if="tipus=voluntariat">
+            <TextField name="disponibilitat" label={c.availability} hint={c.availabilityHint} />
+          </div>
+          <div class="grid gap-6 sm:col-span-2 sm:grid-cols-2" data-show-if="tipus=empresa">
+            <TextField name="empresa" label={c.company_name} required autocomplete="organization" />
+            <TextField name="persones_equip" type="number" min={1} label={c.teamSize} />
+          </div>
+          <TextField name="nom" label={t.common.name} required autocomplete="name" />
+          <TextField name="email" type="email" label={t.common.email} required autocomplete="email" />
+          <TextField class="sm:col-span-2" name="telefon" type="tel" label={t.common.phone} autocomplete="tel" />
+          <TextField class="sm:col-span-2" name="missatge" label={t.common.message} multiline rows={4} />
+          <div class="sm:col-span-2">
+            <CheckboxField id="f-privacitat-collabora" name="privacitat" required><Fragment set:html={t.common.privacy} /></CheckboxField>
+          </div>
+          <div class="hidden" aria-hidden="true"><input name="botcheck" tabindex="-1" autocomplete="off" /></div>
+          <div class="flex flex-col gap-4 sm:col-span-2">
+            <div><Button type="submit" size="lg" iconEnd="arrow-right">{t.common.send}</Button></div>
+            <FormStatus />
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  // Los enlaces de las tres vías preseleccionan el tipo de colaboración
+  const sel = document.querySelector<HTMLSelectElement>('#form-collabora select[name=tipus]');
+  document.querySelectorAll<HTMLElement>('[data-type]').forEach((a) =>
+    a.addEventListener('click', () => { if (sel) { sel.value = a.dataset.type!; sel.dispatchEvent(new Event('change', { bubbles: true })); } }),
+  );
+</script>

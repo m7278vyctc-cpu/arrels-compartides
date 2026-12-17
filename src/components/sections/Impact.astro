@@ -22,7 +22,7 @@ const colors = ['bg-turquesa', 'bg-verd-clar', 'bg-violeta', 'bg-marro'];
           <span aria-hidden="true" class:list={['absolute left-0 top-0 h-1.5 w-full', colors[i]]} />
           <dt class="order-2 mt-2 text-lila-soft">{im.items[x.key as keyof typeof im.items]}</dt>
           <dd class="font-display text-[clamp(2.25rem,1.8rem+2vw,3.5rem)] font-bold leading-none tabular-nums" data-count={x.value ?? undefined}>
-            {x.value === null ? <span class="text-lila-soft/60">[00]</span> : x.value}
+            {x.value === null ? <span class="text-[#8A7FA0]">[00]</span> : x.value}
           </dd>
         </div>
       ))}

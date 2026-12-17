@@ -1,4 +1,5 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 /**
  * Botón / enlace con aspecto de botón.
  *  primary   → azul oscuro, CTA principal (9.27:1)
@@ -27,7 +28,7 @@ const {
 } = Astro.props;
 
 const base =
-  'group inline-flex items-center justify-center gap-2 rounded-full font-display font-bold ' +
+  'group inline-flex items-center justify-center gap-2 rounded-full font-display font-bold no-underline ' +
   'transition-[background-color,color,box-shadow,transform] duration-200 ease-out-soft ' +
   'motion-safe:active:scale-[0.98] select-none whitespace-nowrap ' +
   'aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50';
@@ -46,6 +47,7 @@ const variants = {
 const classes = [base, sizes[size], variants[variant], cls].join(' ');
 const Tag = href ? 'a' : 'button';
 const ext = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const tr = useTranslations(getLangFromUrl(Astro.url));
 ---
 <Tag
   class={classes}
@@ -61,5 +63,5 @@ const ext = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
   {iconEnd && (
     <Icon name={iconEnd} class="size-5 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
   )}
-  {external && <span class="sr-only"> (s'obre en una pestanya nova)</span>}
+  {external && <span class="sr-only"> {tr.misc.newTab}</span>}
 </Tag>

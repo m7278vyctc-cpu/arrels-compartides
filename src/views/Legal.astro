@@ -1,0 +1,58 @@
+---
+/** Páginas legales (avís legal, privacitat, cookies) en CA/ES. El texto está en src/content/legal/*.md */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { markPlaceholders } from '../utils/mark';
+
+interface Props { kind: 'legal' | 'privacy' | 'cookies' }
+const { kind } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const l = t.legalPages;
+const file = { legal: 'avis-legal', privacy: 'privacitat', cookies: 'cookies' }[kind];
+const docs = import.meta.glob<{ compiledContent: () => Promise<string> | string }>('../content/legal/*.md', { eager: true });
+const doc = docs[`../content/legal/${file}.${lang}.md`];
+const page = l[kind];
+let tables = 0;
+const html = markPlaceholders(await doc.compiledContent())
+  .replace(/<table>/g, () => `<div class="table-wrap" role="region" tabindex="0" aria-label="${page.title} · ${++tables}"><table>`)
+  .replace(/<\/table>/g, '</table></div>');
+---
+<SiteLayout title={`${page.title} · Arrels Compartides`} description={page.description}>
+  <PageHero eyebrow={page.title} title={page.title}>
+    <Badge tone="placeholder" icon="info" class="mt-6">{l.notice}</Badge>
+  </PageHero>
+  <section class="py-16 lg:py-20">
+    <div class="container-site">
+      <article class="legal" set:html={html} />
+      {kind === 'cookies' && (
+        <div data-analytics-optout class="legal mt-10 rounded-lg bg-turquesa-50 p-6 sm:p-8">
+          <h2 class="mt-0!">{l.analyticsTitle}</h2>
+          <p data-state aria-live="polite" data-on={l.analyticsOn} data-off={l.analyticsOff}>{l.analyticsOn}</p>
+          <Button variant="outline" data-toggle data-disable={l.analyticsDisable} data-enable={l.analyticsEnable}>{l.analyticsDisable}</Button>
+        </div>
+      )}
+    </div>
+  </section>
+</SiteLayout>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-analytics-optout]');
+  if (box) {
+    const state = box.querySelector<HTMLElement>('[data-state]')!;
+    const btn = box.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const sync = () => {
+      const off = localStorage.getItem('plausible_ignore') === 'true';
+      state.textContent = off ? state.dataset.off! : state.dataset.on!;
+      btn.textContent = off ? btn.dataset.enable! : btn.dataset.disable!;
+    };
+    btn.addEventListener('click', () => {
+      if (localStorage.getItem('plausible_ignore') === 'true') localStorage.removeItem('plausible_ignore');
+      else localStorage.setItem('plausible_ignore', 'true');
+      sync();
+    });
+    sync();
+  }
+</script>

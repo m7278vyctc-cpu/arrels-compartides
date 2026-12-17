@@ -4,12 +4,12 @@ import Icon from '../ui/Icon.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 const t = useTranslations(getLangFromUrl(Astro.url));
 ---
-<div data-mobile-cta class="fixed inset-x-0 bottom-0 z-30 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ease-out-soft data-[hidden]:translate-y-[130%] sm:hidden">
+<nav aria-label={t.nav.book} data-mobile-cta class="fixed inset-x-0 bottom-0 z-30 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ease-out-soft data-[hidden]:translate-y-[130%] sm:hidden">
   <a href={t.routes.booking} data-track="cta_reserva_click" data-track-props='{"pos":"floating"}'
     class="flex min-h-14 items-center justify-center gap-2 rounded-full bg-blau px-6 font-display text-[1.0625rem] font-bold text-white no-underline shadow-lift hover:bg-blau-hover hover:text-white">
     <Icon name="calendar" class="size-5" />{t.nav.mobileCta}
   </a>
-</div>
+</nav>
 <script>
   const bar = document.querySelector<HTMLElement>('[data-mobile-cta]');
   const targets = document.querySelectorAll('[data-hide-mobile-cta]');

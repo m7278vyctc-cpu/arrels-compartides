@@ -120,7 +120,7 @@ export default function SessionCalendar({ sessions, t, lang, calcomUser, example
           {Array.from({ length: daysInMonth }, (_, i) => {
             const key = `${months[monthIdx]}-${pad(i + 1)}`;
             const has = byDay.has(key);
-            if (!has) return <span class="grid aspect-square place-items-center rounded-md text-lila-soft/60">{i + 1}</span>;
+            if (!has) return <span class="grid aspect-square place-items-center rounded-md text-lila-soft">{i + 1}</span>;
             const best = dayBest(key);
             const selected = day === key;
             const count = byDay.get(key)!.length;
@@ -130,7 +130,7 @@ export default function SessionCalendar({ sessions, t, lang, calcomUser, example
                 data-day={key}
                 tabIndex={selected || (!sessionDays.includes(day ?? '') && key === sessionDays[0]) ? 0 : -1}
                 aria-pressed={selected}
-                aria-label={`${longDate(key)}: ${count} ${count > 1 ? 'sessions' : 'sessió'}, ${best === 'open' ? t.legendOpen : best === 'last' ? t.legendLast : t.legendFull}`}
+                aria-label={`${longDate(key)}: ${count} ${count > 1 ? t.sessions : t.session}, ${best === 'open' ? t.legendOpen : best === 'last' ? t.legendLast : t.legendFull}`}
                 onClick={() => setDay(key)}
                 onKeyDown={(e) => onKey(e as unknown as KeyboardEvent, key)}
                 class={`relative grid aspect-square place-items-center rounded-md font-display text-lg font-bold transition-colors ${selected ? 'bg-blau text-white' : best === 'full' || best === 'cancelled' ? 'bg-fons text-lila-soft' : 'bg-turquesa-50 text-lila hover:bg-turquesa'}`}
@@ -141,7 +141,7 @@ export default function SessionCalendar({ sessions, t, lang, calcomUser, example
             );
           })}
         </div>
-        <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-lila-soft" aria-label="Llegenda">
+        <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-lila-soft" aria-label={t.legend}>
           <li class="flex items-center gap-2"><span class={`size-2.5 rounded-full ${dot.open}`} />{t.legendOpen}</li>
           <li class="flex items-center gap-2"><span class={`size-2.5 rounded-full ${dot.last}`} />{t.legendLast}</li>
           <li class="flex items-center gap-2"><span class={`size-2.5 rounded-full ${dot.full}`} />{t.legendFull}</li>

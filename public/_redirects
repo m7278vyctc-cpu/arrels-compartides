@@ -1,0 +1,5 @@
+# Netlify: idioma de entrada según el navegador (castellano → /es/, resto → /ca/)
+/            /es/   302!  Language=es
+/            /ca/   302!
+# Páginas no encontradas en castellano
+/es/*        /es/404/   404

@@ -4,6 +4,7 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import MobileCTA from '../components/layout/MobileCTA.astro';
 import { getLangFromUrl, useTranslations, alternatePath } from '../i18n/utils';
+import siteData from '../data/site.json';
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -13,6 +14,21 @@ const path = Astro.url.pathname;
 const site = Astro.site ?? new URL('https://example.org');
 const canonical = new URL(path, site).href;
 const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+const ogImage = new URL(`/og/og-${lang}.png`, site).href;
+const ngo = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': new URL('/#org', site).href,
+  name: 'Arrels Compartides',
+  alternateName: t.meta.tagline,
+  url: new URL(t.routes.home, site).href,
+  logo: new URL('/brand/logo-mark-512.png', site).href,
+  description: t.meta.home.description,
+  areaServed: 'Maresme',
+  address: { '@type': 'PostalAddress', addressLocality: 'Mataró', addressRegion: 'Barcelona', addressCountry: 'ES' },
+  parentOrganization: { '@type': 'NGO', name: 'Fundació Maresme', url: siteData.foundationUrl },
+  nonprofitStatus: 'Nonprofit',
+};
 ---
 <BaseLayout title={title} description={description} lang={lang}>
   <Fragment slot="head">
@@ -26,7 +42,16 @@ const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'ca' ? 'ca_ES' : 'es_ES'} />
+    <meta property="og:locale:alternate" content={lang === 'ca' ? 'es_ES' : 'ca_ES'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${t.meta.siteName} · ${t.meta.tagline}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(ngo)} />
     {plausible && <script defer data-domain={plausible} src="https://plausible.io/js/script.js"></script>}
     {plausible && <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>}
   </Fragment>
