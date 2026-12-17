@@ -2,11 +2,12 @@
 import Icon from '../ui/Icon.astro';
 interface Option { value: string; label: string; disabled?: boolean }
 interface Props {
+  id?: string;
   name: string; label: string; options: Option[]; required?: boolean; hint?: string;
   error?: string; placeholder?: string; value?: string; class?: string;
 }
 const { name, label, options, required = false, hint, error, placeholder, value, class: cls = '' } = Astro.props;
-const id = `f-${name}`;
+const id = Astro.props.id ?? `f-${name}`;
 const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
 ---
 <div class:list={['flex flex-col gap-1.5', cls]} data-field>

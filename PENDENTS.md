@@ -3,7 +3,8 @@
 Datos que faltan. En la web aparecen como `[PLACEHOLDER]`. Marca `[x]` cuando esté resuelto.
 
 ## Bloqueantes para publicar
-- [ ] **Logo oficial** en `/public/brand/` (SVG preferible). Ahora se usa un logo **provisional** recreado desde la descripción (`src/components/ui/Logo.astro` + `public/favicon.svg`).
+- [x] Logo oficial recibido (JPG) e integrado.
+- [ ] Logo en **SVG o PNG con fondo transparente** (mejor nitidez; ahora el fondo se ha quitado por software a partir del JPG).
 - [ ] Precio de la experiencia
 - [ ] Precio del padrinaje Particular (anual)
 - [ ] Precio del padrinaje Regal
@@ -26,6 +27,10 @@ Datos que faltan. En la web aparecen como `[PLACEHOLDER]`. Marca `[x]` cuando es
 - [ ] Confirmar la frase "60 anys acompanyant persones" con la Fundació
 - [ ] Validación de los textos de Lectura fàcil por personas usuarias de la Fundació
 - [ ] Fotos reales (ver `FOTOS.md`, fase 4)
+
+## Técnico
+- [ ] Claves de servicios (variables de entorno): `PUBLIC_WEB3FORMS_KEY`, `PUBLIC_LEAD_ENDPOINT` (Brevo), `PUBLIC_PLAUSIBLE_DOMAIN`. Sin ellas los formularios funcionan en **modo de prueba**.
+- [ ] PDF de la receta tradicional ilustrada (imán de leads)
 
 ## Decisiones técnicas (ver `docs/FASE-1-PLA.md`, sección 0)
 - [x] D1 Reservas: Cal.com + calendario propio (aprobado)

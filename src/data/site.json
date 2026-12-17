@@ -1,0 +1,35 @@
+{
+  "_comment": "Datos editables. Todo lo que es [PLACEHOLDER] está pendiente (ver PENDENTS.md).",
+  "prices": {
+    "experience": "[PREU]",
+    "sponsorParticular": "[PREU]",
+    "sponsorGift": "[PREU]",
+    "ambassadorDiscount": "[PLACEHOLDER]"
+  },
+  "season": {
+    "_comment": "bookingOpen=true cuando haya sesiones publicadas en sessions.json",
+    "bookingOpen": false,
+    "santJoanMonth": 6,
+    "santJoanDay": 23,
+    "seasonStartDay": 16,
+    "seasonEndDay": 30
+  },
+  "contact": {
+    "email": "[PLACEHOLDER]",
+    "phone": "[PLACEHOLDER]",
+    "whatsapp": "[PLACEHOLDER]",
+    "address": "[PLACEHOLDER] Mataró"
+  },
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "impact": [
+    { "key": "participants", "value": null },
+    { "key": "trees", "value": null },
+    { "key": "sponsors", "value": null },
+    { "key": "kits", "value": null }
+  ],
+  "foundationUrl": "https://fundaciomaresme.cat"
+}

@@ -107,8 +107,13 @@
   ::selection { background: var(--color-turquesa); color: var(--color-lila); }
 
   /* Modo Lectura fàcil: más grande, más aire */
-  html[data-easy-read='true'] { font-size: 118.75%; line-height: 1.8; letter-spacing: 0.01em; }
-  html[data-easy-read='true'] p { max-width: 60ch; }
+  /* Solo el contenido crece; la cabecera y el pie mantienen su tamaño para no desbordar */
+  html[data-easy-read='true'] main :is(p, li, dd, dt, label, summary, blockquote, figcaption) {
+    font-size: max(1.1875rem, 1em);
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+  }
+  html[data-easy-read='true'] main p { max-width: 60ch; }
 }
 
 /* ------------------------------------------------------------------ Utilidades */
@@ -141,3 +146,7 @@
   }
   [data-reveal].is-visible { opacity: 1; transform: none; }
 }
+
+/* Lectura fàcil: bloques solo visibles con el modo activado */
+.easy-read-block { display: none; }
+html[data-easy-read='true'] .easy-read-block { display: block; }

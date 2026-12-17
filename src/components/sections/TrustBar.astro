@@ -1,0 +1,20 @@
+---
+import Icon from '../ui/Icon.astro';
+import site from '../../data/site.json';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+const tr = t.home.trust;
+---
+<section aria-label={tr.text} class="border-y border-linia bg-fons">
+  <div class="container-site flex flex-col items-center justify-between gap-3 py-5 text-center sm:flex-row sm:text-left">
+    <p class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="grid size-9 place-items-center rounded-full bg-white text-turquesa-text shadow-soft" aria-hidden="true"><Icon name="heart" class="size-5" /></span>
+      <strong class="font-display text-lg">{tr.text}</strong>
+      <span class="hidden text-linia sm:inline" aria-hidden="true">·</span>
+      <span class="text-lila-soft">{tr.years}</span>
+    </p>
+    <a href={site.foundationUrl} target="_blank" rel="noopener noreferrer" data-track="foundation_link" class="inline-flex min-h-11 items-center gap-2 font-semibold">
+      {tr.link}<Icon name="external" class="size-4" /><span class="sr-only">{t.a11y.newTab}</span>
+    </a>
+  </div>
+</section>

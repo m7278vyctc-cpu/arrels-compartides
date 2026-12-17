@@ -1,0 +1,35 @@
+---
+import Button from '../ui/Button.astro';
+import Handwritten from '../ui/Handwritten.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import HeroArt from '../illustrations/HeroArt.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+const h = t.home.hero;
+const factIcons: IconName[] = ['clock', 'people', 'gift'];
+---
+<section class="relative isolate overflow-hidden" aria-labelledby="hero-title">
+  <div class="container-site grid items-center gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-24 lg:pt-16">
+    <div class="flex flex-col items-start">
+      <h1 id="hero-title" class="text-display">
+        <span class="block">{h.title1}</span>
+        <span class="block text-turquesa-text">{h.title2}</span>
+        <span class="block">{h.title3}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lead text-lila-soft">{h.subtitle}</p>
+      <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row" data-hide-mobile-cta>
+        <Button href={t.routes.booking} size="lg" iconEnd="arrow-right" data-track="cta_reserva_click" data-track-props='{"pos":"hero"}'>{h.ctaPrimary}</Button>
+        <Button href={t.routes.sponsor} variant="secondary" size="lg" icon="tree" data-track="cta_apadrina_click" data-track-props='{"pos":"hero"}'>{h.ctaSecondary}</Button>
+      </div>
+      <Handwritten class="mt-7">{h.hand}</Handwritten>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[0.9375rem] font-semibold">
+        {h.facts.map((f, i) => (
+          <li class="flex items-center gap-2"><Icon name={factIcons[i]} class="size-5 text-turquesa-text" />{f}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
+      <HeroArt class="h-auto w-full" title={h.illustrationAlt} />
+    </div>
+  </div>
+</section>

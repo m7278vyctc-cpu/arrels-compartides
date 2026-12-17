@@ -1,0 +1,73 @@
+---
+import Logo from '../ui/Logo.astro';
+import Icon from '../ui/Icon.astro';
+import Handwritten from '../ui/Handwritten.astro';
+import site from '../../data/site.json';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const f = t.footer;
+const nav = [
+  [t.routes.project, t.nav.project], [t.routes.experience, t.nav.experience],
+  [t.routes.sponsor, t.nav.sponsor], [t.routes.collaborate, t.nav.collaborate], [t.routes.contact, t.nav.contact],
+];
+const exp = [`${t.routes.experience}#reserva`, `${t.routes.experience}#kit`, `${t.routes.experience}#com-arribar`];
+const isPh = (v: string) => v.includes('[PLACEHOLDER]');
+const linkCls = 'text-white/90 no-underline hover:text-white hover:underline';
+---
+<footer class="on-dark relative isolate overflow-hidden bg-blau text-white">
+  <svg aria-hidden="true" class="absolute -right-36 -top-36 -z-10 size-72" viewBox="0 0 200 200">
+    <defs><clipPath id="ft-c"><circle cx="120" cy="80" r="80" /></clipPath></defs>
+    <circle cx="120" cy="80" r="80" fill="#1DB4B7" opacity=".25" />
+    
+  </svg>
+
+  <div class="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div class="flex flex-col gap-5">
+      <a href={t.routes.home} aria-label={t.a11y.home} class="self-start rounded-md"><Logo tone="white" class="h-12 w-auto" /></a>
+      <Handwritten tone="white" underline={false}>{t.meta.tagline}</Handwritten>
+      <a href={site.foundationUrl} target="_blank" rel="noopener noreferrer" class={`inline-flex max-w-xs items-center gap-2 self-start font-semibold ${linkCls}`}>
+        <span>{f.foundation}</span><Icon name="external" class="size-4 shrink-0" /><span class="sr-only">{t.a11y.newTab}</span>
+      </a>
+    </div>
+
+    <nav aria-labelledby="ft-nav">
+      <h2 id="ft-nav" class="text-base font-bold">{f.navTitle}</h2>
+      <ul class="mt-4 space-y-2.5">{nav.map(([h, l]) => <li><a href={h} class={linkCls}>{l}</a></li>)}</ul>
+    </nav>
+
+    <nav aria-labelledby="ft-exp">
+      <h2 id="ft-exp" class="text-base font-bold">{f.experienceTitle}</h2>
+      <ul class="mt-4 space-y-2.5">{f.experienceLinks.map((l, i) => <li><a href={exp[i]} class={linkCls}>{l}</a></li>)}</ul>
+    </nav>
+
+    <div>
+      <h2 class="text-base font-bold">{f.contactTitle}</h2>
+      <ul class="mt-4 space-y-3">
+        <li class="flex items-center gap-3"><Icon name="mail" class="size-5 shrink-0 text-turquesa" />
+          {isPh(site.contact.email) ? <span class="text-white/90">{site.contact.email}</span> : <a href={`mailto:${site.contact.email}`} class={linkCls}>{site.contact.email}</a>}</li>
+        <li class="flex items-center gap-3"><Icon name="phone" class="size-5 shrink-0 text-turquesa" />
+          {isPh(site.contact.phone) ? <span class="text-white/90">{site.contact.phone}</span> : <a href={`tel:${site.contact.phone}`} class={linkCls}>{site.contact.phone}</a>}</li>
+        <li class="flex items-center gap-3"><Icon name="pin" class="size-5 shrink-0 text-turquesa" /><span class="text-white/90">{site.contact.address}</span></li>
+      </ul>
+      <h2 class="mt-8 text-base font-bold">{f.socialTitle}</h2>
+      <p class="mt-3 text-white/90">[PLACEHOLDER]</p>
+    </div>
+  </div>
+
+  <div class="border-t border-white/20 bg-[#08309a]">
+    <div class="container-site flex flex-col gap-4 py-6 text-sm lg:flex-row lg:items-center lg:justify-between">
+      <p class="flex items-center gap-3 font-semibold">
+        <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-white font-display text-xs font-bold text-blau">+18</span>
+        {f.responsible}
+      </p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        <li><a href={t.routes.legal} class={linkCls}>{f.legal}</a></li>
+        <li><a href={t.routes.privacy} class={linkCls}>{f.privacy}</a></li>
+        <li><a href={t.routes.cookies} class={linkCls}>{f.cookies}</a></li>
+        <li class="text-white/90">© {new Date().getFullYear()} {f.rights}</li>
+      </ul>
+    </div>
+  </div>
+</footer>

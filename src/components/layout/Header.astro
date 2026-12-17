@@ -1,0 +1,157 @@
+---
+import Logo from '../ui/Logo.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { getLangFromUrl, useTranslations, alternatePath } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const path = Astro.url.pathname;
+const links = [
+  { href: t.routes.project, label: t.nav.project },
+  { href: t.routes.experience, label: t.nav.experience },
+  { href: t.routes.sponsor, label: t.nav.sponsor },
+  { href: t.routes.collaborate, label: t.nav.collaborate },
+  { href: t.routes.contact, label: t.nav.contact },
+];
+const isActive = (href: string) => path.startsWith(href);
+const other = lang === 'ca' ? 'es' : 'ca';
+---
+<header data-header class="sticky top-0 z-40 border-b border-transparent bg-white/95 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 data-[scrolled]:border-linia data-[scrolled]:shadow-soft">
+  <div class="container-site flex h-[4.5rem] items-center gap-3 lg:h-20">
+    <a href={t.routes.home} class="shrink-0 rounded-md" aria-label={t.a11y.home}>
+      <Logo class="h-11 w-auto lg:h-14" title={t.meta.siteName} />
+    </a>
+
+    <nav aria-label={t.a11y.mainNav} class="ml-auto hidden xl:block">
+      <ul class="flex items-center gap-1">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={isActive(l.href) ? 'page' : undefined}
+              class="relative inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2.5 font-semibold text-lila no-underline transition-colors hover:bg-fons hover:text-lila aria-[current=page]:text-blau aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-2.5 aria-[current=page]:after:bottom-1.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-turquesa"
+            >{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 xl:ml-4">
+      <button
+        type="button"
+        data-easy-read-toggle
+        aria-pressed="false"
+        title={t.nav.easyRead}
+        class="hidden min-h-11 items-center gap-2 rounded-full px-3 font-semibold text-lila transition-colors hover:bg-fons aria-pressed:bg-turquesa-50 aria-pressed:text-turquesa-text sm:inline-flex"
+        data-track="easy_read_toggle"
+      >
+        <Icon name="eye" class="size-5" />
+        <span class="hidden whitespace-nowrap lg:inline">{t.nav.easyRead}</span>
+        <span class="sr-only lg:hidden">{t.nav.easyRead}</span>
+      </button>
+
+      <nav aria-label={t.a11y.langNav} class="hidden sm:block">
+        <ul class="flex items-center rounded-full border-2 border-linia p-0.5 text-sm font-bold">
+          <li>
+            {lang === 'ca'
+              ? <span aria-current="true" class="grid min-h-9 min-w-10 place-items-center rounded-full bg-lila px-2 text-white"><abbr title="Català" class="no-underline">CA</abbr></span>
+              : <a href={alternatePath(path, 'ca')} lang="ca" hreflang="ca" data-track="lang_switch" class="grid min-h-9 min-w-10 place-items-center rounded-full px-2 text-lila no-underline hover:bg-fons" title="Català">CA</a>}
+          </li>
+          <li>
+            {lang === 'es'
+              ? <span aria-current="true" class="grid min-h-9 min-w-10 place-items-center rounded-full bg-lila px-2 text-white"><abbr title="Castellano" class="no-underline">ES</abbr></span>
+              : <a href={alternatePath(path, 'es')} lang="es" hreflang="es" data-track="lang_switch" class="grid min-h-9 min-w-10 place-items-center rounded-full px-2 text-lila no-underline hover:bg-fons" title="Castellano">ES</a>}
+          </li>
+        </ul>
+      </nav>
+
+      <span class="max-[379px]:hidden"><Button href={t.routes.booking} data-track="cta_reserva_click" data-track-props='{"pos":"header"}'>{t.nav.book}</Button></span>
+
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="grid size-11 place-items-center rounded-full text-lila hover:bg-fons xl:hidden"
+      >
+        <span data-icon-open><Icon name="menu" class="size-6" /></span>
+        <span data-icon-close class="hidden"><Icon name="close" class="size-6" /></span>
+        <span class="sr-only" data-menu-label data-open={t.a11y.menuOpen} data-close={t.a11y.menuClose}>{t.a11y.menuOpen}</span>
+      </button>
+    </div>
+  </div>
+
+</header>
+
+  <!-- Menú móvil / tablet -->
+  <div id="mobile-menu" hidden class="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto overscroll-contain bg-white lg:top-20 xl:hidden">
+    <div class="container-site flex min-h-full flex-col gap-8 py-8">
+      <nav aria-label={t.a11y.mainNav}>
+        <ul class="flex flex-col">
+          {links.map((l) => (
+            <li class="border-b border-linia">
+              <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}
+                class="flex min-h-14 items-center justify-between font-display text-h3 font-bold text-lila no-underline aria-[current=page]:text-blau">
+                {l.label}<Icon name="arrow-right" class="size-5 text-turquesa-text" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" data-easy-read-toggle aria-pressed="false"
+          class="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-linia px-4 font-semibold text-lila aria-pressed:border-turquesa aria-pressed:bg-turquesa-50 aria-pressed:text-turquesa-text">
+          <Icon name="eye" class="size-5" />{t.nav.easyRead}
+        </button>
+        <a href={alternatePath(path, other)} lang={other} hreflang={other} data-track="lang_switch"
+          class="inline-flex min-h-11 items-center rounded-full border-2 border-linia px-4 font-semibold text-lila no-underline">
+          {other === 'es' ? 'Castellano' : 'Català'}
+        </a>
+      </div>
+      <Button href={t.routes.booking} size="lg" iconEnd="arrow-right" class="mt-auto w-full" data-track="cta_reserva_click" data-track-props='{"pos":"menu"}'>{t.nav.mobileCta}</Button>
+    </div>
+  </div>
+
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const onScroll = () => header.toggleAttribute('data-scrolled', scrollY > 8);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Menú móvil
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const label = btn.querySelector<HTMLElement>('[data-menu-label]')!;
+  const setOpen = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    btn.querySelector('[data-icon-open]')!.classList.toggle('hidden', open);
+    btn.querySelector('[data-icon-close]')!.classList.toggle('hidden', !open);
+    label.textContent = open ? label.dataset.close! : label.dataset.open!;
+    if (open) menu.querySelector<HTMLElement>('a')?.focus();
+  };
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); }
+  });
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  matchMedia('(min-width: 80rem)').addEventListener('change', (e) => e.matches && setOpen(false));
+
+  // Lectura fàcil
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll<HTMLButtonElement>('[data-easy-read-toggle]');
+  const sync = () => toggles.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.easyRead === 'true')));
+  sync();
+  toggles.forEach((b) =>
+    b.addEventListener('click', () => {
+      const on = root.dataset.easyRead !== 'true';
+      if (on) root.dataset.easyRead = 'true'; else delete root.dataset.easyRead;
+      try { localStorage.setItem('easyRead', String(on)); } catch {}
+      sync();
+      if (on) document.getElementById('lectura-facil')?.scrollIntoView({ block: 'start' });
+    }),
+  );
+</script>

@@ -11,8 +11,9 @@ interface Props {
   shape?: boolean;
   as?: 'div' | 'article' | 'li' | 'section';
   class?: string;
+  [key: string]: unknown;
 }
-const { tone = 'white', interactive = false, shape = false, as: Tag = 'div', class: cls = '' } = Astro.props;
+const { tone = 'white', interactive = false, shape = false, as: Tag = 'div', class: cls = '', ...rest } = Astro.props;
 
 const tones = {
   white: 'bg-white border border-linia',
@@ -37,6 +38,7 @@ const shapeC = { white: '#0A3BB0', fons: '#0A3BB0', turquesa: '#61A229', violeta
       'transition-[transform,box-shadow] duration-300 ease-out-soft hover:shadow-lift motion-safe:hover:-translate-y-1 focus-within:shadow-lift',
     cls,
   ]}
+  {...rest}
 >
   {shape && (
     <svg aria-hidden="true" class="pointer-events-none absolute -right-6 -top-6 -z-10 size-28" viewBox="0 0 100 100">

@@ -1,0 +1,45 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import MobileCTA from '../components/layout/MobileCTA.astro';
+import { getLangFromUrl, useTranslations, alternatePath } from '../i18n/utils';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const path = Astro.url.pathname;
+const site = Astro.site ?? new URL('https://example.org');
+const canonical = new URL(path, site).href;
+const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+---
+<BaseLayout title={title} description={description} lang={lang}>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ca" href={new URL(alternatePath(path, 'ca'), site).href} />
+    <link rel="alternate" hreflang="es" href={new URL(alternatePath(path, 'es'), site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternatePath(path, 'ca'), site).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'ca' ? 'ca_ES' : 'es_ES'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {plausible && <script defer data-domain={plausible} src="https://plausible.io/js/script.js"></script>}
+    {plausible && <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>}
+  </Fragment>
+  <a href="#main" class="sr-only-focusable rounded-full bg-blau px-5 py-3 font-bold text-white no-underline">{t.a11y.skip}</a>
+  <Header />
+  <main id="main" tabindex="-1" class="pb-20 sm:pb-0"><slot /></main>
+  <Footer />
+  <MobileCTA />
+  <script is:inline type="application/json" id="form-msgs" set:html={JSON.stringify(t.forms)} />
+  <script>
+    import { initForms } from '../scripts/forms';
+    import { initClickTracking } from '../scripts/analytics';
+    initForms(JSON.parse(document.getElementById('form-msgs')!.textContent!));
+    initClickTracking();
+  </script>
+</BaseLayout>

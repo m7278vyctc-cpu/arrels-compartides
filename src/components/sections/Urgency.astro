@@ -1,0 +1,102 @@
+---
+import Button from '../ui/Button.astro';
+import Handwritten from '../ui/Handwritten.astro';
+import TextField from '../forms/TextField.astro';
+import CheckboxField from '../forms/CheckboxField.astro';
+import FormStatus from '../forms/FormStatus.astro';
+import site from '../../data/site.json';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+const u = t.home.urgency;
+const open = site.season.bookingOpen;
+const units = [['days', u.days], ['hours', u.hours], ['minutes', u.minutes]] as const;
+---
+<section id="temporada" class="on-dark relative isolate overflow-hidden bg-blau py-20 text-white lg:py-24" aria-labelledby="urg-title"
+  data-season={JSON.stringify(site.season)}>
+  <svg aria-hidden="true" class="absolute -bottom-32 -left-24 -z-10 size-96" viewBox="0 0 200 200">
+    <defs><clipPath id="urg-c"><circle cx="80" cy="120" r="80" /></clipPath></defs>
+    <circle cx="80" cy="120" r="80" fill="#1DB4B7" opacity=".35" />
+    <circle cx="140" cy="70" r="56" fill="#4B5CF0" />
+    <circle cx="140" cy="70" r="56" fill="#1DB4B7" opacity=".55" clip-path="url(#urg-c)" />
+  </svg>
+  <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+    <div>
+      <p class="text-[0.8125rem] font-bold uppercase tracking-[0.12em] text-turquesa">{u.eyebrow}</p>
+      <h2 id="urg-title" class="mt-3 text-h2">{u.title}</h2>
+      <p class="mt-5 max-w-xl text-lead text-white/90">{u.text}</p>
+      <Handwritten tone="white" class="mt-6">{u.places}</Handwritten>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <div data-countdown class="rounded-lg bg-white/10 p-6 sm:p-8">
+        <p class="font-semibold" data-cd-label>{u.countdownLabel}</p>
+        <p class="hidden font-display text-h3 font-bold" data-cd-inseason>{u.inSeason}</p>
+        <div class="mt-4 grid grid-cols-3 gap-3" data-cd-tiles role="timer" aria-live="off">
+          {units.map(([k, label]) => (
+            <div class="rounded-md bg-white px-2 py-4 text-center text-lila">
+              <span class="block font-display text-[clamp(2rem,1.5rem+2.5vw,3.25rem)] font-bold leading-none tabular-nums" data-cd={k}>--</span>
+              <span class="mt-1 block text-sm font-semibold text-lila-soft">{label}</span>
+            </div>
+          ))}
+        </div>
+        <p class="mt-4 font-semibold" data-cd-until>{u.untilSantJoan} <span data-cd-date></span></p>
+      </div>
+
+      {open ? (
+        <div data-hide-mobile-cta>
+          <Button href={t.routes.booking} variant="inverse" size="lg" iconEnd="arrow-right" data-track="cta_reserva_click" data-track-props='{"pos":"urgency"}'>{u.ctaOpen}</Button>
+        </div>
+      ) : (
+        <form data-form data-track="waitlist_submitted" data-subject="Arrels Compartides · Avisa'm (reserves)" data-success={u.notifySuccess}
+          class="flex flex-col gap-4 rounded-lg bg-white p-6 text-lila sm:p-8">
+          <div>
+            <h3 class="text-h3">{u.closedTitle}</h3>
+            <p class="mt-1 text-lila-soft">{u.closedText}</p>
+          </div>
+          <input type="hidden" name="tipus" value="avisam-reserves" />
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+            <TextField class="flex-1" name="email-avisam" type="email" label={u.notifyLabel} required autocomplete="email" />
+            <Button type="submit" variant="primary" class="sm:mt-[2.15rem]">{u.notifyCta}</Button>
+          </div>
+          <CheckboxField id="f-privacitat-avisam" name="privacitat" required><Fragment set:html={t.home.lead.privacy} /></CheckboxField>
+          <div class="hidden" aria-hidden="true"><input name="botcheck" tabindex="-1" autocomplete="off" /></div>
+          <FormStatus />
+        </form>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  const sec = document.getElementById('temporada');
+  if (sec) {
+    const s = JSON.parse(sec.dataset.season!);
+    const $ = (sel: string) => sec.querySelector<HTMLElement>(sel)!;
+    const lang = document.documentElement.lang;
+    const now = new Date();
+    let y = now.getFullYear();
+    const start = (yy: number) => new Date(yy, s.santJoanMonth - 1, s.seasonStartDay);
+    const end = (yy: number) => new Date(yy, s.santJoanMonth - 1, s.seasonEndDay, 23, 59);
+    if (now > end(y)) y += 1;
+    const target = new Date(y, s.santJoanMonth - 1, s.santJoanDay);
+    const inSeason = now >= start(y) && now <= end(y);
+    $('[data-cd-date]').textContent = `(${target.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })})`;
+
+    if (inSeason) {
+      $('[data-cd-tiles]').classList.add('hidden');
+      $('[data-cd-label]').classList.add('hidden');
+      $('[data-cd-until]').classList.add('hidden');
+      $('[data-cd-inseason]').classList.remove('hidden');
+    } else {
+      const tick = () => {
+        const ms = Math.max(0, target.getTime() - Date.now());
+        const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5), m = Math.floor((ms % 36e5) / 6e4);
+        $('[data-cd=days]').textContent = String(d);
+        $('[data-cd=hours]').textContent = String(h).padStart(2, '0');
+        $('[data-cd=minutes]').textContent = String(m).padStart(2, '0');
+      };
+      tick();
+      setInterval(tick, 30_000);
+    }
+  }
+</script>

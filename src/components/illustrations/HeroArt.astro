@@ -1,0 +1,56 @@
+---
+/** Ilustración del hero: dos manos (turquesa + violeta, azul en el cruce) sostienen un nogal con raíces. */
+interface Props { class?: string; title: string }
+const { class: cls = '', title } = Astro.props;
+const hand = 'M8 66 C10 92 34 110 62 110 C72 110 80 106 84 98 C56 100 32 88 24 64 C20 56 10 56 8 66 Z';
+const nuts: [number, number, number][] = [
+  [228, 150, 13], [318, 120, 13], [300, 205, 12], [205, 250, 11], [372, 250, 12], [262, 96, 10], [350, 178, 10],
+];
+---
+<svg class={cls} viewBox="0 0 560 540" role="img" aria-labelledby="hero-art-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="hero-art-t">{title}</title>
+  <defs>
+    <clipPath id="ha-canopy"><circle cx="280" cy="180" r="128" /></clipPath>
+    <clipPath id="ha-sun"><circle cx="458" cy="96" r="62" /></clipPath>
+    <clipPath id="ha-right"><path d={hand} transform="translate(536 50) scale(-4.2 4.2)" /></clipPath>
+  </defs>
+
+  <!-- fondo -->
+  <circle cx="280" cy="290" r="236" fill="#E6F6F6" />
+  <circle cx="458" cy="96" r="62" fill="#1DB4B7" />
+  <circle cx="512" cy="164" r="44" fill="#4B5CF0" />
+  <circle cx="512" cy="164" r="44" fill="#0A3BB0" clip-path="url(#ha-sun)" />
+  <circle cx="74" cy="150" r="26" fill="#8CC63F" />
+
+  <!-- tierra y raíces -->
+  <rect x="150" y="372" width="260" height="96" rx="48" fill="#E8D7C5" />
+  <g fill="none" stroke="#7A4E24" stroke-linecap="round">
+    <path d="M280 360 C280 410 228 420 186 452" stroke-width="9" />
+    <path d="M280 360 C280 412 330 424 374 452" stroke-width="9" />
+    <path d="M280 360 L280 470" stroke-width="9" />
+    <path d="M228 424 C214 432 198 432 184 426" stroke-width="6" />
+    <path d="M334 424 C348 434 364 432 378 424" stroke-width="6" />
+  </g>
+
+  <!-- tronco y rama -->
+  <path d="M264 210 h32 v158 a10 10 0 0 1 -10 10 h-12 a10 10 0 0 1 -10 -10 Z" fill="#7A4E24" />
+  <path d="M280 280 L240 246" stroke="#7A4E24" stroke-width="12" stroke-linecap="round" />
+  <path d="M282 262 L318 232" stroke="#7A4E24" stroke-width="10" stroke-linecap="round" />
+
+  <!-- copa -->
+  <circle cx="280" cy="180" r="128" fill="#8CC63F" />
+  <circle cx="176" cy="226" r="76" fill="#61A229" />
+  <circle cx="388" cy="222" r="80" fill="#61A229" />
+  <g clip-path="url(#ha-canopy)">
+    <circle cx="176" cy="226" r="76" fill="#4E8A1F" />
+    <circle cx="388" cy="222" r="80" fill="#4E8A1F" />
+  </g>
+  {nuts.map(([x, y, r]) => (
+    <g><circle cx={x} cy={y} r={r} fill="#61A229" /><circle cx={x + r * 0.3} cy={y - r * 0.3} r={r * 0.35} fill="#B5DC7E" /></g>
+  ))}
+
+  <!-- manos -->
+  <path d={hand} transform="translate(24 50) scale(4.2)" fill="#1DB4B7" />
+  <path d={hand} transform="translate(536 50) scale(-4.2 4.2)" fill="#4B5CF0" />
+  <g clip-path="url(#ha-right)"><path d={hand} transform="translate(24 50) scale(4.2)" fill="#0A3BB0" /></g>
+</svg>

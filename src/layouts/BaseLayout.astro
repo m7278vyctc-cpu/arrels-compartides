@@ -17,7 +17,10 @@ const { title, description = '', lang = 'ca', noindex = false } = Astro.props;
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#0A3BB0" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/brand/favicon-180.png" />
+    <slot name="head" />
     <script is:inline>
       // Aplica Lectura fàcil antes de pintar (evita parpadeo)
       try { if (localStorage.getItem('easyRead') === 'true') document.documentElement.dataset.easyRead = 'true'; } catch {}

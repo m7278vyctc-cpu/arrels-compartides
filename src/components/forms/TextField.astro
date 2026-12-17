@@ -5,6 +5,7 @@
  */
 import Icon from '../ui/Icon.astro';
 interface Props {
+  id?: string;
   name: string;
   label: string;
   type?: 'text' | 'email' | 'tel' | 'number' | 'date';
@@ -25,7 +26,7 @@ const {
   name, label, type = 'text', required = false, hint, error, placeholder, autocomplete,
   multiline = false, rows = 5, min, max, maxlength, value, class: cls = '',
 } = Astro.props;
-const id = `f-${name}`;
+const id = Astro.props.id ?? `f-${name}`;
 const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
 const field =
   'peer block w-full rounded-md border-2 bg-white px-4 py-3 text-base text-lila ' +

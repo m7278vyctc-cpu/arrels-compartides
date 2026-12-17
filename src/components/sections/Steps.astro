@@ -1,0 +1,34 @@
+---
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+const s = t.home.steps;
+const look: [IconName, string][] = [['tree', 'bg-turquesa text-lila'], ['bottle', 'bg-violeta text-white'], ['gift', 'bg-verd-clar text-lila']];
+---
+<section class="py-20 lg:py-28" aria-labelledby="steps-title">
+  <div class="container-site">
+    <div class="max-w-2xl">
+      <p class="eyebrow">{s.eyebrow}</p>
+      <h2 id="steps-title" class="mt-3 text-h2">{s.title}</h2>
+    </div>
+    <ol class="relative mt-12 grid gap-5 md:grid-cols-3">
+      <li aria-hidden="true" class="pointer-events-none absolute left-[16%] right-[16%] top-[3.75rem] hidden border-t-2 border-dashed border-turquesa md:block"></li>
+      {s.items.map((it, i) => (
+        <Card as="li" class="relative flex flex-col gap-4" data-reveal style={`transition-delay:${i * 90}ms`}>
+          <div class="flex items-center gap-3">
+            <span class:list={['grid size-14 place-items-center rounded-full ring-8 ring-white', look[i][1]]}><Icon name={look[i][0]} class="size-7" /></span>
+            <span class="font-display text-h2 font-bold text-linia" aria-hidden="true">0{i + 1}</span>
+          </div>
+          <h3 class="text-h3">{it.title}</h3>
+          <p class="text-lila-soft">{it.text}</p>
+        </Card>
+      ))}
+    </ol>
+    <div class="mt-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <p class="font-semibold text-lila-soft">{s.foot}</p>
+      <Button href={t.routes.experience} variant="ghost" iconEnd="arrow-right" data-track="cta_experiencia_click">{s.cta}</Button>
+    </div>
+  </div>
+</section>

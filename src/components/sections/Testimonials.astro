@@ -1,0 +1,29 @@
+---
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+const s = t.home.testimonials;
+const avatar = ['bg-turquesa-50 text-turquesa-text', 'bg-violeta-50 text-blau', 'bg-verd-50 text-verd-text'];
+---
+<section class="bg-fons py-20 lg:py-28" aria-labelledby="testi-title">
+  <div class="container-site">
+    <p class="eyebrow">{s.eyebrow}</p>
+    <h2 id="testi-title" class="mt-3 text-h2">{s.title}</h2>
+    <ul class="mt-12 grid gap-5 md:grid-cols-3">
+      {s.items.map((it, i) => (
+        <Card as="li" class="flex flex-col gap-5" data-reveal style={`transition-delay:${i * 90}ms`}>
+          <figure class="flex h-full flex-col gap-5">
+            {it.quote.includes('[PLACEHOLDER]') && <Badge tone="placeholder" icon="info" class="self-start">{s.sample}</Badge>}
+            <svg aria-hidden="true" class="size-9 text-turquesa" viewBox="0 0 32 32" fill="currentColor"><path d="M4 18c0-6 3-10 9-12l1 3c-3 1-5 3-5 6h4v9H4v-6Zm15 0c0-6 3-10 9-12l1 3c-3 1-5 3-5 6h4v9h-9v-6Z" /></svg>
+            <blockquote class="text-lead">{it.quote.replace('[PLACEHOLDER] ', '')}</blockquote>
+            <figcaption class="mt-auto flex items-center gap-3">
+              <span class:list={['grid size-12 place-items-center rounded-full font-display text-lg font-bold', avatar[i]]} aria-hidden="true">{it.name.charAt(0)}</span>
+              <span><span class="block font-bold">{it.name}</span><span class="text-sm text-lila-soft">{it.role}</span></span>
+            </figcaption>
+          </figure>
+        </Card>
+      ))}
+    </ul>
+  </div>
+</section>

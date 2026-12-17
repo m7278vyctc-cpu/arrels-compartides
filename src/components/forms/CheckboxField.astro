@@ -1,9 +1,9 @@
 ---
 /** Casilla con texto (admite HTML en el slot, p. ej. enlace a privacidad). */
 import Icon from '../ui/Icon.astro';
-interface Props { name: string; required?: boolean; checked?: boolean; error?: string; class?: string; value?: string }
+interface Props { id?: string; name: string; required?: boolean; checked?: boolean; error?: string; class?: string; value?: string }
 const { name, required = false, checked = false, error, class: cls = '', value = 'si' } = Astro.props;
-const id = `f-${name}`;
+const id = Astro.props.id ?? `f-${name}`;
 ---
 <div class:list={['flex flex-col gap-1.5', cls]} data-field>
   <label for={id} class="group flex cursor-pointer items-start gap-3 text-[0.9375rem]">

@@ -1,0 +1,30 @@
+---
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+const f = t.home.faq;
+const mark = (txt: string) => txt.replace(/\[(PLACEHOLDER[^\]]*)\]/g, '<span class="rounded bg-[#fff4d6] px-1 font-semibold text-[#6b4a00]">[$1]</span>');
+---
+<section class="py-20 lg:py-28" aria-labelledby="faq-title">
+  <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+    <div>
+      <p class="eyebrow">{f.eyebrow}</p>
+      <h2 id="faq-title" class="mt-3 text-h2">{f.title}</h2>
+      <Button href={`${t.routes.experience}#preguntes`} variant="ghost" iconEnd="arrow-right" class="mt-6">{f.more}</Button>
+    </div>
+    <div class="divide-y divide-linia border-y border-linia">
+      {f.items.map((it) => (
+        <details class="group">
+          <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+            {it.q}
+            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-fons text-lila transition-transform duration-300 group-open:rotate-180 group-open:bg-turquesa">
+              <Icon name="chevron-down" class="size-5" />
+            </span>
+          </summary>
+          <p class="max-w-prose pb-6 pr-12 text-lila-soft" set:html={mark(it.a)} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

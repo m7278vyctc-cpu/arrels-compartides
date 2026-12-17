@@ -1,4 +1,41 @@
 ---
-// Temporal (fase 2): la home se construye en la fase 3.
-return Astro.redirect('/ca/sistema-disseny/');
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import EasyRead from '../../components/sections/EasyRead.astro';
+import Hero from '../../components/sections/Hero.astro';
+import TrustBar from '../../components/sections/TrustBar.astro';
+import Steps from '../../components/sections/Steps.astro';
+import Urgency from '../../components/sections/Urgency.astro';
+import Story from '../../components/sections/Story.astro';
+import Impact from '../../components/sections/Impact.astro';
+import Testimonials from '../../components/sections/Testimonials.astro';
+import GiftBlock from '../../components/sections/GiftBlock.astro';
+import LeadMagnet from '../../components/sections/LeadMagnet.astro';
+import FAQ from '../../components/sections/FAQ.astro';
+import FinalCTA from '../../components/sections/FinalCTA.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const t = useTranslations('ca');
+const er = t.home.easyRead;
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.home.faq.items
+    .filter((i) => !i.a.includes('[PLACEHOLDER'))
+    .map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
 ---
+<SiteLayout title={t.meta.home.title} description={t.meta.home.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <EasyRead title={er.title} lines={er.lines} note={er.validated} />
+  <Hero />
+  <TrustBar />
+  <Steps />
+  <Urgency />
+  <Story />
+  <Impact />
+  <Testimonials />
+  <GiftBlock />
+  <LeadMagnet />
+  <FAQ />
+  <FinalCTA />
+</SiteLayout>

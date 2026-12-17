@@ -1,0 +1,16 @@
+---
+/** Bloque de Lectura fàcil: solo visible con el modo activado (html[data-easy-read]). */
+import Icon from '../ui/Icon.astro';
+import Badge from '../ui/Badge.astro';
+interface Props { title: string; lines: string[]; note?: string }
+const { title, lines, note } = Astro.props;
+---
+<section id="lectura-facil" class="easy-read-block border-b-4 border-turquesa bg-turquesa-50 py-12" aria-labelledby="lf-title">
+  <div class="container-site max-w-3xl">
+    <h2 id="lf-title" class="flex items-center gap-3 text-h2"><Icon name="eye" class="size-8 text-turquesa-text" />{title}</h2>
+    <ul class="mt-6 space-y-3 text-xl leading-relaxed">
+      {lines.map((l) => <li class="rounded-md bg-white px-5 py-3">{l}</li>)}
+    </ul>
+    {note && <Badge tone="placeholder" icon="info" class="mt-6">{note}</Badge>}
+  </div>
+</section>

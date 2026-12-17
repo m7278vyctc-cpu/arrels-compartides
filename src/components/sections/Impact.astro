@@ -1,0 +1,49 @@
+---
+import Badge from '../ui/Badge.astro';
+import site from '../../data/site.json';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+const im = t.home.impact;
+const anyMissing = site.impact.some((x) => x.value === null);
+const colors = ['bg-turquesa', 'bg-verd-clar', 'bg-violeta', 'bg-marro'];
+---
+<section class="py-20 lg:py-28" aria-labelledby="impact-title">
+  <div class="container-site">
+    <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow">{im.eyebrow}</p>
+        <h2 id="impact-title" class="mt-3 text-h2">{im.title}</h2>
+      </div>
+      {anyMissing && <Badge tone="placeholder" icon="info">{im.sample}</Badge>}
+    </div>
+    <dl class="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
+      {site.impact.map((x, i) => (
+        <div class="relative flex flex-col overflow-hidden rounded-lg border border-linia bg-white p-6 sm:p-8" data-reveal style={`transition-delay:${i * 90}ms`}>
+          <span aria-hidden="true" class:list={['absolute left-0 top-0 h-1.5 w-full', colors[i]]} />
+          <dt class="order-2 mt-2 text-lila-soft">{im.items[x.key as keyof typeof im.items]}</dt>
+          <dd class="font-display text-[clamp(2.25rem,1.8rem+2vw,3.5rem)] font-bold leading-none tabular-nums" data-count={x.value ?? undefined}>
+            {x.value === null ? <span class="text-lila-soft/60">[00]</span> : x.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+<script>
+  // Contadores animados (solo si hay cifras reales y el usuario no pide menos movimiento)
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  if (els.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target as HTMLElement, end = Number(el.dataset.count), t0 = performance.now();
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / 1200);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString(document.documentElement.lang);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    els.forEach((el) => io.observe(el));
+  }
+</script>
