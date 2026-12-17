@@ -1,0 +1,33 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+/**
+ * Etiqueta pequeña. tone=placeholder → aviso visible de contenido de ejemplo.
+ * Todas las combinaciones de color superan 4.5:1.
+ */
+interface Props {
+  tone?: 'turquesa' | 'violeta' | 'verd' | 'marro' | 'blau' | 'alert' | 'placeholder' | 'age';
+  icon?: IconName;
+  class?: string;
+}
+const { tone = 'turquesa', icon, class: cls = '' } = Astro.props;
+const tones = {
+  turquesa: 'bg-turquesa-50 text-turquesa-text',
+  violeta: 'bg-violeta-50 text-blau',
+  verd: 'bg-verd-50 text-verd-text',
+  marro: 'bg-marro-50 text-marro',
+  blau: 'bg-blau text-white',
+  alert: 'bg-[#fdecea] text-error',
+  placeholder: 'bg-[#fff4d6] text-[#6b4a00] border border-dashed border-[#c99a2e]',
+  age: 'bg-marro text-white',
+};
+---
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.8125rem] font-bold leading-tight',
+    tones[tone],
+    cls,
+  ]}
+>
+  {icon && <Icon name={icon} class="size-4" />}
+  <slot />
+</span>

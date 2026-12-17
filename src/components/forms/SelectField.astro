@@ -1,0 +1,33 @@
+---
+import Icon from '../ui/Icon.astro';
+interface Option { value: string; label: string; disabled?: boolean }
+interface Props {
+  name: string; label: string; options: Option[]; required?: boolean; hint?: string;
+  error?: string; placeholder?: string; value?: string; class?: string;
+}
+const { name, label, options, required = false, hint, error, placeholder, value, class: cls = '' } = Astro.props;
+const id = `f-${name}`;
+const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
+---
+<div class:list={['flex flex-col gap-1.5', cls]} data-field>
+  <label for={id} class="font-semibold text-[0.9375rem]">
+    {label}{required ? <span class="text-error" aria-hidden="true"> *</span> : <span class="font-normal text-lila-soft"> (opcional)</span>}
+  </label>
+  {hint && <p id={`${id}-hint`} class="text-sm text-lila-soft">{hint}</p>}
+  <div class="relative">
+    <select id={id} name={name} required={required} aria-describedby={describedBy}
+      aria-invalid={error ? 'true' : undefined}
+      class:list={[
+        'block w-full appearance-none rounded-md border-2 bg-white py-3 pl-4 pr-12 text-base text-lila',
+        'hover:border-lila-soft focus:border-violeta focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violeta/40',
+        error ? 'border-error' : 'border-linia',
+      ]}>
+      {placeholder && <option value="" disabled selected={!value}>{placeholder}</option>}
+      {options.map((o) => <option value={o.value} disabled={o.disabled} selected={o.value === value}>{o.label}</option>)}
+    </select>
+    <Icon name="chevron-down" class="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-lila-soft" />
+  </div>
+  <p id={`${id}-error`} class:list={['flex items-center gap-1.5 text-sm font-semibold text-error', !error && 'hidden']} aria-live="polite">
+    <Icon name="alert" class="size-4 shrink-0" /><span data-error-text>{error}</span>
+  </p>
+</div>

@@ -1,0 +1,37 @@
+---
+/**
+ * Hueco para una foto real. Mantiene la proporción y dice qué foto va aquí.
+ * Ver FOTOS.md (shot list). Buscar en el código: data-placeholder
+ */
+interface Props {
+  label: string;            // qué foto va aquí
+  id?: string;              // referencia en FOTOS.md, p. ej. "F01"
+  ratio?: '16/9' | '4/3' | '3/2' | '1/1' | '4/5' | '3/4';
+  tone?: 'turquesa' | 'violeta' | 'verd' | 'marro';
+  class?: string;
+}
+const { label, id, ratio = '4/3', tone = 'verd', class: cls = '' } = Astro.props;
+const bg = {
+  turquesa: 'bg-turquesa-50', violeta: 'bg-violeta-50', verd: 'bg-verd-50', marro: 'bg-marro-50',
+};
+const fg = { turquesa: '#1DB4B7', violeta: '#4B5CF0', verd: '#8CC63F', marro: '#7A4E24' };
+---
+<figure
+  data-placeholder={id ?? label}
+  class:list={['relative isolate grid place-items-center overflow-hidden rounded-lg', bg[tone], cls]}
+  style={`aspect-ratio:${ratio}`}
+  role="img"
+  aria-label={`Espai per a fotografia: ${label}`}
+>
+  <svg aria-hidden="true" class="absolute inset-0 -z-10 size-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300">
+    <circle cx="330" cy="60" r="90" fill={fg[tone]} opacity=".18" />
+    <circle cx="60" cy="260" r="120" fill="#4B5CF0" opacity=".08" />
+  </svg>
+  <figcaption class="mx-6 flex flex-col items-center gap-2 text-center text-sm text-lila-soft">
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="6" width="18" height="14" rx="3" /><circle cx="12" cy="13" r="3.5" /><path d="M8.5 6l1.5-2h4l1.5 2" />
+    </svg>
+    <span class="font-bold">{id && <span class="mr-1">{id} ·</span>}Foto pendent</span>
+    <span>{label}</span>
+  </figcaption>
+</figure>

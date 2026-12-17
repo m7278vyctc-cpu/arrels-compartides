@@ -1,0 +1,50 @@
+---
+/**
+ * Tarjeta base.
+ *  tone: white (borde fino) | fons | turquesa | violeta | verd | marro | blau (sólida oscura)
+ *  interactive: eleva en hover (para tarjetas enlazadas)
+ *  shape: añade una forma geométrica decorativa en la esquina (firma Fundació)
+ */
+interface Props {
+  tone?: 'white' | 'fons' | 'turquesa' | 'violeta' | 'verd' | 'marro' | 'blau';
+  interactive?: boolean;
+  shape?: boolean;
+  as?: 'div' | 'article' | 'li' | 'section';
+  class?: string;
+}
+const { tone = 'white', interactive = false, shape = false, as: Tag = 'div', class: cls = '' } = Astro.props;
+
+const tones = {
+  white: 'bg-white border border-linia',
+  fons: 'bg-fons',
+  turquesa: 'bg-turquesa-50',
+  violeta: 'bg-violeta-50',
+  verd: 'bg-verd-50',
+  marro: 'bg-marro-50',
+  blau: 'bg-blau text-white on-dark',
+};
+// Firma visual: dos círculos que se cruzan y crean un tercer color.
+const uid = Math.random().toString(36).slice(2, 8);
+const shapeA = { white: '#1DB4B7', fons: '#1DB4B7', turquesa: '#1DB4B7', violeta: '#4B5CF0', verd: '#8CC63F', marro: '#7A4E24', blau: '#1DB4B7' };
+const shapeB = { white: '#4B5CF0', fons: '#4B5CF0', turquesa: '#8CC63F', violeta: '#1DB4B7', verd: '#1DB4B7', marro: '#8CC63F', blau: '#4B5CF0' };
+const shapeC = { white: '#0A3BB0', fons: '#0A3BB0', turquesa: '#61A229', violeta: '#0A3BB0', verd: '#0B7A7D', marro: '#61A229', blau: '#331C54' };
+---
+<Tag
+  class:list={[
+    'relative isolate overflow-hidden rounded-lg p-6 sm:p-8',
+    tones[tone],
+    interactive &&
+      'transition-[transform,box-shadow] duration-300 ease-out-soft hover:shadow-lift motion-safe:hover:-translate-y-1 focus-within:shadow-lift',
+    cls,
+  ]}
+>
+  {shape && (
+    <svg aria-hidden="true" class="pointer-events-none absolute -right-6 -top-6 -z-10 size-28" viewBox="0 0 100 100">
+      <defs><clipPath id={`cs-${uid}`}><circle cx="62" cy="38" r="34" /></clipPath></defs>
+      <circle cx="62" cy="38" r="34" fill={shapeA[tone]} />
+      <circle cx="34" cy="64" r="26" fill={shapeB[tone]} />
+      <circle cx="34" cy="64" r="26" fill={shapeC[tone]} clip-path={`url(#cs-${uid})`} />
+    </svg>
+  )}
+  <slot />
+</Tag>

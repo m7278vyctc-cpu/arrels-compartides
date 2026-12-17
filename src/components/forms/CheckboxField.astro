@@ -1,0 +1,26 @@
+---
+/** Casilla con texto (admite HTML en el slot, p. ej. enlace a privacidad). */
+import Icon from '../ui/Icon.astro';
+interface Props { name: string; required?: boolean; checked?: boolean; error?: string; class?: string; value?: string }
+const { name, required = false, checked = false, error, class: cls = '', value = 'si' } = Astro.props;
+const id = `f-${name}`;
+---
+<div class:list={['flex flex-col gap-1.5', cls]} data-field>
+  <label for={id} class="group flex cursor-pointer items-start gap-3 text-[0.9375rem]">
+    <span class="relative mt-0.5 grid size-6 shrink-0 place-items-center">
+      <input id={id} name={name} type="checkbox" value={value} required={required} checked={checked}
+        aria-describedby={`${id}-error`} aria-invalid={error ? 'true' : undefined}
+        class:list={[
+          'peer size-6 cursor-pointer appearance-none rounded-sm border-2 bg-white transition-colors',
+          'checked:border-blau checked:bg-blau group-hover:border-lila-soft',
+          'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violeta',
+          error ? 'border-error' : 'border-lila-soft/60',
+        ]} />
+      <Icon name="check" class="pointer-events-none absolute size-4 text-white opacity-0 peer-checked:opacity-100" />
+    </span>
+    <span><slot />{required && <span class="text-error" aria-hidden="true"> *</span>}</span>
+  </label>
+  <p id={`${id}-error`} class:list={['ml-9 flex items-center gap-1.5 text-sm font-semibold text-error', !error && 'hidden']} aria-live="polite">
+    <Icon name="alert" class="size-4 shrink-0" /><span data-error-text>{error}</span>
+  </p>
+</div>

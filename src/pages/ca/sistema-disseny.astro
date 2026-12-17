@@ -1,0 +1,452 @@
+---
+/**
+ * Fase 2 — Sistema de diseño (página interna, noindex).
+ * Referencia viva de tokens y componentes. No enlazada desde la web pública.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Logo from '../../components/ui/Logo.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Icon, { type IconName } from '../../components/ui/Icon.astro';
+import Handwritten from '../../components/ui/Handwritten.astro';
+import PhotoPlaceholder from '../../components/ui/PhotoPlaceholder.astro';
+import TextField from '../../components/forms/TextField.astro';
+import SelectField from '../../components/forms/SelectField.astro';
+import CheckboxField from '../../components/forms/CheckboxField.astro';
+import RadioCards from '../../components/forms/RadioCards.astro';
+import Noguer from '../../components/illustrations/Noguer.astro';
+import Nou from '../../components/illustrations/Nou.astro';
+import Ampolla from '../../components/illustrations/Ampolla.astro';
+
+const colors = [
+  { name: 'Turquesa', token: 'turquesa', hex: '#1DB4B7', ratio: '2.54', use: 'Formes, fons, vores, botó secundari', text: false },
+  { name: 'Turquesa text', token: 'turquesa-text', hex: '#0B7A7D', ratio: '5.13', use: 'Manuscrita, enllaços turquesa', text: true, isNew: true },
+  { name: 'Violeta', token: 'violeta', hex: '#4B5CF0', ratio: '5.14', use: 'Enllaços, accents, focus', text: true },
+  { name: 'Blau fosc', token: 'blau', hex: '#0A3BB0', ratio: '9.27', use: 'CTA principal, capçalera, peu', text: true },
+  { name: 'Verd planta', token: 'verd', hex: '#61A229', ratio: '3.13', use: 'Natura (decoratiu)', text: false },
+  { name: 'Verd text', token: 'verd-text', hex: '#3F7A1A', ratio: '5.24', use: 'Missatges d\u2019èxit', text: true, isNew: true },
+  { name: 'Verd clar', token: 'verd-clar', hex: '#8CC63F', ratio: '2.05', use: 'Fons suaus, il·lustració', text: false },
+  { name: 'Marró nou', token: 'marro', hex: '#7A4E24', ratio: '7.14', use: 'Producte, avís +18', text: true },
+  { name: 'Lila text', token: 'lila', hex: '#331C54', ratio: '14.64', use: 'Text principal', text: true },
+  { name: 'Lila suau', token: 'lila-soft', hex: '#5B4A75', ratio: '7.83', use: 'Text secundari', text: true, isNew: true },
+];
+const tints = [
+  ['turquesa-50', '#E6F6F6'], ['violeta-50', '#EEF0FE'], ['verd-50', '#F0F7E7'],
+  ['marro-50', '#F6EFE8'], ['blau-50', '#E9EEFA'], ['fons', '#F7F7F7'],
+];
+const swatchBg: Record<string, string> = {
+  turquesa: 'bg-turquesa', 'turquesa-text': 'bg-turquesa-text', violeta: 'bg-violeta', blau: 'bg-blau',
+  verd: 'bg-verd', 'verd-text': 'bg-verd-text', 'verd-clar': 'bg-verd-clar', marro: 'bg-marro',
+  lila: 'bg-lila', 'lila-soft': 'bg-lila-soft',
+  'turquesa-50': 'bg-turquesa-50', 'violeta-50': 'bg-violeta-50', 'verd-50': 'bg-verd-50',
+  'marro-50': 'bg-marro-50', 'blau-50': 'bg-blau-50', fons: 'bg-fons',
+};
+const icons: IconName[] = [
+  'clock', 'people', 'pin', 'euro', 'gift', 'calendar', 'tree', 'sprout', 'leaf', 'hand', 'bottle', 'heart',
+  'mail', 'phone', 'whatsapp', 'check', 'info', 'alert', 'arrow-right', 'eye', 'external', 'menu', 'close',
+];
+const toc = [
+  ['logo', 'Logo'], ['color', 'Color'], ['tipografia', 'Tipografia'], ['botons', 'Botons'],
+  ['etiquetes', 'Etiquetes'], ['targetes', 'Targetes'], ['formularis', 'Formularis'],
+  ['illustracio', 'Il·lustració i fotos'], ['icones', 'Icones'], ['forma', 'Forma i moviment'],
+];
+---
+<BaseLayout title="Sistema de disseny · Arrels Compartides" noindex>
+  <a href="#main" class="sr-only-focusable rounded-full bg-blau px-5 py-3 font-bold text-white">Salta al contingut</a>
+
+  <header class="border-b border-linia bg-white">
+    <div class="container-site flex flex-wrap items-center justify-between gap-4 py-5">
+      <Logo class="h-12 w-auto" />
+      <Badge tone="placeholder" icon="info">Fase 2 · Pàgina interna (noindex)</Badge>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Intro -->
+    <section class="relative isolate overflow-hidden bg-fons">
+      <svg aria-hidden="true" class="absolute -right-20 -top-24 -z-10 size-40 sm:-right-16 sm:-top-20 sm:size-[26rem]" viewBox="0 0 200 200">
+        <defs><clipPath id="hero-c"><circle cx="120" cy="80" r="80" /></clipPath></defs>
+        <circle cx="120" cy="80" r="80" fill="#1DB4B7" />
+        <circle cx="62" cy="138" r="52" fill="#4B5CF0" />
+        <circle cx="62" cy="138" r="52" fill="#0A3BB0" clip-path="url(#hero-c)" />
+      </svg>
+      <div class="container-site py-16 sm:py-24">
+        <p class="eyebrow">Sistema de disseny · v0.1</p>
+        <h1 class="mt-3 max-w-3xl text-display">Creixem junts des de l'arrel</h1>
+        <Handwritten class="mt-5">Pla, geomètric i càlid</Handwritten>
+        <p class="mt-6 max-w-2xl text-lead text-lila-soft">
+          Tokens, tipografies i components de la web d'Arrels Compartides. Família visual de la Fundació Maresme:
+          formes planes que es superposen i creen un tercer color.
+        </p>
+        <nav aria-label="Seccions del sistema" class="mt-10">
+          <ul class="flex flex-wrap gap-2">
+            {toc.map(([id, label]) => (
+              <li><a href={`#${id}`} class="inline-flex min-h-11 items-center rounded-full border-2 border-linia bg-white px-4 font-semibold text-lila no-underline hover:border-violeta hover:text-violeta">{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- LOGO -->
+    <section id="logo" class="container-site py-16">
+      <h2 class="text-h2">Logo</h2>
+      <div class="mt-4 flex items-start gap-3 rounded-md border border-dashed border-[#c99a2e] bg-[#fff4d6] p-4 text-sm text-[#6b4a00]">
+        <Icon name="alert" class="mt-0.5 size-5 shrink-0" />
+        <p><strong>Logo provisional.</strong> La carpeta <code>/public/brand/</code> és buida. L'he recreat a partir de la descripció del brief
+          (mans turquesa i violeta, blau fosc a la intersecció, noguer amb arrels) perquè el sistema funcioni. Es substituirà per l'oficial.</p>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <Card class="grid place-items-center md:col-span-2"><Logo class="h-24 w-auto" /><p class="mt-4 text-sm text-lila-soft">Horitzontal · capçalera</p></Card>
+        <Card class="grid place-items-center"><Logo variant="mark" class="size-28" /><p class="mt-4 text-sm text-lila-soft">Símbol · favicon</p></Card>
+        <Card tone="blau" class="grid place-items-center md:col-span-2"><Logo tone="white" class="h-24 w-auto" /><p class="mt-4 text-sm text-white/85">Blanc · peu de pàgina</p></Card>
+        <Card class="grid place-items-center">
+          <div class="flex items-end gap-4">
+            <img src="/favicon.svg" alt="" width="48" height="48" class="size-12" />
+            <img src="/favicon.svg" alt="" width="32" height="32" class="size-8" />
+            <img src="/favicon.svg" alt="" width="16" height="16" class="size-4" />
+          </div>
+          <p class="mt-4 text-sm text-lila-soft">Favicon 48 · 32 · 16 px</p>
+        </Card>
+      </div>
+    </section>
+
+    <!-- COLOR -->
+    <section id="color" class="bg-fons py-16">
+      <div class="container-site">
+        <h2 class="text-h2">Color</h2>
+        <p class="mt-3 max-w-2xl text-lila-soft">Contrast mesurat sobre blanc. Per a text normal cal 4.5:1 (WCAG AA).
+          Els colors que no hi arriben només s'usen en formes, fons i il·lustracions.</p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {colors.map((c) => (
+            <li class="overflow-hidden rounded-md border border-linia bg-white">
+              <div class:list={['h-24', swatchBg[c.token]]} />
+              <div class="p-4">
+                <p class="flex items-center gap-2 font-display font-bold">{c.name}{c.isNew && <Badge tone="violeta">nou</Badge>}</p>
+                <p class="font-mono text-sm text-lila-soft">{c.hex} · <code>{c.token}</code></p>
+                <p class="mt-2 text-sm">{c.use}</p>
+                <p class="mt-3">
+                  {c.text
+                    ? <Badge tone="verd" icon="check">{c.ratio}:1 · text OK</Badge>
+                    : <Badge tone="alert" icon="alert">{c.ratio}:1 · no per a text</Badge>}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <h3 class="mt-12 text-h3">Tints de fons</h3>
+        <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {tints.map(([t, hex]) => (
+            <li class="overflow-hidden rounded-md border border-linia bg-white">
+              <div class:list={['h-16', swatchBg[t]]} />
+              <p class="p-3 text-sm"><code>{t}</code><br /><span class="font-mono text-lila-soft">{hex}</span></p>
+            </li>
+          ))}
+        </ul>
+        <h3 class="mt-12 text-h3">El tercer color</h3>
+        <p class="mt-2 max-w-2xl text-lila-soft">Quan dues formes es creuen, la intersecció pren un color nou (com al logo). És la firma visual.</p>
+        <svg class="mt-6 h-auto w-full max-w-sm" viewBox="0 0 360 160" role="img" aria-label="Exemple: dos cercles turquesa i violeta que es creuen i creen blau fosc">
+          <defs><clipPath id="sg-c"><circle cx="210" cy="80" r="70" /></clipPath></defs>
+          <circle cx="130" cy="80" r="70" fill="#1DB4B7" /><circle cx="210" cy="80" r="70" fill="#4B5CF0" />
+          <circle cx="130" cy="80" r="70" fill="#0A3BB0" clip-path="url(#sg-c)" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- TIPOGRAFIA -->
+    <section id="tipografia" class="container-site py-16">
+      <h2 class="text-h2">Tipografia</h2>
+      <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_18rem]">
+        <div class="space-y-6">
+          <div><p class="eyebrow">Display · DM Sans 700</p><p class="font-display text-display font-bold">Fem ratafia.</p></div>
+          <div><p class="eyebrow">H1</p><p class="font-display text-h1 font-bold">Una hora entre noguers</p></div>
+          <div><p class="eyebrow">H2</p><p class="font-display text-h2 font-bold">Tot el que necessites per fer-la a casa</p></div>
+          <div><p class="eyebrow">H3</p><p class="font-display text-h3 font-bold">Apadrina un noguer</p></div>
+          <div><p class="eyebrow">Entradeta · Open Sans 400</p><p class="max-w-2xl text-lead">Una experiència als noguers de Mataró on persones amb discapacitat intel·lectual, gent gran i veïns fem ratafia junts.</p></div>
+          <div><p class="eyebrow">Cos · Open Sans 400 / 16 px / 1.65</p><p class="max-w-prose">Les nous es cullen per Sant Joan, quan encara són tendres i no tenen la closca dura. Després, el licor reposa uns 40 dies "a sol i serena". <a href="#tipografia">Això és un enllaç</a> i això és <strong>text en negreta</strong>.</p></div>
+          <div><p class="eyebrow">Petit · 14 px</p><p class="text-sm text-lila-soft">Contingut per a majors de 18 anys. Beu amb moderació.</p></div>
+          <div><p class="eyebrow">Manuscrita · Caveat 600 · només frases curtes</p><Handwritten>Només 15 places per sessió</Handwritten></div>
+        </div>
+        <Card tone="turquesa" class="self-start">
+          <h3 class="text-h3">Regles</h3>
+          <ul class="mt-3 space-y-2 text-[0.9375rem]">
+            <li class="flex gap-2"><Icon name="check" class="mt-1 size-4 shrink-0 text-turquesa-text" /><span>Títols en DM Sans, frases curtes, sense punt final.</span></li>
+            <li class="flex gap-2"><Icon name="check" class="mt-1 size-4 shrink-0 text-turquesa-text" /><span>Línies de 60-75 caràcters màxim.</span></li>
+            <li class="flex gap-2"><Icon name="check" class="mt-1 size-4 shrink-0 text-turquesa-text" /><span>Manuscrita: màx. 1 per secció, mai en botons.</span></li>
+            <li class="flex gap-2"><Icon name="check" class="mt-1 size-4 shrink-0 text-turquesa-text" /><span>Mides fluides: s'adapten de 360 a 1440 px.</span></li>
+            <li class="flex gap-2"><Icon name="check" class="mt-1 size-4 shrink-0 text-turquesa-text" /><span>Fonts allotjades a la web, <code>font-display: swap</code>.</span></li>
+          </ul>
+        </Card>
+      </div>
+    </section>
+
+    <!-- BOTONS -->
+    <section id="botons" class="bg-fons py-16">
+      <div class="container-site">
+        <h2 class="text-h2">Botons</h2>
+        <p class="mt-3 max-w-2xl text-lila-soft">Alçada mínima 44 px (objectiu tàctil). Un sol botó principal per bloc.</p>
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+          <Card>
+            <p class="eyebrow">Principal · CTA</p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <Button size="lg" iconEnd="arrow-right">Reserva la teva experiència</Button>
+              <Button>Reserva</Button>
+            </div>
+          </Card>
+          <Card>
+            <p class="eyebrow">Secundari</p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <Button variant="secondary" size="lg" icon="tree">Apadrina un noguer</Button>
+              <Button variant="secondary">Avisa'm</Button>
+            </div>
+          </Card>
+          <Card>
+            <p class="eyebrow">Contorn · Enllaç</p>
+            <div class="mt-4 flex flex-wrap items-center gap-5">
+              <Button variant="outline">Coneix el projecte</Button>
+              <Button variant="ghost" iconEnd="arrow-right" href="#botons">Veure el kit</Button>
+              <Button variant="ghost" href="https://fundaciomaresme.cat" external iconEnd="external">Fundació Maresme</Button>
+            </div>
+          </Card>
+          <Card>
+            <p class="eyebrow">Desactivat</p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <Button disabled>Sessió completa</Button>
+              <Button variant="secondary" disabled>No disponible</Button>
+            </div>
+          </Card>
+          <Card tone="blau" class="lg:col-span-2">
+            <p class="text-sm font-bold uppercase tracking-[0.12em] text-white/85">Sobre fons fosc</p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <Button variant="inverse" size="lg" iconEnd="arrow-right">Reserva la teva experiència</Button>
+              <Button variant="secondary" size="lg">Regala un noguer</Button>
+            </div>
+          </Card>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETIQUETES -->
+    <section id="etiquetes" class="container-site py-16">
+      <h2 class="text-h2">Etiquetes i avisos</h2>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <Badge tone="verd" icon="check">Queden 9 places</Badge>
+        <Badge tone="alert" icon="alert">Últimes 2 places</Badge>
+        <Badge tone="blau">Completa</Badge>
+        <Badge tone="turquesa" icon="calendar">Temporada de Sant Joan</Badge>
+        <Badge tone="violeta" icon="heart">Ambaixador/a</Badge>
+        <Badge tone="marro">Kit inclòs</Badge>
+        <Badge tone="age">+18</Badge>
+        <Badge tone="placeholder" icon="info">Dada d'exemple</Badge>
+      </div>
+      <div class="mt-8 flex flex-col gap-4 rounded-lg bg-marro px-6 py-5 text-white sm:flex-row sm:items-center on-dark">
+        <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white font-display text-lg font-bold text-marro" aria-hidden="true">+18</span>
+        <p class="text-[0.9375rem]"><strong>Producte per a majors de 18 anys.</strong> El kit conté alcohol. Les persones usuàries de la Fundació participen en l'elaboració, però no en consumeixen. Beu amb moderació.</p>
+      </div>
+    </section>
+
+    <!-- TARGETES -->
+    <section id="targetes" class="bg-fons py-16">
+      <div class="container-site">
+        <h2 class="text-h2">Targetes</h2>
+
+        <h3 class="mt-10 text-h3">Pas (Com funciona)</h3>
+        <ol class="mt-4 grid gap-5 md:grid-cols-3">
+          {[
+            ['tree', 'Vine als noguers', 'Et rebem al nostre terreny de Mataró, entre arbres i bona gent.', 'bg-turquesa text-lila'],
+            ['bottle', 'Aprèn a fer ratafia', "Les persones del projecte t'ensenyen la recepta tradicional, pas a pas.", 'bg-violeta text-white'],
+            ['gift', "Emporta't el kit", 'Marxes amb tot el necessari per fer la teva ratafia a casa.', 'bg-verd-clar text-lila'],
+          ].map(([icon, title, text, bg], i) => (
+            <Card as="li" class="flex flex-col gap-4" data-reveal>
+              <div class="flex items-center gap-3">
+                <span class:list={['grid size-14 place-items-center rounded-full', bg]}><Icon name={icon as IconName} class="size-7" /></span>
+                <span class="font-display text-h2 font-bold text-linia" aria-hidden="true">0{i + 1}</span>
+              </div>
+              <h4 class="text-h3">{title}</h4>
+              <p class="text-lila-soft">{text}</p>
+            </Card>
+          ))}
+        </ol>
+
+        <h3 class="mt-12 text-h3">Fitxa de l'experiència</h3>
+        <Card class="mt-4">
+          <ul class="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {[
+              ['clock', 'Durada', '1 hora'], ['people', 'Grup', '10-15 persones'], ['pin', 'Lloc', 'Mataró'],
+              ['euro', 'Preu', '[PREU]'], ['gift', 'Inclou', 'Kit per fer ratafia'],
+            ].map(([icon, k, v]) => (
+              <li class="flex items-center gap-3">
+                <span class="grid size-11 shrink-0 place-items-center rounded-full bg-turquesa-50 text-turquesa-text"><Icon name={icon as IconName} /></span>
+                <span><span class="block text-sm text-lila-soft">{k}</span><span class="font-display font-bold">{v === '[PREU]' ? <Badge tone="placeholder">[PREU]</Badge> : v}</span></span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        <h3 class="mt-12 text-h3">Modalitat (Apadrina)</h3>
+        <div class="mt-4 grid gap-5 md:grid-cols-2">
+          <Card interactive shape class="flex flex-col gap-4">
+            <Badge tone="turquesa" class="self-start">Per a tu</Badge>
+            <h4 class="text-h2">Particular</h4>
+            <p class="font-display text-h3 font-bold"><Badge tone="placeholder">[PREU]</Badge> <span class="text-base font-normal text-lila-soft">/ any</span></p>
+            <p class="text-lila-soft">Apadrina un noguer i fes-ne el seguiment tot l'any.</p>
+            <ul class="space-y-2 text-[0.9375rem]">
+              <li class="flex gap-2"><Icon name="check" class="mt-1 size-4 shrink-0 text-verd-text" />Títol d'Ambaixador/a de les Arrels</li>
+              <li class="flex gap-2"><Icon name="check" class="mt-1 size-4 shrink-0 text-verd-text" />Preu especial a experiències i kits</li>
+              <li class="flex gap-2"><Icon name="check" class="mt-1 size-4 shrink-0 text-verd-text" />Notícies del teu noguer</li>
+            </ul>
+            <Button variant="primary" class="mt-auto self-start" iconEnd="arrow-right">Apadrina</Button>
+          </Card>
+          <Card tone="violeta" interactive shape class="flex flex-col gap-4">
+            <Badge tone="violeta" class="self-start bg-white!">Per regalar</Badge>
+            <h4 class="text-h2">Regal</h4>
+            <p class="font-display text-h3 font-bold"><Badge tone="placeholder">[PREU]</Badge></p>
+            <p class="text-lila-soft">Per a algú especial. Rebràs una targeta regal en PDF per imprimir o enviar.</p>
+            <Handwritten as="p" underline={false} class="text-[1.5rem]!">Un regal que creix</Handwritten>
+            <Button variant="secondary" class="mt-auto self-start" icon="gift">Regala un noguer</Button>
+          </Card>
+        </div>
+
+        <h3 class="mt-12 text-h3">Testimoni</h3>
+        <div class="mt-4 grid gap-5 md:grid-cols-3">
+          {[['M.', 'Padrina'], ['J. R.', 'Participant'], ['A.', 'Voluntari']].map(([n, r]) => (
+            <Card as="article" class="flex flex-col gap-4">
+              <Badge tone="placeholder" icon="info" class="self-start">Testimoni d'exemple</Badge>
+              <svg aria-hidden="true" class="size-8 text-turquesa" viewBox="0 0 32 32" fill="currentColor"><path d="M4 18c0-6 3-10 9-12l1 3c-3 1-5 3-5 6h4v9H4v-6Zm15 0c0-6 3-10 9-12l1 3c-3 1-5 3-5 6h4v9h-9v-6Z" /></svg>
+              <blockquote class="text-lead">[PLACEHOLDER] Una frase real d'una persona que hagi viscut l'experiència.</blockquote>
+              <footer class="mt-auto flex items-center gap-3">
+                <span class="grid size-11 place-items-center rounded-full bg-violeta-50 font-display font-bold text-blau" aria-hidden="true">{n.charAt(0)}</span>
+                <span><span class="block font-bold">{n}</span><span class="text-sm text-lila-soft">{r}</span></span>
+              </footer>
+            </Card>
+          ))}
+        </div>
+
+        <h3 class="mt-12 text-h3">Element del kit</h3>
+        <ul class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <Card as="li" tone="verd" class="text-center"><Nou class="mx-auto h-20 w-auto" /><p class="mt-3 font-display font-bold">Nous verdes</p><p class="text-sm text-lila-soft">Unes 3 per litre</p></Card>
+          <Card as="li" tone="marro" class="text-center"><Ampolla class="mx-auto h-20 w-auto" /><p class="mt-3 font-display font-bold">Aiguardent o anís</p><p class="text-sm text-lila-soft">La base</p></Card>
+          <Card as="li" tone="turquesa" class="text-center"><Icon name="leaf" class="mx-auto size-20 text-turquesa-text" /><p class="mt-3 font-display font-bold">Herbes</p><p class="text-sm text-lila-soft">Herba de Sant Joan, farigola…</p></Card>
+          <Card as="li" tone="violeta" class="text-center"><Icon name="sprout" class="mx-auto size-20 text-violeta" /><p class="mt-3 font-display font-bold">Espècies</p><p class="text-sm text-lila-soft">Canyella, clau, nou moscada</p></Card>
+        </ul>
+        <p class="mt-3 text-sm text-lila-soft">Les il·lustracions definitives de cada element del kit es fan a la fase 4.</p>
+      </div>
+    </section>
+
+    <!-- FORMULARIS -->
+    <section id="formularis" class="container-site py-16">
+      <h2 class="text-h2">Formularis</h2>
+      <p class="mt-3 max-w-2xl text-lila-soft">Etiqueta sempre visible, camps opcionals marcats, error amb icona + text (no només color), vora de 2 px.</p>
+      <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_20rem]">
+        <form class="grid gap-6 rounded-lg border border-linia bg-white p-6 sm:grid-cols-2 sm:p-8" onsubmit="event.preventDefault()" novalidate>
+          <TextField name="nom" label="Nom i cognoms" required autocomplete="name" />
+          <TextField name="email" type="email" label="Correu electrònic" required autocomplete="email" value="anna@" error="Escriu un correu vàlid, per exemple nom@exemple.cat" />
+          <TextField name="tel" type="tel" label="Telèfon" autocomplete="tel" hint="Només per avisar-te si hi ha canvis." />
+          <SelectField name="persones" label="Nombre de persones" required placeholder="Tria…"
+            options={Array.from({ length: 15 }, (_, i) => ({ value: String(i + 1), label: `${i + 1} ${i ? 'persones' : 'persona'}` }))} />
+          <RadioCards class="sm:col-span-2" name="ambaixador" legend="Ets Ambaixador/a de les Arrels?" value="no"
+            options={[
+              { value: 'si', label: 'Sí, ho soc', description: "T'aplicarem el preu especial." },
+              { value: 'no', label: 'Encara no', description: 'Pots apadrinar un noguer quan vulguis.' },
+            ]} />
+          <TextField class="sm:col-span-2" name="missatge" label="Necessitats d'accessibilitat" multiline rows={3} />
+          <div class="space-y-3 sm:col-span-2">
+            <CheckboxField name="privacitat" required>He llegit i accepto la <a href="#formularis">política de privacitat</a>.</CheckboxField>
+            <CheckboxField name="majors" required checked>Confirmo que les persones que rebran el kit són majors de 18 anys.</CheckboxField>
+          </div>
+          <!-- honeypot antispam -->
+          <div class="hidden" aria-hidden="true"><label>No omplis aquest camp <input name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="sm:col-span-2"><Button type="submit" size="lg" iconEnd="arrow-right">Confirma la reserva</Button></div>
+        </form>
+        <div class="space-y-5 self-start">
+          <div role="status" class="flex gap-3 rounded-md bg-verd-50 p-5 text-verd-text">
+            <Icon name="check" class="mt-0.5 size-6 shrink-0" />
+            <p><strong class="block">Ja hi ets!</strong>T'hem enviat un correu amb tots els detalls. Ens veiem als noguers.</p>
+          </div>
+          <div role="alert" class="flex gap-3 rounded-md bg-[#fdecea] p-5 text-error">
+            <Icon name="alert" class="mt-0.5 size-6 shrink-0" />
+            <p><strong class="block">No s'ha pogut enviar</strong>Revisa els camps marcats i torna-ho a provar.</p>
+          </div>
+          <div class="flex gap-3 rounded-md bg-violeta-50 p-5 text-blau">
+            <Icon name="info" class="mt-0.5 size-6 shrink-0" />
+            <p>Cada formulari inclou un camp ocult antispam (honeypot) i la casella de privacitat (RGPD).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IL·LUSTRACIÓ -->
+    <section id="illustracio" class="bg-fons py-16">
+      <div class="container-site">
+        <h2 class="text-h2">Il·lustració i fotos</h2>
+        <p class="mt-3 max-w-2xl text-lila-soft">Formes planes, cantonades arrodonides, solapaments de color. Sense degradats, sense ombres, sense emojis.</p>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <Card class="grid place-items-center"><Noguer class="h-64 w-auto" title="Noguer amb arrels" /><p class="mt-2 text-sm text-lila-soft">Noguer</p></Card>
+          <Card class="grid place-items-center"><Nou class="h-40 w-auto" title="Nou verda tendra" /><p class="mt-2 text-sm text-lila-soft">Nou verda</p></Card>
+          <Card class="grid place-items-center"><Ampolla class="h-64 w-auto" title="Ampolla de ratafia" /><p class="mt-2 text-sm text-lila-soft">Ampolla</p></Card>
+        </div>
+        <h3 class="mt-12 text-h3">Espais per a foto</h3>
+        <p class="mt-2 max-w-2xl text-lila-soft">Mantenen la proporció i diuen quina foto hi va. Es busquen amb <code>data-placeholder</code> i es llisten a <code>FOTOS.md</code>.</p>
+        <div class="mt-6 grid gap-6 md:grid-cols-3">
+          <PhotoPlaceholder id="F01" label="Pla general dels noguers, llum de tarda" ratio="4/3" class="md:col-span-2" />
+          <PhotoPlaceholder id="F02" label="Mans amb nous verdes" ratio="4/5" tone="turquesa" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ICONES -->
+    <section id="icones" class="container-site py-16">
+      <h2 class="text-h2">Icones</h2>
+      <p class="mt-3 max-w-2xl text-lila-soft">Línia de 2 px, extrems arrodonits, 24 × 24. Sempre amb text al costat o etiqueta accessible.</p>
+      <ul class="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-12">
+        {icons.map((n) => (
+          <li class="flex flex-col items-center gap-2 rounded-md border border-linia p-3 text-center">
+            <Icon name={n} class="size-6" /><span class="text-xs text-lila-soft">{n}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- FORMA I MOVIMENT -->
+    <section id="forma" class="bg-fons py-16">
+      <div class="container-site">
+        <h2 class="text-h2">Forma, ombra i moviment</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <Card>
+            <h3 class="text-h3">Radis</h3>
+            <div class="mt-4 flex items-end gap-3">
+              {[['sm', 'rounded-sm', '8'], ['md', 'rounded-md', '14'], ['lg', 'rounded-lg', '24'], ['full', 'rounded-full', '∞']].map(([n, c, px]) => (
+                <div class="text-center"><div class:list={['size-14 bg-turquesa', c]} /><p class="mt-1 text-xs text-lila-soft">{n} · {px}</p></div>
+              ))}
+            </div>
+          </Card>
+          <Card>
+            <h3 class="text-h3">Ombres</h3>
+            <div class="mt-4 flex gap-4">
+              <div class="grid size-20 place-items-center rounded-md bg-white text-xs shadow-soft">soft</div>
+              <div class="grid size-20 place-items-center rounded-md bg-white text-xs shadow-lift">lift</div>
+            </div>
+            <p class="mt-3 text-sm text-lila-soft">Només en botons principals i targetes en hover.</p>
+          </Card>
+          <Card>
+            <h3 class="text-h3">Moviment</h3>
+            <ul class="mt-3 space-y-2 text-[0.9375rem]">
+              <li>Aparició en fer scroll: 0,7 s, 16 px.</li>
+              <li>Hover a targetes: −4 px + ombra.</li>
+              <li>Tot es desactiva amb <code>prefers-reduced-motion</code>.</li>
+              <li>Focus: contorn violeta de 3 px. Prova amb <kbd class="rounded border border-linia bg-white px-1.5">Tab</kbd>.</li>
+            </ul>
+          </Card>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="on-dark bg-blau py-10 text-white">
+    <div class="container-site flex flex-wrap items-center justify-between gap-6">
+      <Logo tone="white" class="h-12 w-auto" />
+      <Handwritten tone="white" underline={false}>Creixem junts des de l'arrel</Handwritten>
+    </div>
+  </footer>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description?: string;
+  lang?: 'ca' | 'es';
+  noindex?: boolean;
+}
+const { title, description = '', lang = 'ca', noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0A3BB0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Aplica Lectura fàcil antes de pintar (evita parpadeo)
+      try { if (localStorage.getItem('easyRead') === 'true') document.documentElement.dataset.easyRead = 'true'; } catch {}
+    </script>
+  </head>
+  <body class="min-h-dvh bg-white">
+    <slot />
+    <script>
+      // Aparición al hacer scroll (data-reveal). Respeta prefers-reduced-motion vía CSS.
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }),
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add('is-visible'));
+    </script>
+  </body>
+</html>

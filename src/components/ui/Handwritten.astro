@@ -1,0 +1,26 @@
+---
+/** Frase manuscrita corta (como la web de la Fundació). Turquesa accesible #0B7A7D. */
+interface Props { as?: 'p' | 'span'; class?: string; underline?: boolean; tone?: 'turquesa' | 'white' }
+const { as: Tag = 'p', class: cls = '', underline = true, tone = 'turquesa' } = Astro.props;
+---
+<Tag
+  class:list={[
+    'font-hand text-hand font-semibold',
+    tone === 'white' ? 'text-white' : 'text-turquesa-text',
+    cls,
+  ]}
+>
+  <span class="relative inline-block">
+    <slot />
+    {underline && (
+      <svg
+        aria-hidden="true"
+        class="absolute -bottom-2 left-0 h-3 w-full"
+        viewBox="0 0 200 12"
+        preserveAspectRatio="none"
+      >
+        <path d="M2 8 C50 2 120 2 198 7" fill="none" stroke="#1DB4B7" stroke-width="3" stroke-linecap="round" />
+      </svg>
+    )}
+  </span>
+</Tag>

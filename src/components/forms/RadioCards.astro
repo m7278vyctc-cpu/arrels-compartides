@@ -1,0 +1,26 @@
+---
+/** Opciones grandes tipo tarjeta (modalidad de padrinaje, ¿eres Ambaixador/a?, etc.). */
+interface Option { value: string; label: string; description?: string; meta?: string }
+interface Props { name: string; legend: string; options: Option[]; value?: string; required?: boolean; columns?: 2 | 3; class?: string }
+const { name, legend, options, value, required = false, columns = 2, class: cls = '' } = Astro.props;
+---
+<fieldset class:list={['flex flex-col gap-3', cls]} data-field>
+  <legend class="mb-1.5 font-semibold text-[0.9375rem]">
+    {legend}{required && <span class="text-error" aria-hidden="true"> *</span>}
+  </legend>
+  <div class:list={['grid gap-3', columns === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2']}>
+    {options.map((o) => (
+      <label class="relative flex cursor-pointer flex-col gap-1 rounded-md border-2 border-linia bg-white p-4 transition-colors hover:border-lila-soft has-checked:border-blau has-checked:bg-blau-50 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-violeta">
+        <input type="radio" name={name} value={o.value} checked={o.value === value} required={required} class="peer sr-only" />
+        <span class="flex items-center justify-between gap-3">
+          <span class="font-display text-lg font-bold">{o.label}</span>
+          <span aria-hidden="true" class="grid size-5 shrink-0 place-items-center rounded-full border-2 border-lila-soft/60 peer-checked:border-blau">
+          </span>
+        </span>
+        {o.meta && <span class="font-semibold text-turquesa-text">{o.meta}</span>}
+        {o.description && <span class="text-sm text-lila-soft">{o.description}</span>}
+        <span aria-hidden="true" class="pointer-events-none absolute right-[1.3rem] top-[1.6rem] size-2.5 rounded-full bg-blau opacity-0 peer-checked:opacity-100"></span>
+      </label>
+    ))}
+  </div>
+</fieldset>

@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/open-sans/400.css';
+@import '@fontsource/open-sans/600.css';
+@import '@fontsource/open-sans/700.css';
+@import '@fontsource/caveat/600.css';
+
+/* ------------------------------------------------------------------
+   TOKENS — Arrels Compartides
+   Familia visual Fundació Maresme: plano, geométrico, solapes de color.
+   Contraste medido sobre #FFFFFF (texto normal AA = 4.5:1).
+------------------------------------------------------------------- */
+@theme {
+  /* Marca */
+  --color-turquesa: #1db4b7;        /* 2.54  → solo formas, fondos, bordes */
+  --color-turquesa-hover: #19a2a5;
+  --color-turquesa-text: #0b7a7d;   /* 5.13  → texto y manuscrita */
+  --color-violeta: #4b5cf0;         /* 5.14  → enlaces, acentos */
+  --color-violeta-hover: #3747d6;
+  --color-blau: #0a3bb0;            /* 9.27  → CTA, cabecera, pie */
+  --color-blau-hover: #082e8a;
+  --color-verd: #61a229;            /* 3.13  → solo decorativo */
+  --color-verd-text: #3f7a1a;       /* 5.24  → éxito */
+  --color-verd-clar: #8cc63f;       /* 2.05  → fondos, ilustración */
+  --color-marro: #7a4e24;           /* 7.14  → producto */
+  --color-lila: #331c54;            /* 14.64 → texto principal */
+  --color-lila-soft: #5b4a75;       /* 7.83  → texto secundario */
+  --color-error: #b3261e;           /* 6.54  */
+
+  /* Neutros y tintes (fondos de sección y tarjeta) */
+  --color-fons: #f7f7f7;
+  --color-linia: #e4e1ea;
+  --color-turquesa-50: #e6f6f6;
+  --color-violeta-50: #eef0fe;
+  --color-verd-50: #f0f7e7;
+  --color-marro-50: #f6efe8;
+  --color-blau-50: #e9eefa;
+
+  /* Tipografía */
+  --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+
+  /* Escala tipográfica fluida (móvil → escritorio) */
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-h1: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-hand: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-hand--line-height: 1.2;
+
+  /* Radios */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2.25rem;
+
+  /* Sombras: mínimas, tinte lila */
+  --shadow-soft: 0 1px 2px rgb(51 28 84 / 0.06), 0 6px 20px rgb(51 28 84 / 0.07);
+  --shadow-lift: 0 2px 4px rgb(51 28 84 / 0.06), 0 14px 32px rgb(51 28 84 / 0.11);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ Base */
+@layer base {
+  html {
+    color: var(--color-lila);
+    background: #fff;
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+
+  a { color: var(--color-violeta); text-underline-offset: 0.2em; }
+  a:hover { color: var(--color-violeta-hover); }
+
+  /* Foco visible y consistente (WCAG 2.4.7 / 2.4.11) */
+  :focus-visible {
+    outline: 3px solid var(--color-violeta);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible { outline-color: #fff; }
+
+  ::selection { background: var(--color-turquesa); color: var(--color-lila); }
+
+  /* Modo Lectura fàcil: más grande, más aire */
+  html[data-easy-read='true'] { font-size: 118.75%; line-height: 1.8; letter-spacing: 0.01em; }
+  html[data-easy-read='true'] p { max-width: 60ch; }
+}
+
+/* ------------------------------------------------------------------ Utilidades */
+@utility container-site {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-turquesa-text);
+}
+@utility sr-only-focusable {
+  position: absolute;
+  left: -9999px;
+  &:focus { left: 1rem; top: 1rem; z-index: 100; }
+}
+
+/* Aparición al hacer scroll (solo si el usuario no pide menos movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
+  }
+  [data-reveal].is-visible { opacity: 1; transform: none; }
+}

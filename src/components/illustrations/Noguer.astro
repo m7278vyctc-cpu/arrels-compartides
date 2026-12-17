@@ -1,0 +1,42 @@
+---
+/** Ilustración: nogal con raíces visibles. Plano, geométrico, solapes de color. */
+interface Props { class?: string; title?: string }
+const { class: cls = '', title } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <defs>
+    <clipPath id="ng-canopy"><circle cx="160" cy="112" r="76" /></clipPath>
+    <clipPath id="ng-ground"><rect x="0" y="214" width="320" height="106" /></clipPath>
+  </defs>
+  <!-- sol -->
+  <circle cx="262" cy="62" r="30" fill="#1DB4B7" opacity=".35" />
+  <!-- tierra -->
+  <rect x="20" y="214" width="280" height="88" rx="28" fill="#F6EFE8" />
+  <!-- raíces -->
+  <g fill="none" stroke="#7A4E24" stroke-width="7" stroke-linecap="round" clip-path="url(#ng-ground)">
+    <path d="M160 200 C160 236 124 246 92 270" />
+    <path d="M160 200 C160 238 196 250 232 268" />
+    <path d="M160 200 L160 286" />
+    <path d="M118 256 C108 262 96 262 84 258" stroke-width="5" />
+    <path d="M206 254 C218 262 232 260 244 252" stroke-width="5" />
+  </g>
+  <!-- tronco -->
+  <path d="M148 130 h24 v92 a6 6 0 0 1 -6 6 h-12 a6 6 0 0 1 -6 -6 Z" fill="#7A4E24" />
+  <path d="M160 168 L132 144" stroke="#7A4E24" stroke-width="9" stroke-linecap="round" />
+  <!-- copa -->
+  <circle cx="160" cy="112" r="76" fill="#8CC63F" />
+  <circle cx="98" cy="140" r="44" fill="#61A229" />
+  <circle cx="224" cy="138" r="46" fill="#61A229" />
+  <g clip-path="url(#ng-canopy)">
+    <circle cx="98" cy="140" r="44" fill="#4E8A1F" />
+    <circle cx="224" cy="138" r="46" fill="#4E8A1F" />
+  </g>
+  <!-- nueces verdes -->
+  <g>
+    <circle cx="132" cy="92" r="9" fill="#61A229" /><circle cx="135" cy="89" r="3" fill="#8CC63F" />
+    <circle cx="190" cy="78" r="9" fill="#61A229" /><circle cx="193" cy="75" r="3" fill="#8CC63F" />
+    <circle cx="176" cy="126" r="9" fill="#61A229" /><circle cx="179" cy="123" r="3" fill="#8CC63F" />
+    <circle cx="96" cy="150" r="8" fill="#8CC63F" />
+    <circle cx="232" cy="150" r="8" fill="#8CC63F" />
+  </g>
+</svg>

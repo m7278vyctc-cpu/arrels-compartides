@@ -1,0 +1,17 @@
+---
+/** Ilustración: nuez verde tierna (entera + corte). */
+interface Props { class?: string; title?: string }
+const { class: cls = '', title } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <defs><clipPath id="nou-a"><ellipse cx="76" cy="88" rx="46" ry="52" /></clipPath></defs>
+  <ellipse cx="76" cy="88" rx="46" ry="52" fill="#61A229" />
+  <ellipse cx="62" cy="68" rx="12" ry="16" fill="#8CC63F" />
+  <path d="M76 36 C76 26 82 18 92 14" fill="none" stroke="#7A4E24" stroke-width="5" stroke-linecap="round" />
+  <path d="M92 14 C108 6 124 12 128 22 C114 28 100 26 92 14 Z" fill="#8CC63F" />
+  <!-- corte -->
+  <circle cx="148" cy="108" r="36" fill="#8CC63F" />
+  <circle cx="148" cy="108" r="26" fill="#F0F7E7" />
+  <g clip-path="url(#nou-a)"><circle cx="148" cy="108" r="36" fill="#4E8A1F" /></g>
+  <path d="M148 86 v44 M130 100 C138 96 158 96 166 100 M130 116 C138 120 158 120 166 116" fill="none" stroke="#7A4E24" stroke-width="3" stroke-linecap="round" opacity=".55" />
+</svg>
