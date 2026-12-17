@@ -8,7 +8,7 @@
   },
   "season": {
     "_comment": "bookingOpen=true cuando haya sesiones publicadas en sessions.json",
-    "bookingOpen": false,
+    "bookingOpen": true,
     "santJoanMonth": 6,
     "santJoanDay": 23,
     "seasonStartDay": 16,

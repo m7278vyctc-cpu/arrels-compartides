@@ -15,11 +15,21 @@ Datos que faltan. En la web aparecen como `[PLACEHOLDER]`. Marca `[x]` cuando es
 - [ ] Datos legales del responsable: razón social, NIF, domicilio, contacto DPO
 - [ ] Revisión legal de aviso legal, privacidad y cookies
 
+## Antes de publicar (reservas)
+- [ ] Sustituir las **sesiones de ejemplo** de `src/data/sessions.json` por las reales y poner `"example": false`.
+- [ ] Revisar `bookingOpen` en `src/data/site.json` (`true` = se puede reservar; `false` = formulario "Avisa'm").
+- [ ] Actualizar `booked` en `sessions.json` a medida que entren reservas (o activar Cal.com con `PUBLIC_CALCOM_USER` + `calLink` por sesión).
+- [ ] La web es estática: tras editar `sessions.json` hay que volver a publicar (Netlify lo hace solo al guardar en GitHub).
+
 ## Contenido
 - [ ] Redes sociales (URLs)
 - [ ] Cifras de impacto reales (participantes, nogales, padrinos, kits)
 - [ ] Testimonios reales (con consentimiento por escrito)
-- [ ] Programa minuto a minuto de la experiencia
+- [ ] Programa minuto a minuto de la experiencia (ahora hay uno provisional)
+- [ ] Qué pasa si llueve
+- [ ] Política de cambios y cancelaciones
+- [ ] Coordenadas del terreno para el mapa (`src/components/ui/MapEmbed.astro`)
+- [ ] Nombre ficticio del niño/a para la historia del nogal y la etiqueta "Noguer nº"
 - [ ] Política de edad de la experiencia (¿pueden venir menores acompañados?)
 - [ ] Accesibilidad del terreno (suelo, rampas, lavabo adaptado, aparcamiento)
 - [ ] Otros beneficios de Ambaixador/a (¿invitación a la recogida? ¿certificado?)

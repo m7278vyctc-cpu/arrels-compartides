@@ -1,0 +1,33 @@
+---
+/** Cabecera de página interior: migas, eyebrow, H1, entradilla, ilustración opcional (slot "art") y extra (slot por defecto). */
+import Icon from '../ui/Icon.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+interface Props { eyebrow: string; title: string; intro?: string; tone?: 'fons' | 'turquesa' | 'violeta' | 'verd' }
+const { eyebrow, title, intro, tone = 'fons' } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+const bg = { fons: 'bg-fons', turquesa: 'bg-turquesa-50', violeta: 'bg-violeta-50', verd: 'bg-verd-50' }[tone];
+const hasArt = Astro.slots.has('art');
+---
+<section class:list={['relative isolate overflow-hidden', bg]} aria-labelledby="page-title">
+  <svg aria-hidden="true" class="absolute -right-16 -top-20 -z-10 size-48 sm:size-72" viewBox="0 0 200 200">
+    <defs><clipPath id="ph-c"><circle cx="120" cy="80" r="70" /></clipPath></defs>
+    <circle cx="120" cy="80" r="70" fill="#1DB4B7" opacity=".9" />
+    <circle cx="70" cy="130" r="46" fill="#4B5CF0" />
+    <circle cx="70" cy="130" r="46" fill="#0A3BB0" clip-path="url(#ph-c)" />
+  </svg>
+  <div class:list={['container-site grid items-center gap-10 py-12 sm:py-16 lg:py-20', hasArt && 'lg:grid-cols-[1.2fr_1fr]']}>
+    <div>
+      <nav aria-label="Ruta" class="mb-6 text-sm">
+        <ol class="flex flex-wrap items-center gap-1.5 text-lila-soft">
+          <li><a href={t.routes.home} class="font-semibold">{t.common.breadcrumbHome}</a></li>
+          <li aria-hidden="true"><Icon name="arrow-right" class="size-3.5" /></li>
+          <li aria-current="page">{eyebrow}</li>
+        </ol>
+      </nav>
+      <h1 id="page-title" class="max-w-3xl text-h1">{title}</h1>
+      {intro && <p class="mt-5 max-w-2xl text-lead text-lila-soft">{intro}</p>}
+      <slot />
+    </div>
+    {hasArt && <div class="mx-auto w-full max-w-md"><slot name="art" /></div>}
+  </div>
+</section>

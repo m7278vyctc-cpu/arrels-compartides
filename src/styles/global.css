@@ -150,3 +150,13 @@
 /* Lectura fàcil: bloques solo visibles con el modo activado */
 .easy-read-block { display: none; }
 html[data-easy-read='true'] .easy-read-block { display: block; }
+
+/* Marca de dato pendiente dentro de un texto */
+.ph {
+  border-radius: 0.25rem;
+  background: #fff4d6;
+  padding-inline: 0.25rem;
+  font-weight: 600;
+  color: #6b4a00;
+  box-decoration-break: clone;
+}

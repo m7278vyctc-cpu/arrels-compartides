@@ -1,0 +1,16 @@
+{
+  "_comment": "Sesiones de la experiencia. EDITAR AQUÍ. example=true marca datos de ejemplo (se muestra un aviso). booked = plazas ya reservadas. status: oberta | cancel·lada. calLink: enlace del evento en Cal.com (p. ej. 'arrels/experiencia-19-juny'); vacío = reserva por formulario.",
+  "example": true,
+  "sessions": [
+    { "id": "2027-06-17-18", "date": "2027-06-17", "start": "18:00", "end": "19:00", "capacity": 15, "booked": 4, "status": "oberta", "calLink": "" },
+    { "id": "2027-06-18-18", "date": "2027-06-18", "start": "18:00", "end": "19:00", "capacity": 15, "booked": 9, "status": "oberta", "calLink": "" },
+    { "id": "2027-06-19-10", "date": "2027-06-19", "start": "10:00", "end": "11:00", "capacity": 15, "booked": 13, "status": "oberta", "calLink": "" },
+    { "id": "2027-06-19-12", "date": "2027-06-19", "start": "12:00", "end": "13:00", "capacity": 15, "booked": 6, "status": "oberta", "calLink": "" },
+    { "id": "2027-06-20-10", "date": "2027-06-20", "start": "10:00", "end": "11:00", "capacity": 15, "booked": 15, "status": "oberta", "calLink": "" },
+    { "id": "2027-06-20-12", "date": "2027-06-20", "start": "12:00", "end": "13:00", "capacity": 15, "booked": 2, "status": "oberta", "calLink": "" },
+    { "id": "2027-06-25-18", "date": "2027-06-25", "start": "18:00", "end": "19:00", "capacity": 15, "booked": 0, "status": "oberta", "calLink": "" },
+    { "id": "2027-06-26-10", "date": "2027-06-26", "start": "10:00", "end": "11:00", "capacity": 15, "booked": 11, "status": "oberta", "calLink": "" },
+    { "id": "2027-06-26-12", "date": "2027-06-26", "start": "12:00", "end": "13:00", "capacity": 15, "booked": 0, "status": "cancel·lada", "calLink": "" },
+    { "id": "2027-06-27-10", "date": "2027-06-27", "start": "10:00", "end": "11:00", "capacity": 15, "booked": 7, "status": "oberta", "calLink": "" }
+  ]
+}

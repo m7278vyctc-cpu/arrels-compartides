@@ -49,7 +49,11 @@
       "ctaPrimary": "Reserva la teva experiència",
       "ctaSecondary": "Apadrina un noguer",
       "hand": "Només 15 places per sessió",
-      "facts": ["1 hora", "10-15 persones", "Kit inclòs"],
+      "facts": [
+        "1 hora",
+        "10-15 persones",
+        "Kit inclòs"
+      ],
       "illustrationAlt": "Il·lustració: dues mans sostenen un noguer amb arrels"
     },
     "trust": {
@@ -61,9 +65,18 @@
       "eyebrow": "Com funciona",
       "title": "Una hora que fa arrels",
       "items": [
-        { "title": "Vine als noguers", "text": "Et rebem al nostre terreny de Mataró, entre arbres i bona gent." },
-        { "title": "Aprèn a fer ratafia", "text": "Les persones del projecte t'ensenyen la recepta tradicional, pas a pas." },
-        { "title": "Emporta't el kit", "text": "Marxes amb tot el necessari per fer la teva ratafia a casa." }
+        {
+          "title": "Vine als noguers",
+          "text": "Et rebem al nostre terreny de Mataró, entre arbres i bona gent."
+        },
+        {
+          "title": "Aprèn a fer ratafia",
+          "text": "Les persones del projecte t'ensenyen la recepta tradicional, pas a pas."
+        },
+        {
+          "title": "Emporta't el kit",
+          "text": "Marxes amb tot el necessari per fer la teva ratafia a casa."
+        }
       ],
       "foot": "1 hora · Grups de 10 a 15 persones · Kit inclòs",
       "cta": "Descobreix l'experiència"
@@ -90,10 +103,22 @@
       "eyebrow": "La història d'un noguer",
       "title": "Cada ampolla té una arrel",
       "items": [
-        { "title": "Un nen el cuida", "text": "En [PLACEHOLDER: nom fictici] rega i observa el seu noguer cada setmana, amb l'escola de la Fundació." },
-        { "title": "El noguer creix", "text": "Any rere any es fa gran i, per Sant Joan, ens dona nous verdes." },
-        { "title": "Una padrina l'acompanya", "text": "L'[PLACEHOLDER: nom fictici] l'ha apadrinat. Rep notícies de l'arbre i en té preu especial." },
-        { "title": "Es torna ratafia", "text": "Les nous es converteixen en ratafia, i la ratafia, en una trobada entre veïns." }
+        {
+          "title": "Un nen el cuida",
+          "text": "En [PLACEHOLDER: nom fictici] rega i observa el seu noguer cada setmana, amb l'escola de la Fundació."
+        },
+        {
+          "title": "El noguer creix",
+          "text": "Any rere any es fa gran i, per Sant Joan, ens dona nous verdes."
+        },
+        {
+          "title": "Una padrina l'acompanya",
+          "text": "L'[PLACEHOLDER: nom fictici] l'ha apadrinat. Rep notícies de l'arbre i en té preu especial."
+        },
+        {
+          "title": "Es torna ratafia",
+          "text": "Les nous es converteixen en ratafia, i la ratafia, en una trobada entre veïns."
+        }
       ],
       "hand": "I cada arrel, un nom.",
       "privacy": "Per protegir els infants, els noms són inventats i no publiquem fotos.",
@@ -115,9 +140,21 @@
       "title": "Experiències que deixen arrel",
       "sample": "Testimoni d'exemple",
       "items": [
-        { "quote": "[PLACEHOLDER] Testimoni real d'una persona participant.", "name": "M.", "role": "Participant de l'experiència" },
-        { "quote": "[PLACEHOLDER] Testimoni real d'una padrina o un padrí.", "name": "J. R.", "role": "Padrina" },
-        { "quote": "[PLACEHOLDER] Testimoni real d'una persona voluntària.", "name": "A.", "role": "Voluntari" }
+        {
+          "quote": "[PLACEHOLDER] Testimoni real d'una persona participant.",
+          "name": "M.",
+          "role": "Participant de l'experiència"
+        },
+        {
+          "quote": "[PLACEHOLDER] Testimoni real d'una padrina o un padrí.",
+          "name": "J. R.",
+          "role": "Padrina"
+        },
+        {
+          "quote": "[PLACEHOLDER] Testimoni real d'una persona voluntària.",
+          "name": "A.",
+          "role": "Voluntari"
+        }
       ]
     },
     "gift": {
@@ -125,7 +162,11 @@
       "title": "Un regal que creix",
       "text": "Apadrina un noguer a nom d'algú que estimes. Rebrà una targeta regal i es convertirà en Ambaixador/a de les Arrels.",
       "hand": "Per Nadal, per un aniversari o perquè sí.",
-      "points": ["Targeta regal en PDF", "Notícies del noguer tot l'any", "Preu especial a les experiències"],
+      "points": [
+        "Targeta regal en PDF",
+        "Notícies del noguer tot l'any",
+        "Preu especial a les experiències"
+      ],
       "cta": "Regala un noguer",
       "cardTo": "Per a",
       "cardFrom": "Un noguer que creix per tu"
@@ -145,12 +186,30 @@
       "eyebrow": "Preguntes freqüents",
       "title": "Tens dubtes?",
       "items": [
-        { "q": "Quant dura l'experiència?", "a": "Una hora." },
-        { "q": "Quanta gent hi ha a cada grup?", "a": "Entre 10 i 15 persones." },
-        { "q": "Cal saber fer res?", "a": "No. T'ho ensenyem tot." },
-        { "q": "Es tasta la ratafia?", "a": "No. Elaborem la ratafia i te l'emportes en forma de kit. Els productes amb alcohol són només per a majors de 18 anys. Les persones usuàries de la Fundació participen en l'elaboració, però no en consumeixen." },
-        { "q": "Puc venir amb nens?", "a": "[PLACEHOLDER] Cal definir la política d'edat de l'experiència." },
-        { "q": "El terreny és accessible?", "a": "[PLACEHOLDER] Cal confirmar l'accés per a cadires de rodes." }
+        {
+          "q": "Quant dura l'experiència?",
+          "a": "Una hora."
+        },
+        {
+          "q": "Quanta gent hi ha a cada grup?",
+          "a": "Entre 10 i 15 persones."
+        },
+        {
+          "q": "Cal saber fer res?",
+          "a": "No. T'ho ensenyem tot."
+        },
+        {
+          "q": "Es tasta la ratafia?",
+          "a": "No. Elaborem la ratafia i te l'emportes en forma de kit. Els productes amb alcohol són només per a majors de 18 anys. Les persones usuàries de la Fundació participen en l'elaboració, però no en consumeixen."
+        },
+        {
+          "q": "Puc venir amb nens?",
+          "a": "[PLACEHOLDER] Cal definir la política d'edat de l'experiència."
+        },
+        {
+          "q": "El terreny és accessible?",
+          "a": "[PLACEHOLDER] Cal confirmar l'accés per a cadires de rodes."
+        }
       ],
       "more": "Més preguntes sobre l'experiència"
     },
@@ -182,7 +241,11 @@
   "footer": {
     "navTitle": "Navega",
     "experienceTitle": "L'experiència",
-    "experienceLinks": ["Dates i reserves", "El kit", "Com arribar"],
+    "experienceLinks": [
+      "Dates i reserves",
+      "El kit",
+      "Com arribar"
+    ],
     "contactTitle": "Contacte",
     "socialTitle": "Xarxes",
     "foundation": "Un projecte de la Fundació Maresme",
@@ -200,5 +263,474 @@
     "sending": "Enviant…",
     "error": "No s'ha pogut enviar. Torna-ho a provar d'aquí a una estona.",
     "demo": "Mode de prova: el formulari encara no està connectat (falta la clau del servei)."
+  },
+  "common": {
+    "privacy": "He llegit i accepto la <a href=\"/ca/privacitat/\">política de privacitat</a>.",
+    "name": "Nom i cognoms",
+    "email": "Correu electrònic",
+    "phone": "Telèfon",
+    "message": "Missatge",
+    "send": "Envia",
+    "honeypot": "No omplis aquest camp",
+    "placeholderNote": "Dada pendent",
+    "easyRead": "Lectura fàcil",
+    "easyReadNote": "Text pendent de validar amb persones usuàries de la Fundació.",
+    "breadcrumbHome": "Inici",
+    "age18": "Producte per a majors de 18 anys. Beu amb moderació."
+  },
+  "project": {
+    "meta": {
+      "title": "El projecte · Arrels Compartides, Fundació Maresme",
+      "description": "Arrels Compartides és un projecte social de la Fundació Maresme: fem ratafia artesana a Mataró amb persones amb discapacitat intel·lectual, de pisos tutelats i gent gran."
+    },
+    "eyebrow": "El projecte",
+    "title": "Creixem junts des de l'arrel",
+    "intro": "Arrels Compartides és un projecte sense ànim de lucre de la Fundació Maresme. Fem ratafia artesana amb les nous verdes dels nostres noguers de Mataró. I la fem amb persones que sovint queden fora: persones amb discapacitat intel·lectual, persones que viuen en pisos tutelats i gent gran.",
+    "missionTitle": "La nostra missió",
+    "mission": "Volem que cada persona tingui un lloc on aportar, aprendre i ser reconeguda. Un camp de noguers és el nostre punt de trobada. La ratafia, l'excusa.",
+    "missionHand": "La ratafia, l'excusa.",
+    "valuesTitle": "El que ens mou",
+    "values": [
+      {
+        "title": "Inclusió",
+        "text": "Cadascú hi té un paper. Ningú hi sobra."
+      },
+      {
+        "title": "Acompanyament",
+        "text": "No fem per les persones. Fem amb elles."
+      },
+      {
+        "title": "Comunitat",
+        "text": "Un noguer uneix qui el cuida, qui l'apadrina i qui ve a collir."
+      },
+      {
+        "title": "Tradició",
+        "text": "Recuperem una recepta catalana i la passem a noves mans."
+      }
+    ],
+    "whoTitle": "Qui hi participa",
+    "who": [
+      {
+        "title": "Persones amb discapacitat intel·lectual",
+        "text": "Són les protagonistes del taller: preparen, expliquen i acompanyen."
+      },
+      {
+        "title": "Persones de pisos tutelats",
+        "text": "Participen en la cura del terreny i en l'elaboració."
+      },
+      {
+        "title": "Gent gran",
+        "text": "Aporten la memòria de la recepta i dels oficis de sempre."
+      },
+      {
+        "title": "Infants de l'escola d'educació especial",
+        "text": "Cada nen o nena cuida el seu noguer al llarg de l'any."
+      }
+    ],
+    "whyTitle": "Per què la ratafia",
+    "why": "La ratafia és un licor tradicional català. Es fa amb nous verdes, herbes i espècies. Les nous es cullen per Sant Joan, quan encara són tendres i no tenen la closca dura. Després, el licor reposa uns 40 dies \"a sol i serena\".",
+    "whyHand": "Una recepta de l'àvia, en mans noves.",
+    "timeline": [
+      {
+        "when": "23-24 de juny",
+        "what": "Sant Joan"
+      },
+      {
+        "when": "24-29 de juny",
+        "what": "Temporada de collita"
+      },
+      {
+        "when": "+40 dies",
+        "what": "A sol i serena"
+      },
+      {
+        "when": "Tardor",
+        "what": "La ratafia és a punt"
+      }
+    ],
+    "foundationTitle": "Un projecte de la Fundació Maresme",
+    "foundation": "Arrels Compartides neix de la Fundació Maresme, que des de fa 60 anys acompanya persones amb discapacitat intel·lectual i les seves famílies al Maresme.",
+    "foundationCta": "Coneix la Fundació",
+    "ctaTitle": "Vine a conèixer-nos",
+    "cta": "Reserva la teva experiència",
+    "easyRead": [
+      "Arrels Compartides és un projecte de la Fundació Maresme.",
+      "Fem ratafia amb nous dels nostres arbres.",
+      "Hi participen persones amb discapacitat intel·lectual.",
+      "També hi participen persones grans.",
+      "I persones que viuen en pisos tutelats.",
+      "Els nens i nenes de l'escola cuiden els arbres.",
+      "Volem que tothom hi tingui un lloc."
+    ]
+  },
+  "experience": {
+    "meta": {
+      "title": "Experiència als noguers del Maresme · Fes ratafia a Mataró",
+      "description": "1 hora als noguers de Mataró: coneix el projecte, aprèn a fer ratafia i emporta't el kit per fer-la a casa. Grups de 10 a 15 persones. Reserva la teva sessió de juny."
+    },
+    "eyebrow": "L'experiència",
+    "title": "Una hora entre noguers",
+    "intro": "Vine al nostre terreny de Mataró, coneix les persones del projecte i aprèn a fer ratafia com s'ha fet sempre.",
+    "facts": [
+      {
+        "label": "Durada",
+        "value": "1 hora"
+      },
+      {
+        "label": "Grup",
+        "value": "10-15 persones"
+      },
+      {
+        "label": "Lloc",
+        "value": "Mataró"
+      },
+      {
+        "label": "Preu",
+        "value": "[PREU]"
+      },
+      {
+        "label": "Inclou",
+        "value": "Kit per fer ratafia"
+      }
+    ],
+    "cta": "Tria la teva sessió",
+    "programTitle": "El programa",
+    "programNote": "Programa provisional, pendent de confirmar.",
+    "program": [
+      {
+        "time": "0'–10'",
+        "title": "Benvinguda",
+        "text": "Ens presentem i t'expliquem el projecte."
+      },
+      {
+        "time": "10'–25'",
+        "title": "Passeig pels noguers",
+        "text": "Coneixes els arbres i qui els cuida."
+      },
+      {
+        "time": "25'–50'",
+        "title": "Taller de ratafia",
+        "text": "Preparem la ratafia pas a pas, amb les persones del projecte."
+      },
+      {
+        "time": "50'–60'",
+        "title": "Kit i comiat",
+        "text": "T'emportes el kit per fer-la a casa."
+      }
+    ],
+    "kitTitle": "Tot el que necessites per fer-la a casa",
+    "kitIntro": "Al final de l'experiència, cada participant s'emporta aquest kit.",
+    "kit": [
+      {
+        "key": "nous",
+        "title": "Nous verdes tendres",
+        "text": "Unes 3 per litre."
+      },
+      {
+        "key": "alcohol",
+        "title": "Aiguardent o anís",
+        "text": "La base del licor."
+      },
+      {
+        "key": "herbes",
+        "title": "Herbes aromàtiques",
+        "text": "Herba de Sant Joan, farigola, romaní, marialluïsa, fonoll, camamilla."
+      },
+      {
+        "key": "especies",
+        "title": "Espècies",
+        "text": "Canyella, clau i nou moscada."
+      },
+      {
+        "key": "citric",
+        "title": "Pell de cítric",
+        "text": "Per al toc fresc."
+      },
+      {
+        "key": "sucre",
+        "title": "Sucre o almívar",
+        "text": "Per endolcir-la al teu gust."
+      },
+      {
+        "key": "recepta",
+        "title": "Recepta il·lustrada",
+        "text": "Pas a pas, per no perdre't."
+      }
+    ],
+    "ageTitle": "Producte per a majors de 18 anys",
+    "age": "El kit conté alcohol i és només per a majors de 18 anys. Les persones usuàries de la Fundació participen en l'elaboració, però no en consumeixen. Beu amb moderació.",
+    "bookTitle": "Tria la teva sessió",
+    "bookIntro": "Les sessions es fan la segona quinzena de juny. Màxim 15 persones per sessió.",
+    "examplesNotice": "Dates d'exemple: les sessions reals encara s'han de confirmar.",
+    "formTitle": "Les teves dades",
+    "groupHint": "Grups de 5 persones o més: escriu-nos pel formulari i et confirmarem les places a mà.",
+    "accessTitle": "Com arribar",
+    "address": "[PLACEHOLDER] Adreça del terreny, Mataró",
+    "accessibilityTitle": "Accessibilitat del terreny",
+    "accessibility": "[PLACEHOLDER] Tipus de terra, rampes, lavabo adaptat i aparcament.",
+    "mapLoad": "Mostra el mapa",
+    "mapNote": "El mapa es carrega des d'OpenStreetMap només si ho demanes.",
+    "mapTitle": "Mapa de la ubicació",
+    "faqTitle": "Preguntes sobre l'experiència",
+    "faqExtra": [
+      {
+        "q": "Què m'he de portar?",
+        "a": "Roba còmoda i calçat per caminar pel camp. Nosaltres posem la resta."
+      },
+      {
+        "q": "I si plou?",
+        "a": "[PLACEHOLDER] Cal definir què es fa si plou."
+      },
+      {
+        "q": "Puc canviar o cancel·lar la reserva?",
+        "a": "[PLACEHOLDER] Cal definir la política de canvis i cancel·lacions."
+      }
+    ],
+    "easyRead": [
+      "Pots venir al nostre camp de Mataró.",
+      "Dura 1 hora.",
+      "Venen entre 10 i 15 persones.",
+      "Aprens a fer ratafia.",
+      "Al final t'emportes una caixa per fer ratafia a casa.",
+      "La caixa porta alcohol. És només per a persones adultes.",
+      "Ho fem al juny.",
+      "Per venir, has de reservar."
+    ]
+  },
+  "calendar": {
+    "label": "Calendari de sessions",
+    "prev": "Mes anterior",
+    "next": "Mes següent",
+    "weekdays": [
+      "Dl",
+      "Dt",
+      "Dc",
+      "Dj",
+      "Dv",
+      "Ds",
+      "Dg"
+    ],
+    "weekdaysLong": [
+      "dilluns",
+      "dimarts",
+      "dimecres",
+      "dijous",
+      "divendres",
+      "dissabte",
+      "diumenge"
+    ],
+    "pickDay": "Tria un dia marcat al calendari.",
+    "sessionsOn": "Sessions del",
+    "left": "Queden {n} places",
+    "lastOne": "Última plaça",
+    "last": "Últimes {n} places",
+    "full": "Completa",
+    "cancelled": "Cancel·lada",
+    "select": "Tria aquesta sessió",
+    "selected": "Sessió triada",
+    "waitlist": "Apunta't a la llista d'espera",
+    "calcom": "Reserva amb confirmació immediata",
+    "calcomClose": "Tanca",
+    "noSessions": "Ara mateix no hi ha sessions obertes.",
+    "noSessionsText": "Deixa'ns el correu i t'avisarem quan obrim les reserves.",
+    "legendOpen": "Places lliures",
+    "legendLast": "Últimes places",
+    "legendFull": "Completa",
+    "notifyTitle": "No trobes una data que et vagi bé?",
+    "notifyText": "Deixa'ns el correu i t'avisarem si obrim noves sessions."
+  },
+  "booking": {
+    "session": "Sessió",
+    "sessionPlaceholder": "Tria una sessió…",
+    "people": "Nombre de persones",
+    "ambassador": "Ets Ambaixador/a de les Arrels?",
+    "ambassadorYes": "Sí, ho soc",
+    "ambassadorYesText": "T'aplicarem el preu especial.",
+    "ambassadorNo": "Encara no",
+    "ambassadorNoText": "Pots apadrinar un noguer quan vulguis.",
+    "needs": "Necessitats d'accessibilitat",
+    "needsHint": "Cadira de rodes, ajuda per caminar, lectura fàcil… Ens preparem per rebre't bé.",
+    "adults": "Confirmo que les persones que rebran el kit són majors de 18 anys.",
+    "submit": "Confirma la reserva",
+    "success": "Ja hi ets! Hem rebut la teva reserva. T'enviarem un correu amb tots els detalls. Ens veiem als noguers.",
+    "waitlistNote": "Aquesta sessió és completa: t'apuntem a la llista d'espera."
+  },
+  "sponsor": {
+    "meta": {
+      "title": "Apadrina un noguer · Regal solidari al Maresme",
+      "description": "Apadrina un noguer a Mataró i fes-te Ambaixador/a de les Arrels. Per a tu o com a regal solidari, amb targeta regal en PDF i preu especial a les experiències."
+    },
+    "eyebrow": "Apadrina un noguer",
+    "title": "Apadrina un noguer. Fes créixer una arrel.",
+    "intro": "Cada noguer té un nen o una nena que el cuida. Tu el pots acompanyar.",
+    "whatTitle": "Què vol dir apadrinar",
+    "what": [
+      {
+        "title": "Un noguer, un any",
+        "text": "Dones suport a un noguer concret i al projecte durant un any."
+      },
+      {
+        "title": "Notícies de l'arbre",
+        "text": "Reps notícies del teu arbre: com creix, quan floreix, quan dona nous."
+      },
+      {
+        "title": "Ambaixador/a",
+        "text": "Et converteixes en Ambaixador/a de les Arrels."
+      }
+    ],
+    "bondTitle": "El vincle",
+    "bond": "Els noguers els cuiden els nens i nenes de l'escola d'educació especial de la Fundació. Els reguen, els observen i els veuen créixer. Quan apadrines un noguer, formes part d'aquesta història.",
+    "bondPrivacy": "Per protegir els infants, no publiquem noms ni fotos reals.",
+    "bondHand": "En [PLACEHOLDER] cuida el teu noguer",
+    "plansTitle": "Tria com vols apadrinar",
+    "particular": {
+      "badge": "Per a tu",
+      "title": "Particular",
+      "price": "[PREU]",
+      "per": "/ any",
+      "text": "Apadrina un noguer i fes-ne el seguiment tot l'any.",
+      "cta": "Apadrina"
+    },
+    "gift": {
+      "badge": "Per regalar",
+      "title": "Regal",
+      "price": "[PREU]",
+      "text": "Per a algú especial. Rebràs una targeta regal en PDF per imprimir o enviar.",
+      "cta": "Regala un noguer"
+    },
+    "benefitsTitle": "Avantatges d'Ambaixador/a de les Arrels",
+    "benefits": [
+      "Preu especial a les experiències i els kits ([PLACEHOLDER] de descompte)",
+      "Notícies del teu noguer",
+      "Certificat d'Ambaixador/a",
+      "[PLACEHOLDER] Altres avantatges (p. ex. invitació a la collita)"
+    ],
+    "formTitle": "Fes-te padrí o padrina",
+    "modality": "Modalitat",
+    "modalityParticularText": "[PREU] / any · Per a tu",
+    "modalityGiftText": "[PREU] · Amb targeta regal",
+    "recipient": "Nom de la persona que el rep",
+    "giftMessage": "Missatge per a la targeta",
+    "giftMessageHint": "Màxim 200 caràcters.",
+    "delivery": "Com vols la targeta?",
+    "deliveryEmail": "L'envieu vosaltres per correu",
+    "deliveryDownload": "La descarrego jo",
+    "submitParticular": "Vull apadrinar",
+    "submitGift": "Vull regalar un noguer",
+    "success": "Gràcies! Ja formes part de les Arrels. Et contactarem per completar el padrinatge.",
+    "paymentNote": "Encara no cobrem en línia: rebràs un correu amb els passos per completar el padrinatge.",
+    "cardTitle": "Previsualització de la targeta regal",
+    "cardTo": "Per a",
+    "cardDefaultName": "[Nom]",
+    "cardDefaultMessage": "Un noguer que creix per tu.",
+    "cardFooter": "Ets Ambaixador/a de les Arrels",
+    "cardDownload": "Descarrega la targeta (PDF)",
+    "cardGenerating": "Preparant el PDF…",
+    "easyRead": [
+      "Pots apadrinar un noguer.",
+      "Apadrinar vol dir ajudar a cuidar un arbre.",
+      "Un nen o una nena de l'escola cuida l'arbre.",
+      "Tu reps notícies de l'arbre.",
+      "També pots regalar un noguer a una altra persona."
+    ]
+  },
+  "collaborate": {
+    "meta": {
+      "title": "Voluntariat i col·laboració · Arrels Compartides",
+      "description": "Fes voluntariat a Mataró, porta la teva empresa als noguers o fes una donació. Ajuda'ns a fer créixer Arrels Compartides, de la Fundació Maresme."
+    },
+    "eyebrow": "Col·labora",
+    "title": "Fes créixer les arrels amb nosaltres",
+    "intro": "Hi ha moltes maneres de sumar. Tria la teva.",
+    "ways": [
+      {
+        "key": "voluntariat",
+        "title": "Voluntariat",
+        "text": "Ajuda'ns a la collita, als tallers o a cuidar el terreny.",
+        "cta": "Vull ser voluntari/ària"
+      },
+      {
+        "key": "empreses",
+        "title": "Empreses",
+        "text": "Porta el teu equip als noguers o regala kits solidaris.",
+        "cta": "Informació per a empreses"
+      },
+      {
+        "key": "donacions",
+        "title": "Donacions",
+        "text": "Cada aportació ajuda a cuidar els noguers.",
+        "cta": "Fes una donació"
+      }
+    ],
+    "volunteerTitle": "Voluntariat",
+    "volunteer": "Ajuda'ns a la collita, als tallers o a cuidar el terreny. No cal experiència, només ganes. Sobretot ens fas falta la segona quinzena de juny.",
+    "volunteerPoints": [
+      "Collita de nous per Sant Joan",
+      "Suport als tallers de l'experiència",
+      "Cura del terreny durant l'any"
+    ],
+    "companyTitle": "Empreses",
+    "company": "Porta el teu equip als noguers o regala kits solidaris als teus clients.",
+    "companySoon": "Estem preparant un pack de responsabilitat social. Escriu-nos i t'expliquem com serà.",
+    "companyBadge": "Properament",
+    "donateTitle": "Donacions",
+    "donate": "Cada aportació ajuda a cuidar els noguers i a fer créixer el projecte.",
+    "donatePlaceholder": "[PLACEHOLDER] Vies de donació (IBAN, Bizum o enllaç) i informació sobre la desgravació fiscal.",
+    "formTitle": "Parlem-ne",
+    "type": "Tipus de col·laboració",
+    "typeOptions": {
+      "voluntariat": "Voluntariat",
+      "empresa": "Empresa",
+      "donacio": "Donació",
+      "altres": "Altres"
+    },
+    "availability": "Disponibilitat",
+    "availabilityHint": "Per exemple: caps de setmana de juny, matins…",
+    "company_name": "Empresa",
+    "teamSize": "Nombre de persones",
+    "success": "Gràcies per voler sumar! Et respondrem aviat.",
+    "easyRead": [
+      "Pots ajudar el projecte.",
+      "Pots venir a ajudar. Això es diu voluntariat.",
+      "Les empreses també poden ajudar.",
+      "També pots donar diners.",
+      "Escriu-nos i en parlem."
+    ]
+  },
+  "contact": {
+    "meta": {
+      "title": "Contacte · Arrels Compartides (Mataró)",
+      "description": "Escriu-nos per a qualsevol dubte sobre l'experiència als noguers, el padrinatge o la col·laboració amb Arrels Compartides, a Mataró."
+    },
+    "eyebrow": "Contacte",
+    "title": "Parlem?",
+    "intro": "Escriu-nos i et respondrem com més aviat millor.",
+    "subject": "Assumpte",
+    "subjectOptions": {
+      "experiencia": "L'experiència",
+      "padrinatge": "Apadrinar un noguer",
+      "collaboracio": "Col·laborar",
+      "premsa": "Premsa",
+      "altres": "Altres"
+    },
+    "whatsapp": "Escriu-nos per WhatsApp",
+    "address": "Adreça",
+    "social": "Xarxes socials",
+    "success": "Missatge rebut! Et respondrem aviat.",
+    "easyRead": [
+      "Ens pots escriure.",
+      "Omple el formulari.",
+      "També ens pots trucar o escriure per WhatsApp."
+    ]
+  },
+  "notFound": {
+    "meta": {
+      "title": "Pàgina no trobada · Arrels Compartides",
+      "description": "Aquesta pàgina no existeix."
+    },
+    "title": "Aquesta nou ha rodolat massa lluny",
+    "text": "La pàgina que busques no existeix o ha canviat de lloc.",
+    "cta": "Torna a l'inici",
+    "links": "O potser buscaves…"
   }
 }

@@ -1,0 +1,73 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import EasyRead from '../../components/sections/EasyRead.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+import MapEmbed from '../../components/ui/MapEmbed.astro';
+import TextField from '../../components/forms/TextField.astro';
+import SelectField from '../../components/forms/SelectField.astro';
+import CheckboxField from '../../components/forms/CheckboxField.astro';
+import FormStatus from '../../components/forms/FormStatus.astro';
+import site from '../../data/site.json';
+import { useTranslations } from '../../i18n/utils';
+import { markPlaceholders, isPlaceholder } from '../../utils/mark';
+
+const t = useTranslations('ca');
+const c = t.contact;
+const subjects = Object.entries(c.subjectOptions).map(([value, label]) => ({ value, label }));
+const wa = site.contact.whatsapp;
+const rows = [
+  { icon: 'mail', label: t.common.email, value: site.contact.email, href: `mailto:${site.contact.email}` },
+  { icon: 'phone', label: t.common.phone, value: site.contact.phone, href: `tel:${site.contact.phone.replace(/\s/g, '')}` },
+  { icon: 'pin', label: c.address, value: site.contact.address },
+] as const;
+---
+<SiteLayout title={c.meta.title} description={c.meta.description}>
+  <EasyRead title={t.common.easyRead} lines={c.easyRead} note={t.common.easyReadNote} />
+  <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} tone="turquesa" />
+
+  <section class="py-20 lg:py-24">
+    <div class="container-site grid items-start gap-10 lg:grid-cols-[1.3fr_1fr]">
+      <form id="form-contacte" data-form data-track="contact_submitted" data-subject="Arrels Compartides · Contacte" data-success={c.success}
+        class="rounded-lg border border-linia bg-white p-6 sm:p-8" aria-label={c.title}>
+        <input type="hidden" name="tipus" value="contacte" />
+        <div class="grid gap-6 sm:grid-cols-2">
+          <TextField name="nom" label={t.common.name} required autocomplete="name" />
+          <TextField name="email" type="email" label={t.common.email} required autocomplete="email" />
+          <SelectField class="sm:col-span-2" name="assumpte" label={c.subject} required placeholder="…" options={subjects} />
+          <TextField class="sm:col-span-2" name="missatge" label={t.common.message} required multiline rows={6} />
+          <div class="sm:col-span-2"><CheckboxField id="f-privacitat-contacte" name="privacitat" required><Fragment set:html={t.common.privacy} /></CheckboxField></div>
+          <div class="hidden" aria-hidden="true"><input name="botcheck" tabindex="-1" autocomplete="off" /></div>
+          <div class="flex flex-col gap-4 sm:col-span-2">
+            <div><Button type="submit" size="lg" iconEnd="arrow-right">{t.common.send}</Button></div>
+            <FormStatus />
+          </div>
+        </div>
+      </form>
+
+      <aside class="flex flex-col gap-6">
+        <ul class="flex flex-col gap-4 rounded-lg bg-fons p-6 sm:p-8">
+          {rows.map((r) => (
+            <li class="flex items-start gap-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-white text-turquesa-text"><Icon name={r.icon} /></span>
+              <span><span class="block text-sm text-lila-soft">{r.label}</span>
+                {'href' in r && !isPlaceholder(r.value)
+                  ? <a href={r.href} class="font-semibold">{r.value}</a>
+                  : <span class="font-semibold" set:html={markPlaceholders(r.value)} />}
+              </span>
+            </li>
+          ))}
+          <li class="flex items-start gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-white text-turquesa-text"><Icon name="heart" /></span>
+            <span><span class="block text-sm text-lila-soft">{c.social}</span><span class="ph">[PLACEHOLDER]</span></span>
+          </li>
+        </ul>
+        {isPlaceholder(wa)
+          ? <Button variant="secondary" size="lg" icon="whatsapp" disabled class="whitespace-normal! text-center">{c.whatsapp} <span class="ph ml-1 text-xs">[PLACEHOLDER]</span></Button>
+          : <Button href={`https://wa.me/${wa.replace(/\D/g, '')}`} variant="secondary" size="lg" icon="whatsapp" external data-track="whatsapp_click">{c.whatsapp}</Button>}
+        <MapEmbed title={t.experience.mapTitle} button={t.experience.mapLoad} note={t.experience.mapNote} />
+      </aside>
+    </div>
+  </section>
+</SiteLayout>

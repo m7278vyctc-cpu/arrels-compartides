@@ -1,0 +1,58 @@
+---
+/** Ilustraciones planas de cada elemento del kit. */
+import Nou from './Nou.astro';
+import Ampolla from './Ampolla.astro';
+interface Props { name: string; class?: string }
+const { name, class: cls = 'h-24 w-auto' } = Astro.props;
+---
+{name === 'nous' && <Nou class={cls} />}
+{name === 'alcohol' && <Ampolla class={cls} />}
+{name === 'herbes' && (
+  <svg class={cls} viewBox="0 0 160 160" aria-hidden="true">
+    <circle cx="80" cy="96" r="54" fill="#E6F6F6" />
+    <path d="M80 150 V60" stroke="#3F7A1A" stroke-width="5" stroke-linecap="round" />
+    {[[58, 78, -35], [102, 70, 35], [62, 104, -30], [98, 100, 30], [80, 52, 0]].map(([x, y, r]) => (
+      <ellipse cx={x} cy={y} rx="12" ry="22" fill="#61A229" transform={`rotate(${r} ${x} ${y})`} />
+    ))}
+    <path d="M118 150 V96" stroke="#3F7A1A" stroke-width="4" stroke-linecap="round" />
+    {[0, 1, 2, 3].map((i) => <circle cx={118 + (i % 2 ? 7 : -7)} cy={100 + i * 10} r="5" fill="#8CC63F" />)}
+    <circle cx="118" cy="88" r="9" fill="#E0A21B" /><circle cx="118" cy="88" r="4" fill="#7A4E24" />
+  </svg>
+)}
+{name === 'especies' && (
+  <svg class={cls} viewBox="0 0 160 160" aria-hidden="true">
+    <circle cx="80" cy="90" r="56" fill="#EEF0FE" />
+    <rect x="34" y="70" width="70" height="14" rx="7" fill="#7A4E24" transform="rotate(-18 69 77)" />
+    <rect x="40" y="92" width="70" height="14" rx="7" fill="#9A6634" transform="rotate(-18 75 99)" />
+    <g fill="#5E3B1A"><circle cx="116" cy="118" r="5" /><rect x="114" y="104" width="4" height="14" rx="2" /><circle cx="128" cy="104" r="5" /><rect x="126" y="90" width="4" height="14" rx="2" /></g>
+    <circle cx="66" cy="126" r="14" fill="#B07A45" /><circle cx="66" cy="126" r="6" fill="#7A4E24" />
+  </svg>
+)}
+{name === 'citric' && (
+  <svg class={cls} viewBox="0 0 160 160" aria-hidden="true">
+    <defs><clipPath id="kit-cit"><circle cx="72" cy="84" r="44" /></clipPath></defs>
+    <circle cx="80" cy="90" r="58" fill="#FFF4D6" />
+    <circle cx="72" cy="84" r="44" fill="#E0A21B" />
+    <circle cx="72" cy="84" r="34" fill="#F6C84C" />
+    <g stroke="#E0A21B" stroke-width="3">{[0, 60, 120].map((a) => <line x1="72" y1="50" x2="72" y2="118" transform={`rotate(${a} 72 84)`} />)}</g>
+    <path d="M100 120 C120 112 134 124 140 136 C124 142 108 136 100 120 Z" fill="#E0A21B" />
+  </svg>
+)}
+{name === 'sucre' && (
+  <svg class={cls} viewBox="0 0 160 160" aria-hidden="true">
+    <circle cx="80" cy="90" r="56" fill="#F6EFE8" />
+    <path d="M42 96 h76 a38 38 0 0 1 -76 0 Z" fill="#1DB4B7" />
+    <path d="M42 96 h76" stroke="#0B7A7D" stroke-width="4" stroke-linecap="round" />
+    {[[60, 84], [80, 76], [98, 86], [70, 66], [90, 64]].map(([x, y]) => <rect x={x} y={y} width="14" height="14" rx="3" fill="#FFFFFF" stroke="#E4E1EA" stroke-width="2" />)}
+  </svg>
+)}
+{name === 'recepta' && (
+  <svg class={cls} viewBox="0 0 160 160" aria-hidden="true">
+    <circle cx="80" cy="90" r="56" fill="#EEF0FE" />
+    <rect x="46" y="34" width="68" height="92" rx="8" fill="#FFFFFF" stroke="#4B5CF0" stroke-width="4" transform="rotate(-6 80 80)" />
+    <g transform="rotate(-6 80 80)">
+      <circle cx="80" cy="62" r="12" fill="#61A229" />
+      {[84, 96, 108].map((y, i) => <rect x="58" y={y} width={i === 2 ? 30 : 44} height="5" rx="2.5" fill="#331C54" opacity=".25" />)}
+    </g>
+  </svg>
+)}

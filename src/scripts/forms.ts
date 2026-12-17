@@ -33,7 +33,7 @@ function setError(field: HTMLElement, msg: string | null) {
 
 function validateField(field: HTMLElement, m: Msgs): boolean {
   const c = field.querySelector<HTMLInputElement>('input:not([type=radio]), select, textarea');
-  if (!c) return true;
+  if (!c || c.disabled) return true;
   let msg: string | null = null;
   if (c.type === 'checkbox') {
     if (c.required && !c.checked) msg = c.name === 'privacitat' ? m.consent : m.required;
@@ -49,6 +49,30 @@ export function initForms(m: Msgs) {
     const fields = [...form.querySelectorAll<HTMLElement>('[data-field]')];
     const status = form.querySelector<HTMLElement>('[data-status]');
     const submit = form.querySelector<HTMLButtonElement>('[type=submit]');
+
+    // Campos condicionales: <div data-show-if="nom=valor|valor2"> (se desactivan cuando están ocultos)
+    const conditionals = [...form.querySelectorAll<HTMLElement>('[data-show-if]')];
+    const syncConditionals = () => {
+      conditionals.forEach((el) => {
+        const [name, values] = el.dataset.showIf!.split('=');
+        const ctrl = form.elements.namedItem(name) as RadioNodeList | HTMLSelectElement | null;
+        const val = ctrl ? (ctrl as HTMLSelectElement).value : '';
+        const show = values.split('|').includes(val);
+        el.hidden = !show;
+        el.querySelectorAll<HTMLInputElement>('input, select, textarea').forEach((c) => (c.disabled = !show));
+      });
+      // Texto del botón según la opción (data-label-<valor>)
+      if (submit?.dataset.labelFor) {
+        const ctrl = form.elements.namedItem(submit.dataset.labelFor) as RadioNodeList | null;
+        const label = ctrl && submit.dataset[`label${ctrl.value.charAt(0).toUpperCase()}${ctrl.value.slice(1)}`];
+        const span = submit.querySelector('[data-label]');
+        if (label && span) span.textContent = label;
+      }
+    };
+    if (conditionals.length || submit?.dataset.labelFor) {
+      form.addEventListener('change', syncConditionals);
+      syncConditionals();
+    }
 
     // Re-valida mientras se escribe si el campo ya mostraba error (evita saltos de maquetación al salir del campo)
     fields.forEach((f) => {

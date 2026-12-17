@@ -1,0 +1,121 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import EasyRead from '../../components/sections/EasyRead.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Card from '../../components/ui/Card.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon, { type IconName } from '../../components/ui/Icon.astro';
+import Handwritten from '../../components/ui/Handwritten.astro';
+import PhotoPlaceholder from '../../components/ui/PhotoPlaceholder.astro';
+import Noguer from '../../components/illustrations/Noguer.astro';
+import Nou from '../../components/illustrations/Nou.astro';
+import site from '../../data/site.json';
+import { useTranslations } from '../../i18n/utils';
+
+const t = useTranslations('ca');
+const p = t.project;
+const valueLook: [IconName, string][] = [['people', 'bg-turquesa text-lila'], ['hand', 'bg-violeta text-white'], ['heart', 'bg-verd-clar text-lila'], ['leaf', 'bg-marro text-white']];
+const whoLook = ['bg-turquesa-50', 'bg-violeta-50', 'bg-verd-50', 'bg-marro-50'] as const;
+const whoIcon: IconName[] = ['hand', 'people', 'heart', 'sprout'];
+---
+<SiteLayout title={p.meta.title} description={p.meta.description}>
+  <EasyRead title={t.common.easyRead} lines={p.easyRead} note={t.common.easyReadNote} />
+
+  <PageHero eyebrow={p.eyebrow} title={p.title} intro={p.intro}>
+    <Noguer slot="art" class="h-auto w-full" title="Il·lustració d'un noguer amb arrels" />
+  </PageHero>
+
+  <!-- Missió -->
+  <section class="py-20 lg:py-28" aria-labelledby="mission-title">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+      <PhotoPlaceholder id="F06" label="Persones del projecte treballant juntes al terreny" ratio="4/3" tone="verd" />
+      <div>
+        <p class="eyebrow">{p.eyebrow}</p>
+        <h2 id="mission-title" class="mt-3 text-h2">{p.missionTitle}</h2>
+        <p class="mt-5 text-lead text-lila-soft">{p.mission}</p>
+        <Handwritten class="mt-6">{p.missionHand}</Handwritten>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valors -->
+  <section class="bg-fons py-20 lg:py-28" aria-labelledby="values-title">
+    <div class="container-site">
+      <h2 id="values-title" class="text-h2">{p.valuesTitle}</h2>
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {p.values.map((v, i) => (
+          <Card as="li" class="flex flex-col gap-4" data-reveal style={`transition-delay:${i * 80}ms`}>
+            <span class:list={['grid size-14 place-items-center rounded-full', valueLook[i][1]]}><Icon name={valueLook[i][0]} class="size-7" /></span>
+            <h3 class="text-h3">{v.title}</h3>
+            <p class="text-lila-soft">{v.text}</p>
+          </Card>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Qui hi participa -->
+  <section class="py-20 lg:py-28" aria-labelledby="who-title">
+    <div class="container-site">
+      <h2 id="who-title" class="text-h2">{p.whoTitle}</h2>
+      <ul class="mt-12 grid gap-5 md:grid-cols-2">
+        {p.who.map((w, i) => (
+          <li class:list={['flex items-start gap-5 rounded-lg p-6 sm:p-8', whoLook[i]]} data-reveal>
+            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white text-lila"><Icon name={whoIcon[i]} class="size-6" /></span>
+            <div>
+              <h3 class="text-h3">{w.title}</h3>
+              <p class="mt-2 text-lila-soft">{w.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Per què la ratafia -->
+  <section class="bg-verd-50 py-20 lg:py-28" aria-labelledby="why-title">
+    <div class="container-site">
+      <div class="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <h2 id="why-title" class="text-h2">{p.whyTitle}</h2>
+          <p class="mt-5 text-lead text-lila-soft">{p.why}</p>
+          <Handwritten class="mt-6">{p.whyHand}</Handwritten>
+        </div>
+        <Nou class="mx-auto h-auto w-full max-w-xs" title="Nou verda tendra" />
+      </div>
+      <ol class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {p.timeline.map((s, i) => (
+          <li class="relative rounded-lg bg-white p-6" data-reveal style={`transition-delay:${i * 90}ms`}>
+            <span class="grid size-9 place-items-center rounded-full bg-verd-clar font-display font-bold text-lila" aria-hidden="true">{i + 1}</span>
+            <p class="mt-4 font-display text-xl font-bold">{s.when}</p>
+            <p class="text-lila-soft">{s.what}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Fundació -->
+  <section class="py-20 lg:py-28" aria-labelledby="fm-title">
+    <div class="container-site">
+      <div class="grid items-center gap-8 rounded-xl border border-linia p-8 sm:p-12 lg:grid-cols-[auto_1fr_auto]">
+        <img src="/brand/logo-mark-256.webp" alt="" width="128" height="128" class="size-28" loading="lazy" />
+        <div>
+          <h2 id="fm-title" class="text-h2">{p.foundationTitle}</h2>
+          <p class="mt-4 max-w-2xl text-lead text-lila-soft">{p.foundation}</p>
+        </div>
+        <Button href={site.foundationUrl} variant="outline" external iconEnd="external" data-track="foundation_link">{p.foundationCta}</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="pb-20 lg:pb-28" aria-labelledby="pcta-title">
+    <div class="container-site">
+      <div class="on-dark flex flex-col items-center gap-6 rounded-xl bg-blau px-8 py-14 text-center text-white" data-hide-mobile-cta>
+        <h2 id="pcta-title" class="text-h2">{p.ctaTitle}</h2>
+        <Button href={t.routes.booking} variant="inverse" size="lg" iconEnd="arrow-right" data-track="cta_reserva_click" data-track-props='{"pos":"project"}'>{p.cta}</Button>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

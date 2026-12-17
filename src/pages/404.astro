@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Nou from '../components/illustrations/Nou.astro';
+import { useTranslations } from '../i18n/utils';
+const t = useTranslations('ca');
+const n = t.notFound;
+---
+<SiteLayout title={n.meta.title} description={n.meta.description}>
+  <section class="relative isolate overflow-hidden">
+    <div class="container-site grid min-h-[70vh] items-center gap-10 py-16 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <p class="font-display text-[clamp(4rem,3rem+5vw,8rem)] font-bold leading-none text-turquesa-text">404</p>
+        <h1 class="mt-4 text-h1">{n.title}</h1>
+        <p class="mt-5 max-w-xl text-lead text-lila-soft">{n.text}</p>
+        <div class="mt-8"><Button href={t.routes.home} size="lg" iconEnd="arrow-right">{n.cta}</Button></div>
+        <p class="mt-10 font-semibold">{n.links}</p>
+        <ul class="mt-3 flex flex-wrap gap-3">
+          <li><Button href={t.routes.experience} variant="outline">{t.nav.experience}</Button></li>
+          <li><Button href={t.routes.sponsor} variant="outline">{t.nav.sponsor}</Button></li>
+          <li><Button href={t.routes.contact} variant="outline">{t.nav.contact}</Button></li>
+        </ul>
+      </div>
+      <div class="relative mx-auto w-full max-w-sm" aria-hidden="true">
+        <svg viewBox="0 0 300 120" class="w-full"><path d="M10 90 C80 40 160 120 290 70" fill="none" stroke="#1DB4B7" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" /></svg>
+        <Nou class="-mt-10 ml-auto h-40 w-auto motion-safe:animate-[spin_12s_linear_infinite]" />
+      </div>
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,180 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import EasyRead from '../../components/sections/EasyRead.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Card from '../../components/ui/Card.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon, { type IconName } from '../../components/ui/Icon.astro';
+import Handwritten from '../../components/ui/Handwritten.astro';
+import Noguer from '../../components/illustrations/Noguer.astro';
+import TextField from '../../components/forms/TextField.astro';
+import CheckboxField from '../../components/forms/CheckboxField.astro';
+import RadioCards from '../../components/forms/RadioCards.astro';
+import FormStatus from '../../components/forms/FormStatus.astro';
+import site from '../../data/site.json';
+import { useTranslations } from '../../i18n/utils';
+import { markPlaceholders } from '../../utils/mark';
+
+const t = useTranslations('ca');
+const s = t.sponsor;
+const whatIcons: IconName[] = ['tree', 'mail', 'heart'];
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Apadrina un noguer · Arrels Compartides',
+  description: s.intro,
+  brand: { '@type': 'Brand', name: 'Arrels Compartides' },
+  // offers: s'afegirà quan el preu estigui definit
+};
+const giftTexts = { to: s.cardTo, defaultName: s.cardDefaultName, defaultMessage: s.cardDefaultMessage, footer: s.cardFooter, tagline: t.meta.tagline };
+---
+<SiteLayout title={s.meta.title} description={s.meta.description}>
+  {!site.prices.sponsorParticular.includes('[') && <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />}
+  <EasyRead title={t.common.easyRead} lines={s.easyRead} note={t.common.easyReadNote} />
+
+  <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro} tone="verd">
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <Button href="#formulari" size="lg" icon="tree" data-track="cta_apadrina_click" data-track-props='{"pos":"sponsor-hero"}'>{s.particular.cta}</Button>
+      <Button href="#regal" variant="secondary" size="lg" icon="gift" data-track="cta_apadrina_click" data-track-props='{"pos":"sponsor-hero","modalitat":"regal"}'>{s.gift.cta}</Button>
+    </div>
+    <Noguer slot="art" class="h-auto w-full" title="Il·lustració d'un noguer" />
+  </PageHero>
+
+  <!-- Què vol dir -->
+  <section class="py-20 lg:py-24" aria-labelledby="what-title">
+    <div class="container-site">
+      <h2 id="what-title" class="text-h2">{s.whatTitle}</h2>
+      <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        {s.what.map((w, i) => (
+          <Card as="li" class="flex flex-col gap-4" data-reveal style={`transition-delay:${i * 80}ms`}>
+            <span class="grid size-14 place-items-center rounded-full bg-verd-clar text-lila"><Icon name={whatIcons[i]} class="size-7" /></span>
+            <h3 class="text-h3">{w.title}</h3>
+            <p class="text-lila-soft">{w.text}</p>
+          </Card>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Vincle -->
+  <section class="bg-fons py-20 lg:py-24" aria-labelledby="bond-title">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <h2 id="bond-title" class="text-h2">{s.bondTitle}</h2>
+        <p class="mt-5 text-lead text-lila-soft">{s.bond}</p>
+        <p class="mt-6 flex items-start gap-2 rounded-md bg-white p-4 text-sm font-semibold"><Icon name="info" class="mt-0.5 size-4 shrink-0 text-turquesa-text" />{s.bondPrivacy}</p>
+      </div>
+      <!-- Etiqueta del noguer (ilustración) -->
+      <div class="mx-auto w-full max-w-sm" aria-hidden="true">
+        <div class="relative rounded-xl bg-white p-8 shadow-soft">
+          <Noguer class="mx-auto h-56 w-auto" />
+          <div class="mx-auto -mt-4 w-fit rotate-[-3deg] rounded-md border-2 border-marro bg-marro-50 px-5 py-3 text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-marro">Noguer nº [00]</p>
+            <p class="font-hand text-2xl font-semibold" set:html={markPlaceholders(s.bondHand)} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modalitats -->
+  <section class="py-20 lg:py-24" aria-labelledby="plans-title">
+    <div class="container-site">
+      <h2 id="plans-title" class="text-h2">{s.plansTitle}</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        <Card interactive shape class="flex flex-col gap-4" id="particular">
+          <Badge tone="turquesa" class="self-start">{s.particular.badge}</Badge>
+          <h3 class="text-h2">{s.particular.title}</h3>
+          <p class="font-display text-h3 font-bold"><Badge tone="placeholder">{s.particular.price}</Badge> <span class="text-base font-normal text-lila-soft">{s.particular.per}</span></p>
+          <p class="text-lila-soft">{s.particular.text}</p>
+          <Button href="#formulari" class="mt-auto self-start" iconEnd="arrow-right" data-pick="particular" data-track="cta_apadrina_click" data-track-props='{"pos":"plans","modalitat":"particular"}'>{s.particular.cta}</Button>
+        </Card>
+        <Card tone="violeta" interactive shape class="flex flex-col gap-4" id="regal">
+          <Badge tone="violeta" class="self-start bg-white!">{s.gift.badge}</Badge>
+          <h3 class="text-h2">{s.gift.title}</h3>
+          <p class="font-display text-h3 font-bold"><Badge tone="placeholder">{s.gift.price}</Badge></p>
+          <p class="text-lila-soft">{s.gift.text}</p>
+          <Handwritten underline={false} class="text-[1.5rem]!">{t.home.gift.title}</Handwritten>
+          <Button href="#formulari" variant="secondary" class="mt-auto self-start" icon="gift" data-pick="regal" data-track="cta_apadrina_click" data-track-props='{"pos":"plans","modalitat":"regal"}'>{s.gift.cta}</Button>
+        </Card>
+      </div>
+
+      <div class="mt-10 rounded-lg bg-turquesa-50 p-6 sm:p-8">
+        <h3 class="flex items-center gap-3 text-h3"><Icon name="heart" class="size-6 text-turquesa-text" />{s.benefitsTitle}</h3>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          {s.benefits.map((b) => (
+            <li class="flex items-start gap-3"><span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-white text-verd-text"><Icon name="check" class="size-4" /></span><span set:html={markPlaceholders(b)} /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulari -->
+  <section id="formulari" class="bg-fons py-20 lg:py-24" aria-labelledby="sform-title">
+    <div class="container-site grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <form id="form-padrinatge" data-form data-track="sponsor_submitted" data-subject="Arrels Compartides · Padrinatge" data-success={s.success}
+        class="rounded-lg border border-linia bg-white p-6 sm:p-8 lg:p-10" aria-labelledby="sform-title">
+        <h2 id="sform-title" class="text-h2">{s.formTitle}</h2>
+        <p class="mt-3 flex items-start gap-2 text-sm text-lila-soft"><Icon name="info" class="mt-0.5 size-4 shrink-0" />{s.paymentNote}</p>
+        <input type="hidden" name="tipus" value="padrinatge" />
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          <RadioCards class="sm:col-span-2" name="modalitat" legend={s.modality} value="particular" required
+            options={[
+              { value: 'particular', label: s.particular.title, description: s.modalityParticularText },
+              { value: 'regal', label: s.gift.title, description: s.modalityGiftText },
+            ]} />
+          <TextField name="nom" label={t.common.name} required autocomplete="name" />
+          <TextField name="email" type="email" label={t.common.email} required autocomplete="email" />
+          <TextField class="sm:col-span-2" name="telefon" type="tel" label={t.common.phone} autocomplete="tel" />
+          <div class="grid gap-6 sm:col-span-2" data-show-if="modalitat=regal">
+            <TextField name="destinatari" label={s.recipient} required />
+            <TextField name="missatge_targeta" label={s.giftMessage} hint={s.giftMessageHint} multiline rows={3} maxlength={200} />
+            <RadioCards name="lliurament" legend={s.delivery} value="descarrega"
+              options={[
+                { value: 'descarrega', label: s.deliveryDownload },
+                { value: 'correu', label: s.deliveryEmail },
+              ]} />
+          </div>
+          <div class="sm:col-span-2">
+            <CheckboxField id="f-privacitat-padrinatge" name="privacitat" required><Fragment set:html={t.common.privacy} /></CheckboxField>
+          </div>
+          <div class="hidden" aria-hidden="true"><input name="botcheck" tabindex="-1" autocomplete="off" /></div>
+          <div class="flex flex-col gap-4 sm:col-span-2">
+            <div>
+              <Button type="submit" size="lg" iconEnd="arrow-right" data-label-for="modalitat" data-label-particular={s.submitParticular} data-label-regal={s.submitGift}><span data-label>{s.submitParticular}</span></Button>
+            </div>
+            <FormStatus />
+          </div>
+        </div>
+      </form>
+
+      <!-- Vista previa de la tarjeta regalo -->
+      <aside data-giftcard data-form="form-padrinatge" data-logo="/brand/logo-mark-512.png" data-texts={JSON.stringify(giftTexts)}
+        class="flex flex-col gap-4 lg:sticky lg:top-28" aria-labelledby="card-title">
+        <h3 id="card-title" class="text-h3">{s.cardTitle}</h3>
+        <canvas class="aspect-[148/105] w-full rounded-lg bg-white shadow-lift" role="img" aria-label={s.cardTitle}></canvas>
+        <div>
+          <Button variant="outline" icon="gift" data-download data-generating={s.cardGenerating}>{s.cardDownload}</Button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import { initGiftCard } from '../../scripts/giftcard';
+  initGiftCard();
+  // Los botones de las tarjetas preseleccionan la modalidad
+  document.querySelectorAll<HTMLAnchorElement>('[data-pick]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const r = document.querySelector<HTMLInputElement>(`#form-padrinatge input[name=modalitat][value=${a.dataset.pick}]`);
+      if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    }),
+  );
+  if (location.hash === '#regal') {
+    const r = document.querySelector<HTMLInputElement>('#form-padrinatge input[name=modalitat][value=regal]');
+    if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+</script>
