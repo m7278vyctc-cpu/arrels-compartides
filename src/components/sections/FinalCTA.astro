@@ -18,7 +18,7 @@ const f = t.home.final;
       <h2 id="final-title" class="mx-auto max-w-2xl text-h1">{f.title}</h2>
       <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
         <Button href={t.routes.booking} variant="inverse" size="lg" iconEnd="arrow-right" data-track="cta_reserva_click" data-track-props='{"pos":"final"}'>{f.cta}</Button>
-        <span class="text-white/90">{f.or} <a href={t.routes.sponsor} class="font-semibold text-white underline" data-track="cta_apadrina_click" data-track-props='{"pos":"final"}'>{f.secondary}</a></span>
+        <span class="text-white/90">{f.or} <a href={t.routes.sponsor} class="inline-block py-2 font-semibold text-white underline" data-track="cta_apadrina_click" data-track-props='{"pos":"final"}'>{f.secondary}</a></span>
       </div>
     </div>
   </div>
