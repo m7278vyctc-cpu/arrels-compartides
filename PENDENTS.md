@@ -53,4 +53,4 @@ Datos que faltan. En la web aparecen como `[PLACEHOLDER]`. Marca `[x]` cuando es
 - [x] D6 Islas: Preact (aprobado)
 - [ ] Gestión de grupos de 5+ personas en la reserva
 - [ ] ¿Cobro online (Stripe) para experiencia y padrinaje? Ahora: solo solicitud.
-- [ ] Dominio de la web: cambiar `site` en `astro.config.mjs` (ahora `arrelscompartides.example`) y regenerar las imágenes para redes con `node scripts/generate-og.mjs`
+- [ ] Dominio de la web: cambiar `site` en `astro.config.mjs` (ahora `arrels-compartides.netlify.app`; los QR ya impresos siguen funcionando porque Netlify redirige al dominio nuevo) y regenerar las imágenes para redes con `node scripts/generate-og.mjs`

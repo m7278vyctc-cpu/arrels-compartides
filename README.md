@@ -17,7 +17,7 @@ Está hecha con Astro y Tailwind CSS. Es una web estática: no hay servidor ni b
 4. Entra en **Site configuration → Environment variables** y añade las claves del apartado 2.
 5. Pulsa **Deploy**. Cada vez que se suba un cambio al repositorio, la web se vuelve a publicar sola.
 6. En **Domain management**, conecta el dominio. Después:
-   1. Cambia `site` en `astro.config.mjs` por el dominio real. Ahora es `https://arrelscompartides.example`.
+   1. Cambia `site` en `astro.config.mjs` por el dominio real. Ahora es `https://arrels-compartides.netlify.app`.
    2. Ejecuta `node scripts/generate-og.mjs` para volver a generar las imágenes que se ven al compartir en redes.
    3. Sube los cambios.
 

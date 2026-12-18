@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import { alternatePath } from './src/i18n/utils.ts';
 
 export default defineConfig({
-  site: 'https://arrelscompartides.example', // [PLACEHOLDER] dominio definitivo
+  site: 'https://arrels-compartides.netlify.app', // dirección actual; cambiar si se compra un dominio propio
   integrations: [
     preact(),
     sitemap({
