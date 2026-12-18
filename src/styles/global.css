@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
 @import '@fontsource/dm-sans/700.css';
+@import '@fontsource/source-serif-4/600.css';
+@import '@fontsource/source-serif-4/700.css';
 @import '@fontsource/open-sans/400.css';
 @import '@fontsource/open-sans/600.css';
 @import '@fontsource/open-sans/700.css';
@@ -39,6 +41,8 @@
 
   /* Tipografía */
   --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Titulares: la serif de la etiqueta de la ratafía Parcala */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
   --font-hand: 'Caveat', 'Comic Sans MS', cursive;
 
@@ -86,9 +90,9 @@
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }

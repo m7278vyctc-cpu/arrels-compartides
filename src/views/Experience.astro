@@ -112,6 +112,10 @@ const events = upcoming.map((s) => ({
           <Handwritten underline={false} class="text-[1.6rem]!">{t.misc.kitHand}</Handwritten>
         </li>
       </ul>
+      <div class="mt-10 flex flex-col gap-4 rounded-lg border-2 border-blau bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6" data-reveal>
+        <p><strong>{e.kitOnly}</strong> {e.kitOnlyText}</p>
+        <Button href="#reserva" iconEnd="arrow-right" data-track="cta_reserva_click" data-track-props='{"pos":"kit"}'>{e.kitOnlyCta}</Button>
+      </div>
     </div>
   </section>
 
@@ -162,6 +166,11 @@ const events = upcoming.map((s) => ({
             options={[
               { value: 'si', label: b.ambassadorYes, description: b.ambassadorYesText },
               { value: 'no', label: b.ambassadorNo, description: b.ambassadorNoText },
+            ]} />
+          <RadioCards class="sm:col-span-2" name="kit" legend={b.kit} value="no"
+            options={[
+              { value: 'si', label: b.kitYes, description: b.kitYesText },
+              { value: 'no', label: b.kitNo, description: b.kitNoText },
             ]} />
           <TextField class="sm:col-span-2" name="accessibilitat" label={b.needs} hint={b.needsHint} multiline rows={3} />
           <div class="space-y-3 sm:col-span-2">

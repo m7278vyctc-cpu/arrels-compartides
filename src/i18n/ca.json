@@ -236,6 +236,34 @@
         "També pots cuidar un noguer. Això es diu apadrinar."
       ],
       "validated": "Text pendent de validar amb persones usuàries de la Fundació."
+    },
+    "parcala": {
+      "eyebrow": "Ratafia Parcala",
+      "title": "La ratafia que fem plegats",
+      "intro": "Parcala és el licor de nous verdes de la Fundació Maresme: 26 % vol, fet amb les nous dels noguers de Mataró.",
+      "photoCase": "Ampolla de ratafia Parcala amb el seu estoig de ràfia, sobre pedra i al sol",
+      "photoBottle": "Ampolla de ratafia Parcala amb l'etiqueta de les mans i el noguer",
+      "formats": [
+        {
+          "key": "1l",
+          "name": "1 litre",
+          "text": "Per a la taula gran i les festes."
+        },
+        {
+          "key": "750ml",
+          "name": "75 cl",
+          "text": "El format de sempre."
+        },
+        {
+          "key": "250ml",
+          "name": "25 cl",
+          "text": "Per regalar o tastar-la per primer cop."
+        }
+      ],
+      "formatAlt": "Ampolla de ratafia Parcala de {f}",
+      "kitNote": "Vols fer-la tu a casa? El kit només es ven a qui fa l'experiència.",
+      "cta": "Reserva la teva experiència",
+      "legal": "Producte amb alcohol: només per a majors de 18 anys. Beu amb moderació."
     }
   },
   "footer": {
@@ -415,11 +443,11 @@
       {
         "time": "50'–60'",
         "title": "Kit i comiat",
-        "text": "T'emportes el kit per fer-la a casa."
+        "text": "Si l'has afegit a la reserva, t'emportes el kit per fer-la a casa."
       }
     ],
     "kitTitle": "Tot el que necessites per fer-la a casa",
-    "kitIntro": "Al final de l'experiència, cada participant s'emporta aquest kit.",
+    "kitIntro": "El kit només es ven a qui fa l'experiència: l'afegeixes en reservar la sessió i te l'emportes en acabar.",
     "kit": [
       {
         "key": "nous",
@@ -495,7 +523,10 @@
       "La caixa porta alcohol. És només per a persones adultes.",
       "Ho fem al juny.",
       "Per venir, has de reservar."
-    ]
+    ],
+    "kitOnly": "Només amb l'experiència.",
+    "kitOnlyText": "El kit no es ven per separat: només el pots afegir en reservar una sessió.",
+    "kitOnlyCta": "Reserva i afegeix el kit"
   },
   "calendar": {
     "label": "Calendari de sessions",
@@ -556,7 +587,12 @@
     "adults": "Confirmo que les persones que rebran el kit són majors de 18 anys.",
     "submit": "Confirma la reserva",
     "success": "Ja hi ets! Hem rebut la teva reserva. T'enviarem un correu amb tots els detalls. Ens veiem als noguers.",
-    "waitlistNote": "Aquesta sessió és completa: t'apuntem a la llista d'espera."
+    "waitlistNote": "Aquesta sessió és completa: t'apuntem a la llista d'espera.",
+    "kit": "Vols el kit per fer-la a casa?",
+    "kitYes": "Sí, afegeix el kit",
+    "kitYesText": "Te l'emportes en acabar la sessió.",
+    "kitNo": "No, gràcies",
+    "kitNoText": "Pots fer l'experiència sense kit."
   },
   "sponsor": {
     "meta": {

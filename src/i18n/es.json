@@ -236,6 +236,34 @@
         "También puedes cuidar un nogal. Esto se llama apadrinar."
       ],
       "validated": "Texto pendiente de validar con personas usuarias de la Fundació."
+    },
+    "parcala": {
+      "eyebrow": "Ratafia Parcala",
+      "title": "La ratafía que hacemos juntos",
+      "intro": "Parcala es el licor de nueces verdes de la Fundació Maresme: 26 % vol, hecho con las nueces de los nogales de Mataró.",
+      "photoCase": "Botella de ratafía Parcala junto a su estuche de rafia, sobre piedra y al sol",
+      "photoBottle": "Botella de ratafía Parcala con su etiqueta de las manos y el nogal",
+      "formats": [
+        {
+          "key": "1l",
+          "name": "1 litro",
+          "text": "Para la mesa grande y las fiestas."
+        },
+        {
+          "key": "750ml",
+          "name": "75 cl",
+          "text": "El formato de siempre."
+        },
+        {
+          "key": "250ml",
+          "name": "25 cl",
+          "text": "Para regalar o probarla por primera vez."
+        }
+      ],
+      "formatAlt": "Botella de ratafía Parcala de {f}",
+      "kitNote": "¿Quieres hacerla tú en casa? El kit solo se vende a quien hace la experiencia.",
+      "cta": "Reserva tu experiencia",
+      "legal": "Producto con alcohol: solo para mayores de 18 años. Bebe con moderación."
     }
   },
   "footer": {
@@ -415,11 +443,11 @@
       {
         "time": "50'–60'",
         "title": "Kit y despedida",
-        "text": "Te llevas el kit para hacerla en casa."
+        "text": "Si lo has añadido a tu reserva, te llevas el kit para hacerla en casa."
       }
     ],
     "kitTitle": "Todo lo que necesitas para hacerla en casa",
-    "kitIntro": "Al final de la experiencia, cada participante se lleva este kit.",
+    "kitIntro": "El kit solo se vende a quien hace la experiencia: lo añades al reservar tu sesión y te lo llevas al terminar.",
     "kit": [
       {
         "key": "nous",
@@ -495,7 +523,10 @@
       "La caja lleva alcohol. Es solo para personas adultas.",
       "Lo hacemos en junio.",
       "Para venir, tienes que reservar."
-    ]
+    ],
+    "kitOnly": "Solo con la experiencia.",
+    "kitOnlyText": "El kit no se vende por separado: solo puedes añadirlo al reservar una sesión.",
+    "kitOnlyCta": "Reserva y añade el kit"
   },
   "calendar": {
     "label": "Calendario de sesiones",
@@ -556,7 +587,12 @@
     "adults": "Confirmo que las personas que recibirán el kit son mayores de 18 años.",
     "submit": "Confirma la reserva",
     "success": "¡Ya estás dentro! Hemos recibido tu reserva. Te enviaremos un correo con todos los detalles. Nos vemos en los nogales.",
-    "waitlistNote": "Esta sesión está completa: te apuntamos a la lista de espera."
+    "waitlistNote": "Esta sesión está completa: te apuntamos a la lista de espera.",
+    "kit": "¿Quieres el kit para hacerla en casa?",
+    "kitYes": "Sí, añadir el kit",
+    "kitYesText": "Te lo llevas al terminar la sesión.",
+    "kitNo": "No, gracias",
+    "kitNoText": "Puedes hacer la experiencia sin kit."
   },
   "sponsor": {
     "meta": {
