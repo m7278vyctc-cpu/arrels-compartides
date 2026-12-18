@@ -70,10 +70,10 @@ const Captions: React.FC<{scene: Scene}> = ({scene}) => {
         {c.w.map((w: any, i: number) => {
           const active = t >= w.s - 0.03 && t < w.e + 0.05;
           return (
-            <React.Fragment key={i}>{i > 0 ? ' ' : ''}<span style={{
-              display: 'inline-block',
+            <React.Fragment key={i}><span style={{
+              display: 'inline-block', margin: '0 0.22em',
               color: active ? C.gold : w.hl ? '#9FE7DE' : C.white,
-              transform: `scale(${active ? 1.12 : 1})`,
+              transform: `scale(${active ? 1.08 : 1})`,
             }}>{w.t}</span></React.Fragment>
           );
         })}
