@@ -1,0 +1,5 @@
+node_modules
+out
+.tmp
+public/clips
+public/audio/a*.m4a
