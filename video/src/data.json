@@ -1447,7 +1447,7 @@
    "media": {
     "type": "web",
     "audio": "audio/a3.m4a",
-    "video": "clips/demo.mp4",
+    "video": "clips/demo-fix.mp4",
     "rate": 1.9172932330827066,
     "qr": "qr-kit.png"
    },

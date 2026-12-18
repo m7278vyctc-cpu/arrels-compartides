@@ -73,7 +73,7 @@ add("kit", "03", "La solució · el kit", "a2", 0.9, 27.6, {"type": "kit", "audi
                         {"type": "list", "at": at(w, "nous"), "dur": 27.6 - 0.9 - at(w, "nous"), "kicker": "Dins del kit",
                          "items": [["Nous verdes", at(w, "nous") - at(w, "nous")], ["Espècies", at(w, "espècies") - at(w, "nous")], ["Aiguardent", at(w, "aiguardent") - at(w, "nous")], ["Mostra de ratafia", at(w, "mostra") - at(w, "nous")], ["Targeta amb QR", at(w, "QR") - at(w, "nous")]]},
                         {"type": "badge", "at": at(w, "aiguardent"), "dur": 27.6 - 0.9 - at(w, "aiguardent"), "title": "+18 · Consum responsable"}])
-add("web", "04", "La solució · la web", "a3", 0.3, 13.6, {"type": "web", "audio": "audio/a3.m4a", "video": "clips/demo.mp4", "rate": 25.5 / 13.3, "qr": "qr-kit.png"},
+add("web", "04", "La solució · la web", "a3", 0.3, 13.6, {"type": "web", "audio": "audio/a3.m4a", "video": "clips/demo-fix.mp4", "rate": 25.5 / 13.3, "qr": "qr-kit.png"},
     callouts=lambda w: [{"type": "card", "at": 0.2, "dur": 4, "kicker": "Ja publicada", "title": "arrels-compartides.netlify.app", "side": "left", "small": True},
                         {"type": "steps", "at": at(w, "tries"), "dur": 13.3 - at(w, "tries"), "items": [["Tria dia i hora", 0], ["Places en directe", at(w, "places") - at(w, "tries")], ["Apadrina o regala", at(w, "apadrinar") - at(w, "tries")]]}])
 add("innova", "05", "Innovació", "c4", 1.1, 11.5, {"type": "talk", "file": "clips/c4.mp4"},

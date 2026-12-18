@@ -305,12 +305,12 @@ const Talk: React.FC<{scene: Scene}> = ({scene}) => (
   </AbsoluteFill>
 );
 
-const Phone: React.FC<{src: string; startFrom?: number; rate?: number; x: number; muted?: boolean}> = ({src, startFrom = 0, rate = 1, x, muted = true}) => {
+const Phone: React.FC<{src: string; startFrom?: number; rate?: number; x: number; muted?: boolean; w?: number; h?: number; top?: number}> = ({src, startFrom = 0, rate = 1, x, muted = true, w = 500, h = 890, top = 90}) => {
   const frame = useCurrentFrame();
   const e = spring({frame, fps: FPS, config: {damping: 14}});
   const float = Math.sin(frame / 25) * 6;
   return (
-    <div style={{position: 'absolute', left: x, top: 90 + float, width: 500, height: 890, borderRadius: 46, overflow: 'hidden', border: `12px solid ${C.ink}`,
+    <div style={{position: 'absolute', left: x, top: top + float, width: w, height: h, borderRadius: 46, overflow: 'hidden', border: `12px solid ${C.ink}`,
       boxShadow: '0 40px 80px rgba(0,0,0,0.45)', transform: `translateY(${(1 - e) * 700}px) rotate(${(1 - e) * 8}deg)`}}>
       <OffthreadVideo src={staticFile(src)} startFrom={startFrom} playbackRate={rate} muted={muted} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
     </div>
@@ -350,7 +350,7 @@ const Web: React.FC<{scene: Scene}> = ({scene}) => (
   <AbsoluteFill style={{background: C.navy}}>
     <Audio src={staticFile(scene.media.audio)} startFrom={f(scene.from)} />
     <AbsoluteFill style={{background: `radial-gradient(circle at 70% 50%, #2D4FB8 0%, ${C.navy} 45%, ${C.ink} 100%)`}} />
-    <Phone src={scene.media.video} rate={scene.media.rate} x={1180} />
+    <Phone src={scene.media.video} rate={scene.media.rate} x={1260} w={420} h={910} top={80} />
     <QrCard />
   </AbsoluteFill>
 );
